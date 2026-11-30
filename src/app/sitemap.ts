@@ -74,13 +74,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}/best-cashback-credit-cards-canada`,
-      lastModified: seoRefresh,
+      lastModified: new Date("2026-11-30"),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/best-travel-credit-cards-canada`,
-      lastModified: seoRefresh,
+      lastModified: new Date("2026-11-30"),
       changeFrequency: "monthly",
       priority: 0.8,
     },
@@ -98,7 +98,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}/best-no-fee-credit-cards-canada`,
-      lastModified: seoRefresh,
+      lastModified: new Date("2026-11-30"),
       changeFrequency: "monthly",
       priority: 0.8,
     },

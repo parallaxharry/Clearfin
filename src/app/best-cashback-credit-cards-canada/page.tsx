@@ -10,10 +10,10 @@ export const revalidate = 300;
 const pageUrl = "https://www.clearfin.ca/best-cashback-credit-cards-canada";
 const pageTitle = "Best Cashback Credit Cards in Canada for 2026";
 const pageDescription =
-  "Compare Canadian cash back credit cards for groceries, gas, recurring bills and everyday purchases, with annual fees and spending caps explained.";
+  "Compare cash back credit cards in Canada for groceries, gas and recurring bills. See annual fees, category limits and how to estimate rewards after fees.";
 
 export const metadata: Metadata = {
-  title: "Best Cash Back Credit Cards Canada 2026 | ClearFin",
+  title: "Best Cash Back Credit Cards Canada: Compare Rewards | ClearFin",
   description: pageDescription,
   keywords: [
     "best cash back credit cards Canada",
