@@ -12,7 +12,7 @@ import styles from "../ToolSeoSupport.module.css";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "Credit Card Rewards Calculator Canada | ClearFin",
+  title: "Cash Back & Credit Card Rewards Calculator Canada | ClearFin",
   description:
     "Answer 7 questions about your spending plus personal and household income. ClearFin ranks eligible Canadian cards by estimated annual rewards after fees.",
   keywords: [
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/credit-card-calculator-canada" },
   openGraph: {
-    title: "Credit Card Rewards Calculator Canada | ClearFin",
+    title: "Cash Back & Credit Card Rewards Calculator Canada | ClearFin",
     description:
       "Answer 7 questions and compare Canadian credit cards based on your actual spending, annual fees and issuer-published income requirements.",
     url: "https://www.clearfin.ca/credit-card-calculator-canada",
@@ -101,7 +101,7 @@ export default async function CalculatorPage() {
       <Nav />
 
       <main>
-        <h1 className="sr-only">Credit card rewards calculator for Canada</h1>
+        <h1 className="sr-only">Cash back and credit card rewards calculator for Canada</h1>
 
         <SpendProvider>
           <CatalogProvider map={catalog}>
@@ -114,9 +114,14 @@ export default async function CalculatorPage() {
             <div>
               <p className={styles.eyebrow}>What the calculator actually does</p>
               <h2 id="calculator-method" className={styles.heading}>
-                Your best card depends on the mix of your spending, not one advertised reward rate.
+                Use a cash back calculator for your Canadian spending.
               </h2>
               <div className={styles.body}>
+                <p>
+                  Use this cash back and rewards calculator to compare estimated annual value after
+                  fees. For a worked example, read <Link href="/blog/cash-back-calculator-canada">how to calculate credit card cash back</Link>.
+                  Still choosing a starting point? See <Link href="/blog/which-credit-card-should-i-use-canada">which credit card to use in Canada</Link>.
+                </p>
                 <p>
                   ClearFin starts with five monthly spending categories: dining, groceries, gas,
                   travel and other purchases. It then uses your approximate personal and household

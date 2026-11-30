@@ -11,7 +11,7 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: "Best Student Credit Cards in Canada 2026 | ClearFin",
   description:
-    "Compare the best credit cards for Canadian students. Build credit, earn rewards, and pay no annual fee. Expert picks for university and college students.",
+    "Compare student credit cards in Canada by annual fee, rewards and eligibility. Learn what to check before applying for your first credit card.",
   keywords: [
     "best student credit cards Canada",
     "best credit card for students Canada",
@@ -28,7 +28,7 @@ export default function BestStudentCreditCardsCanada() {
   return (
     <SeoLayout
       title="Best Student Credit Cards in Canada for 2026"
-      subtitle="Your first credit card shapes your credit history for decades. Choose wisely — here are the best student cards that build credit, earn rewards, and cost nothing."
+      subtitle="Compare student credit cards by annual fee, everyday rewards and eligibility. No annual fee does not mean no interest or other charges."
       breadcrumb={[
         { label: "Home", href: "/" },
         { label: "Credit Cards", href: "/credit-cards" },

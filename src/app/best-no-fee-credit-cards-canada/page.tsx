@@ -10,10 +10,10 @@ export const revalidate = 300;
 const pageUrl = "https://www.clearfin.ca/best-no-fee-credit-cards-canada";
 const pageTitle = "Best No Annual Fee Credit Cards in Canada for 2026";
 const pageDescription =
-  "Compare Canadian no-annual-fee credit cards for flexible cash back, groceries and everyday spending, with the important trade-offs explained.";
+  "Compare no annual fee credit cards in Canada for cash back, groceries and everyday spending. Review reward rates and limits before choosing a card.";
 
 export const metadata: Metadata = {
-  title: "Best No Annual Fee Credit Cards Canada 2026 | ClearFin",
+  title: "Best No Fee Credit Cards Canada: Cash Back & Rewards | ClearFin",
   description: pageDescription,
   keywords: [
     "best no annual fee credit cards Canada",

@@ -12,7 +12,7 @@ import styles from "../ToolSeoSupport.module.css";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "Compare Credit Cards in Canada Side by Side | ClearFin",
+  title: "Canadian Credit Card Comparison: Fees & Rewards | ClearFin",
   description:
     "Compare two Canadian credit cards side by side using your spending. See rewards by category, annual fees and estimated net annual value.",
   keywords: [
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/compare-credit-cards-canada" },
   openGraph: {
-    title: "Compare Credit Cards in Canada Side by Side | ClearFin",
+    title: "Canadian Credit Card Comparison: Fees & Rewards | ClearFin",
     description:
       "Compare two Canadian credit cards side by side using your spending, including rewards by category, annual fees and estimated net value.",
     url: "https://www.clearfin.ca/compare-credit-cards-canada",
@@ -58,7 +58,7 @@ export default async function CompareCreditCardsPage() {
       <Nav />
 
       <main>
-        <h1 className="sr-only">Compare credit cards in Canada side by side</h1>
+        <h1 className="sr-only">Canadian credit card comparison: compare two cards side by side</h1>
 
         <SpendProvider>
           <CatalogProvider map={catalog}>
@@ -71,7 +71,7 @@ export default async function CompareCreditCardsPage() {
             <div>
               <p className={styles.eyebrow}>How the comparison works</p>
               <h2 id="how-clearfin-compares" className={styles.heading}>
-                A card can look great on paper and still be the wrong fit for your spending.
+                Canadian credit card comparison built around your spending.
               </h2>
               <div className={styles.body}>
                 <p>

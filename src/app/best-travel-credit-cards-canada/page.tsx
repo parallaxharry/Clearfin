@@ -10,10 +10,10 @@ export const revalidate = 300;
 const pageUrl = "https://www.clearfin.ca/best-travel-credit-cards-canada";
 const pageTitle = "Best Travel Credit Cards in Canada for 2026";
 const pageDescription =
-  "Compare Canadian travel credit cards for Aeroplan, flexible points, no foreign transaction fees and practical airport benefits.";
+  "Compare travel credit cards in Canada for Aeroplan, flexible points and airport benefits. Weigh annual fees, foreign transaction fees and redemption options.";
 
 export const metadata: Metadata = {
-  title: "Best Travel Credit Cards Canada 2026 | ClearFin",
+  title: "Best Travel Credit Cards Canada: Points & Fees | ClearFin",
   description: pageDescription,
   keywords: [
     "best travel credit cards Canada",

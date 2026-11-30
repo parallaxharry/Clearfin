@@ -11,10 +11,10 @@ export const revalidate = 300;
 const pageUrl = "https://www.clearfin.ca/best-credit-cards-canada";
 const pageTitle = "Best Credit Cards in Canada for 2026";
 const pageDescription =
-  "See useful Canadian credit cards for food, cash back, travel and everyday spending, with current annual fees and important trade-offs explained.";
+  "Compare Canadian credit cards for cash back, groceries, travel and everyday spending. Review annual fees and trade-offs, then calculate your estimated rewards.";
 
 export const metadata: Metadata = {
-  title: "Best Credit Cards in Canada 2026 | ClearFin",
+  title: "Best Credit Cards Canada: Compare Fees & Rewards | ClearFin",
   description: pageDescription,
   keywords: [
     "best credit cards Canada",
@@ -410,6 +410,11 @@ export default function BestCreditCardsCanadaPage() {
         </ul>
 
         <div className="seo-related">
+          <h3>Choose a card for the way you shop</h3>
+          <p>
+            Shopping online? Read our <Link href="/blog/best-credit-card-for-amazon-canada">best credit card for Amazon Canada guide</Link>.
+            For a step-by-step decision, see <Link href="/blog/which-credit-card-should-i-use-canada">which credit card should I use in Canada?</Link>
+          </p>
           <h3>Related tools and guides</h3>
           <div className="seo-related-grid">
             <Link
