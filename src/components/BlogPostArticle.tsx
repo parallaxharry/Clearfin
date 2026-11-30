@@ -38,7 +38,7 @@ export function buildBlogPostMetadata(
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt,
       images: coverImg
-        ? [{ url: coverImg, alt: post.title, width: 1672, height: 941 }]
+        ? [{ url: coverImg, alt: BLOG_ARTWORK[post.slug]?.alt ?? post.title, width: 1672, height: 941 }]
         : undefined,
     },
     twitter: coverImg
@@ -106,7 +106,7 @@ export default function BlogPostArticle({
         lastUpdated={formatPostDate(post.updatedAt)}
         eyebrow="ClearFin blog"
         heroImage={BLOG_ARTWORK[post.slug]?.hero ?? coverImg}
-        heroImageAlt={post.title}
+        heroImageAlt={BLOG_ARTWORK[post.slug]?.alt ?? post.title}
       >
         <ReactMarkdown
           remarkPlugins={[remarkGfm]}
