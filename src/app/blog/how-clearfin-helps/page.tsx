@@ -22,10 +22,10 @@ export const metadata: Metadata = {
     type: "article",
     images: [
       {
-        url: "/images/blog/how-clearfin-helps-v3.webp",
+        url: "/images/blog/how-clearfin-helps-photo.webp",
         width: 1672,
         height: 941,
-        alt: "ClearFin card comparison featuring American Express Cobalt and Rogers Red card artwork",
+        alt: "Two people looking at a laptop together at home",
       },
     ],
   },
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: pageTitle,
     description: pageDescription,
-    images: ["/images/blog/how-clearfin-helps-v3.webp"],
+    images: ["/images/blog/how-clearfin-helps-photo.webp"],
   },
 };
 
@@ -48,7 +48,7 @@ export default function HowClearFinHelpsPage() {
     author: { "@type": "Organization", name: "ClearFin Team", url: "https://www.clearfin.ca" },
     publisher: { "@type": "Organization", name: "ClearFin", url: "https://www.clearfin.ca" },
     mainEntityOfPage: pageUrl,
-    image: "https://www.clearfin.ca/images/blog/how-clearfin-helps-v3.webp",
+    image: "https://www.clearfin.ca/images/blog/how-clearfin-helps-photo.webp",
   };
 
   return (
@@ -84,8 +84,8 @@ export default function HowClearFinHelpsPage() {
               </p>
               <figure className="how-helps-feature-image">
                 <Image
-                  src="/images/blog/how-clearfin-helps-v3.webp"
-                  alt="ClearFin card comparison featuring American Express Cobalt and Rogers Red card artwork"
+                  src="/images/blog/how-clearfin-helps-photo.webp"
+                  alt="Two people looking at a laptop together at home"
                   width={1672}
                   height={941}
                   sizes="(max-width: 900px) calc(100vw - 40px), 44vw"
