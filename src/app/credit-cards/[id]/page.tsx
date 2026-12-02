@@ -13,6 +13,7 @@ import FinlyEmbed from "@/components/FinlyEmbed"; // FinlyWealth embeds experime
 import { FINLY_EMBED_BY_CARD } from "@/lib/finlyEmbeds"; // FinlyWealth embeds experiment
 import { offerExpiryStatus } from "@/lib/offerExpiry";
 import { CARDS } from "@/lib/cards";
+import EqualColumns from "@/components/EqualColumns";
 import { displayCaps } from "@/lib/earnCaps";
 import BenefitShowcase from "@/components/BenefitShowcase";
 import { getBenefitShowcase, getCoverageShowcase } from "@/lib/benefitShowcase";
@@ -617,6 +618,7 @@ export default async function CardPage({
                 </div>
               </article>
             )}
+            <EqualColumns />
             </div>
           </div>
         </div>

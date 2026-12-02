@@ -8668,3 +8668,29 @@ body {
 .cardpg-earncaps .cardpg-caps strong { font-size:14px; font-weight:650; color:#1f2220; }
 .cardpg-earncaps .cardpg-caps span { font-size:14px; line-height:1.55; color:#4a4f47; }
 .cardpg-earncaps .cardpg-capnote { font-size:14px; line-height:1.55; color:#4a4f47; margin:0 0 10px; }
+
+/* ── Welcome offer | How you earn: equal height, taller one expandable (EqualColumns) ── */
+.cardpg-split { align-items:start; }
+.cardpg-split > .cardpg-block.is-clamped { position:relative; overflow:hidden; max-height:var(--clamp-h); }
+.cardpg-split > .cardpg-block.is-clamped.is-expanded { max-height:none; overflow:visible; }
+.cardpg-split > .cardpg-block.is-clamped:not(.is-expanded)::after {
+  content:""; position:absolute; left:0; right:0; bottom:0; height:120px; pointer-events:none;
+  background:linear-gradient(to bottom, rgba(255,255,255,0), #fff 72%);
+  border-radius:0 0 16px 16px;
+}
+.cardpg-clamp-ctl { display:flex; justify-content:center; }
+.cardpg-split > .cardpg-block.is-clamped:not(.is-expanded) .cardpg-clamp-ctl {
+  position:absolute; left:0; right:0; bottom:18px; z-index:1;
+}
+.cardpg-split > .cardpg-block.is-expanded .cardpg-clamp-ctl { margin-top:18px; }
+.cardpg-clamp-btn {
+  display:inline-flex; align-items:center; gap:8px; padding:9px 16px; border-radius:999px;
+  border:1px solid rgba(0,113,227,.25); background:#fff; color:#0066cc;
+  font-family:var(--font-archivo),sans-serif; font-size:13px; font-weight:650; cursor:pointer;
+  box-shadow:0 4px 14px rgba(20,24,30,.08); transition:background .2s, border-color .2s;
+}
+.cardpg-clamp-btn:hover { background:#f0f6ff; border-color:#0071e3; }
+.cardpg-clamp-btn:focus-visible { outline:2px solid #0071e3; outline-offset:2px; }
+.cardpg-clamp-chev { width:7px; height:7px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg) translateY(-2px); transition:transform .2s; }
+.cardpg-clamp-btn[aria-expanded="true"] .cardpg-clamp-chev { transform:rotate(-135deg) translate(-2px,-1px); }
+@media (prefers-reduced-motion:reduce) { .cardpg-clamp-chev, .cardpg-clamp-btn { transition:none; } }
