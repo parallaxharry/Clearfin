@@ -66,7 +66,7 @@ const VARIANTS: Partial<Record<Theme, Partial<Record<CardTier, Photo[]>>>> = {
   purchase: {
     premium: [THEME_PHOTO.purchase!, v("purchase-premium-3", "Woman examining a leather handbag in a minimalist boutique"), v("purchase-mid-8", "Man paying for a camera at a camera shop counter"), v("purchase-mid-3", "Two friends trying out a sofa in a furniture showroom"), v("purchase-premium-4", "Man trying on a wristwatch at an elegant jewellery counter")],
     mid: [v("purchase-mid-1", "Couple carrying a new TV box into their apartment"), v("purchase-mid-2", "Woman paying for a new bicycle at a neighbourhood bike shop"), v("purchase-mid-3", "Two friends trying out a sofa in a furniture showroom"), v("purchase-mid-4", "Woman buying a stand mixer at a kitchenware store counter"), v("purchase-mid-5", "Couple assembling a new bookshelf in their living room"), v("purchase-mid-6", "Father fitting a bike helmet on his daughter in a sports store"), v("purchase-mid-7", "Woman trying on running shoes in a sports store"), v("purchase-mid-8", "Man paying for a camera at a camera shop counter"), THEME_PHOTO.purchase!, v("purchase-mid-9", "Couple carrying a new mattress box up their front steps")],
-    nofee: [v("purchase-nofee-1", "Student tapping a card to pay for headphones at an electronics counter"), v("purchase-nofee-2", "Young person unboxing a new laptop at a home desk"), v("purchase-nofee-3", "Paying by phone for a plant at an outdoor market stall"), v("purchase-nofee-4", "Student buying textbooks at a campus bookstore"), v("purchase-nofee-5", "Young woman unboxing new sneakers on her bed"), v("purchase-nofee-6", "Young man paying for a skateboard at a skate shop"), v("purchase-nofee-7", "Friends picking out houseplants in a greenhouse garden centre")],
+    nofee: [v("purchase-nofee-1", "Student tapping a card to pay for headphones at an electronics counter"), v("purchase-nofee-2", "Young person unboxing a new laptop at a home desk"), v("purchase-nofee-3", "Paying by phone for a plant at an outdoor market stall"), v("purchase-nofee-4", "Student buying textbooks at a campus bookstore"), v("purchase-nofee-5", "Young woman unboxing new sneakers on her bed"), v("purchase-nofee-6", "Young man paying for a skateboard at a skate shop"), v("purchase-nofee-7", "Friends picking out houseplants in a greenhouse garden centre"), v("purchase-nofee-8", "Young man buying a gaming headset at an electronics store")],
   },
   travelInsurance: {
     premium: [THEME_PHOTO.travelInsurance!, v("travelins-mid-3", "Couple collecting suitcases from an airport baggage carousel"), v("travelins-premium-3", "Couple on a cliffside hotel terrace at sunset"), v("travelins-premium-4", "Traveller stepping off a boat onto an island resort dock")],
@@ -75,8 +75,8 @@ const VARIANTS: Partial<Record<Theme, Partial<Record<CardTier, Photo[]>>>> = {
   },
   carCover: {
     premium: [THEME_PHOTO.carCover!, v("car-mid-2", "Family loading bikes onto a rental SUV beside a lake cottage"), v("car-premium-2", "Couple driving a convertible along a coastal cliff road at golden hour")],
-    mid: [v("car-mid-1", "Friends laughing in an open-top jeep on a coastal road"), v("car-mid-2", "Family loading bikes onto a rental SUV beside a lake cottage"), THEME_PHOTO.carCover!, v("car-mid-3", "Couple loading surfboards onto a rental van at the beach"), v("car-mid-4", "Family selfie beside a rental car at a desert canyon")],
-    nofee: [v("car-nofee-1", "Young couple laughing in a compact car on a sunny city street"), v("car-nofee-2", "Traveller receiving car keys at a rental counter"), v("car-nofee-3", "Two friends road-tripping through countryside with a paper map"), v("car-nofee-4", "Young woman dropping rental keys into a return box")],
+    mid: [v("car-mid-1", "Friends laughing in an open-top jeep on a coastal road"), v("car-mid-2", "Family loading bikes onto a rental SUV beside a lake cottage"), THEME_PHOTO.carCover!, v("car-mid-3", "Couple loading surfboards onto a rental van at the beach"), v("car-mid-4", "Family selfie beside a rental car at a desert canyon"), v("car-mid-5", "Family packing a rental minivan at a snowy chalet"), v("car-mid-6", "Couple driving a rental car through autumn countryside")],
+    nofee: [v("car-nofee-1", "Young couple laughing in a compact car on a sunny city street"), v("car-nofee-2", "Traveller receiving car keys at a rental counter"), v("car-nofee-3", "Two friends road-tripping through countryside with a paper map"), v("car-nofee-4", "Young woman dropping rental keys into a return box"), v("car-nofee-5", "Two friends picking up a small rental car, keys held up"), v("car-nofee-6", "Young woman checking a rental car for scratches")],
   },
   phone: {
     premium: [THEME_PHOTO.phone!, v("phone-mid-1", "Young professional filming a selfie on a sunny rooftop terrace"), v("phone-premium-2", "Professional using a smartphone in a quiet modern lobby")],
@@ -84,9 +84,9 @@ const VARIANTS: Partial<Record<Theme, Partial<Record<CardTier, Photo[]>>>> = {
     nofee: [v("phone-nofee-1", "Student texting on a sunny campus lawn"), v("phone-nofee-2", "Customer receiving a repaired phone at a small shop counter"), THEME_PHOTO.phone!, v("phone-nofee-3", "Friends taking a group selfie on a sunny beach"), v("phone-nofee-4", "Young person reading on a smartphone on a city bus")],
   },
   airline: {
-    premium: [v("airline-premium-1", "Traveller relaxing with sparkling wine in a premium cabin seat"), THEME_PHOTO.airline!],
-    mid: [v("airline-mid-1", "Family walking down a sunlit jet bridge to board a plane"), THEME_PHOTO.airline!],
-    nofee: [v("airline-nofee-1", "Young traveller at a gate window watching a plane at sunrise"), THEME_PHOTO.airline!],
+    premium: [v("airline-premium-1", "Traveller relaxing with sparkling wine in a premium cabin seat"), THEME_PHOTO.airline!, v("airline-premium-2", "Traveller greeted at a quiet priority check-in desk")],
+    mid: [v("airline-mid-1", "Family walking down a sunlit jet bridge to board a plane"), THEME_PHOTO.airline!, v("airline-mid-2", "Couple showing boarding passes at an airport gate"), v("airline-mid-3", "Family settling into airplane seats, child at the window"), v("airline-mid-4", "Traveller lifting a suitcase off the baggage belt")],
+    nofee: [v("airline-nofee-1", "Young traveller at a gate window watching a plane at sunrise"), THEME_PHOTO.airline!, v("airline-nofee-2", "Student traveller walking through a sunlit terminal"), v("airline-nofee-3", "Traveller stowing a carry-on in an overhead bin")],
   },
   gas: {
     premium: [THEME_PHOTO.gas!, v("gas-mid-2", "Couple stretching beside their car at a mountain fuel stop"), v("gas-premium-2", "Man charging a premium electric sedan at a quiet charger at dusk")],
@@ -119,7 +119,7 @@ const VARIANTS: Partial<Record<Theme, Partial<Record<CardTier, Photo[]>>>> = {
   },
   hotel: {
     premium: [THEME_PHOTO.hotel!, v("hotel-mid-1", "Couple checking in at an open-air tropical hotel lobby")],
-    mid: [v("hotel-mid-1", "Couple checking in at an open-air tropical hotel lobby"), THEME_PHOTO.hotel!],
+    mid: [v("hotel-mid-1", "Couple checking in at an open-air tropical hotel lobby"), THEME_PHOTO.hotel!, v("hotel-mid-2", "Family checking into a bright city hotel")],
   },
   nexus: {
     premium: [THEME_PHOTO.nexus!],
@@ -129,13 +129,13 @@ const VARIANTS: Partial<Record<Theme, Partial<Record<CardTier, Photo[]>>>> = {
   // pools, ordered so the first pick differs from the coverage cards' first pick.
   car: {
     premium: [v("car-mid-2", "Family loading bikes onto a rental SUV beside a lake cottage"), THEME_PHOTO.car!, v("car-premium-2", "Couple driving a convertible along a coastal cliff road at golden hour")],
-    mid: [v("car-nofee-2", "Traveller receiving car keys at a rental counter"), v("car-mid-1", "Friends laughing in an open-top jeep on a coastal road"), v("car-mid-2", "Family loading bikes onto a rental SUV beside a lake cottage"), v("car-mid-3", "Couple loading surfboards onto a rental van at the beach"), v("car-mid-4", "Family selfie beside a rental car at a desert canyon")],
-    nofee: [v("car-nofee-2", "Traveller receiving car keys at a rental counter"), v("car-nofee-1", "Young couple laughing in a compact car on a sunny city street"), v("car-nofee-3", "Two friends road-tripping through countryside with a paper map"), v("car-nofee-4", "Young woman dropping rental keys into a return box")],
+    mid: [v("car-nofee-2", "Traveller receiving car keys at a rental counter"), v("car-mid-1", "Friends laughing in an open-top jeep on a coastal road"), v("car-mid-2", "Family loading bikes onto a rental SUV beside a lake cottage"), v("car-mid-3", "Couple loading surfboards onto a rental van at the beach"), v("car-mid-4", "Family selfie beside a rental car at a desert canyon"), v("car-mid-5", "Family packing a rental minivan at a snowy chalet"), v("car-mid-6", "Couple driving a rental car through autumn countryside")],
+    nofee: [v("car-nofee-2", "Traveller receiving car keys at a rental counter"), v("car-nofee-1", "Young couple laughing in a compact car on a sunny city street"), v("car-nofee-3", "Two friends road-tripping through countryside with a paper map"), v("car-nofee-4", "Young woman dropping rental keys into a return box"), v("car-nofee-5", "Two friends picking up a small rental car, keys held up"), v("car-nofee-6", "Young woman checking a rental car for scratches")],
   },
   travel: {
-    premium: [v("travelcredit-mid-1", "Couple running hand in hand down a colourful old-town street"), v("airline-premium-1", "Traveller relaxing with sparkling wine in a premium cabin seat"), THEME_PHOTO.travel!],
-    mid: [v("travelins-mid-2", "Friends with backpacks on a sunny train station platform"), v("travelcredit-mid-1", "Couple running hand in hand down a colourful old-town street"), v("airline-mid-1", "Family walking down a sunlit jet bridge to board a plane"), THEME_PHOTO.travel!],
-    nofee: [v("travelins-nofee-1", "Young traveller with a backpack looking up at a departures board"), v("airline-nofee-1", "Young traveller at a gate window watching a plane at sunrise"), THEME_PHOTO.travel!],
+    premium: [v("travelcredit-mid-1", "Couple running hand in hand down a colourful old-town street"), v("airline-premium-1", "Traveller relaxing with sparkling wine in a premium cabin seat"), THEME_PHOTO.travel!, v("travel-premium-1", "Couple on a villa balcony over a calm turquoise bay")],
+    mid: [v("travelins-mid-2", "Friends with backpacks on a sunny train station platform"), v("travelcredit-mid-1", "Couple running hand in hand down a colourful old-town street"), v("airline-mid-1", "Family walking down a sunlit jet bridge to board a plane"), THEME_PHOTO.travel!, v("travel-mid-1", "Friends with luggage outside a seaside train station"), v("travel-mid-2", "Family exploring an old-town market abroad")],
+    nofee: [v("travelins-nofee-1", "Young traveller with a backpack looking up at a departures board"), v("airline-nofee-1", "Young traveller at a gate window watching a plane at sunrise"), THEME_PHOTO.travel!, v("travel-nofee-1", "Young backpacker photographing a colourful harbour town")],
   },
   travelCredit: {
     premium: [THEME_PHOTO.travelCredit!, v("travelcredit-mid-1", "Couple running hand in hand down a colourful old-town street")],
