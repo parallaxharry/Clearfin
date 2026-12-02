@@ -70,7 +70,7 @@ const VARIANTS: Partial<Record<Theme, Partial<Record<CardTier, Photo[]>>>> = {
   },
   travelInsurance: {
     premium: [THEME_PHOTO.travelInsurance!, v("travelins-mid-3", "Couple collecting suitcases from an airport baggage carousel")],
-    mid: [v("travelins-mid-1", "Family with kids rolling suitcases through an airport terminal"), v("travelins-mid-2", "Friends with backpacks on a sunny train station platform"), v("travelins-mid-3", "Couple collecting suitcases from an airport baggage carousel"), THEME_PHOTO.travelInsurance!],
+    mid: [v("travelins-mid-1", "Family with kids rolling suitcases through an airport terminal"), v("travelins-mid-2", "Friends with backpacks on a sunny train station platform"), v("travelins-mid-3", "Couple collecting suitcases from an airport baggage carousel"), v("travelins-mid-4", "Couple pulling suitcases along a sunny seaside boardwalk"), THEME_PHOTO.travelInsurance!],
     nofee: [v("travelins-nofee-1", "Young traveller with a backpack looking up at a departures board"), v("travelins-nofee-2", "Student at an airport gate with a coffee, plane outside the window")],
   },
   carCover: {
@@ -100,8 +100,8 @@ const VARIANTS: Partial<Record<Theme, Partial<Record<CardTier, Photo[]>>>> = {
   },
   dining: {
     premium: [THEME_PHOTO.dining!, v("dining-mid-1", "Couple toasting at a sunny vineyard lunch")],
-    mid: [v("dining-mid-1", "Couple toasting at a sunny vineyard lunch"), THEME_PHOTO.dining!],
-    nofee: [v("dining-nofee-1", "Friends sharing pizza at a neighbourhood pizzeria"), v("dining-nofee-2", "Courier handing a takeout bag to a smiling person at their door")],
+    mid: [v("dining-mid-1", "Couple toasting at a sunny vineyard lunch"), v("dining-mid-2", "Family sharing dim sum at a busy restaurant"), THEME_PHOTO.dining!],
+    nofee: [v("dining-nofee-1", "Friends sharing pizza at a neighbourhood pizzeria"), v("dining-nofee-2", "Courier handing a takeout bag to a smiling person at their door"), v("dining-nofee-3", "Friends eating tacos at a colourful food truck")],
   },
   entertainment: {
     premium: [v("entertainment-premium-2", "Couple in good seats at an elegant theatre"), THEME_PHOTO.entertainment!, v("entertainment-mid-1", "Friends cheering at an outdoor music festival under coloured lights")],
