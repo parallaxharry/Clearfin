@@ -8694,3 +8694,18 @@ body {
 .cardpg-clamp-chev { width:7px; height:7px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg) translateY(-2px); transition:transform .2s; }
 .cardpg-clamp-btn[aria-expanded="true"] .cardpg-clamp-chev { transform:rotate(-135deg) translate(-2px,-1px); }
 @media (prefers-reduced-motion:reduce) { .cardpg-clamp-chev, .cardpg-clamp-btn { transition:none; } }
+
+/* Phones: the wide (1- and 2-up) perk cards stack photo-over-text. The desktop rule
+   gives the photo box align-self:flex-start, which in a column collapses it to 0 width
+   (the image is absolutely positioned), so the photo vanished. Stretch it full width. */
+@media (max-width:700px) {
+  .bshow-photo > .bshow-grid:not(.bshow-extras):has(> :only-child) > .bshow-card,
+  .bshow-photo > .bshow-grid:not(.bshow-extras):has(> :nth-child(2):last-child) > .bshow-card,
+  .bshow-photo > .bshow-grid:not(.bshow-extras):has(> :nth-child(2):last-child) > .bshow-card:nth-child(2) {
+    flex-direction:column;
+  }
+  .bshow-photo > .bshow-grid:not(.bshow-extras):has(> :only-child) .bshow-media,
+  .bshow-photo > .bshow-grid:not(.bshow-extras):has(> :nth-child(2):last-child) .bshow-media {
+    flex:none; align-self:stretch; width:100%; aspect-ratio:16/9; min-height:0;
+  }
+}
