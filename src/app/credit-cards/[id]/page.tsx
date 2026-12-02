@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -221,24 +220,6 @@ function parsePoints(s?: string): number | null {
   return m ? Number(m[1]) : null;
 }
 
-// Standard credit tiers; tiers light up from the card's minimum upward (see buildCreditTiers).
-const CREDIT_TIERS = [
-  { label: "Poor", min: 300, color: "#cf554c" },
-  { label: "Fair", min: 560, color: "#d98520" },
-  { label: "Good", min: 660, color: "#2873d3" },
-  { label: "Very Good", min: 725, color: "#4f8a47" },
-  { label: "Excellent", min: 760, color: "#313a68" },
-] as const;
-
-function buildCreditTiers(min: number) {
-  return CREDIT_TIERS.map((t, i) => {
-    const upper = CREDIT_TIERS[i + 1]?.min ?? 900;
-    // The minimum is the bar: light the tier it lands in and every tier above it.
-    // Meeting the minimum qualifies, and a higher score is always fine.
-    return { ...t, active: upper > min };
-  });
-}
-
 export default async function CardPage({
   params,
 }: {
@@ -332,8 +313,26 @@ export default async function CardPage({
 
   // Credit score gauge: built from the minimum (the approval threshold).
   const csr = card.creditScore?.estimated_credit_score_range;
-  const creditTiers =
-    csr && typeof csr.min === "number" ? buildCreditTiers(csr.min) : null;
+
+  // Costs & requirements, shown in the same strip as the headline stats.
+  heroStats.push({ label: "Purchase interest", value: interestBand(card.purchaseApr), sub: RATE_NOTE });
+  heroStats.push(
+    csr && typeof csr.min === "number"
+      ? { label: "Recommended score", value: `${csr.min}+`, sub: csr.range_label ? `${csr.range_label} · ClearFin estimate` : "ClearFin estimate" }
+      : { label: "Recommended score", value: "Not rated", sub: "Issuer approval criteria apply" },
+  );
+  heroStats.push({
+    label: "Foreign transaction fee",
+    value: card.fxFee !== null ? `${card.fxFee}%` : "Confirm",
+    sub: card.fxFee === 0 ? "No fee on foreign-currency purchases" : card.fxFee === null ? "Check current issuer fee" : undefined,
+  });
+  heroStats.push(
+    card.minIncomePersonal !== null
+      ? { label: "Income requirement", value: money(card.minIncomePersonal), sub: card.minIncomeHousehold !== null ? `Or ${money(card.minIncomeHousehold)} household` : "Personal income" }
+      : card.minIncomeHousehold !== null
+        ? { label: "Income requirement", value: money(card.minIncomeHousehold), sub: "Household income" }
+        : { label: "Income requirement", value: "Not stated", sub: "Issuer approval criteria apply" },
+  );
 
   // Plain-language summary of the welcome bonus.
   const wbHeadlineInline = wb?.headline
@@ -381,7 +380,6 @@ export default async function CardPage({
   const quickLinks = [
     { href: "#welcome-offer", label: "Welcome offer" },
     { href: "#earning", label: card.rewards.length > 0 || strongestRateValue > 0 ? "How you earn" : "Rewards" },
-    { href: "#fees-eligibility", label: "Fees & eligibility" },
     { href: "#benefits", label: "Benefits" },
     { href: "#insurance", label: "Insurance" },
     { href: "#redemptions", label: "Redemptions" },
@@ -453,15 +451,6 @@ export default async function CardPage({
               <span>Canadian card data</span>
             </div>
 
-            <dl className="cardpg-hero-stats">
-              {heroStats.map((s) => (
-                <div className="cardpg-stat" key={s.label}>
-                  <dt className="cardpg-stat-label">{s.label}</dt>
-                  <dd className="cardpg-stat-value">{s.value}</dd>
-                  {s.sub ? <p className="cardpg-stat-sub">{s.sub}</p> : null}
-                </div>
-              ))}
-            </dl>
           </div>
 
           <div className="cardpg-hero-media">
@@ -483,6 +472,16 @@ export default async function CardPage({
             {card.badge ? <span className="cardpg-badge">{card.badge}</span> : null}
           </div>
         </header>
+
+        <dl className="cardpg-hero-stats cardpg-keyfacts">
+          {heroStats.map((s) => (
+            <div className="cardpg-stat" key={s.label}>
+              <dt className="cardpg-stat-label">{s.label}</dt>
+              <dd className="cardpg-stat-value">{s.value}</dd>
+              {s.sub ? <p className="cardpg-stat-sub">{s.sub}</p> : null}
+            </div>
+          ))}
+        </dl>
 
         <div className="cardpg-editorial">
           <article className="cardpg-bottomline">
@@ -572,6 +571,14 @@ export default async function CardPage({
                     </li>
                   ))}
                 </ul>
+                {card.earnCaps?.notes || (card.earnCaps?.reward_caps?.length ?? 0) > 0 ? (
+                <div className="cardpg-earncaps">
+                  {card.earnCaps?.notes ? <p className="cardpg-capnote"><strong>Reward limits:</strong> {card.earnCaps.notes}</p> : null}
+                  {(card.earnCaps?.reward_caps?.length ?? 0) > 0 ? (
+                    <div className="cardpg-caps">{card.earnCaps!.reward_caps!.map((cap, index) => <p key={`${cap.type}-${index}`}><strong>{cap.type || "Earning cap"}</strong><span>{cap.description}</span></p>)}</div>
+                  ) : null}
+                </div>
+              ) : null}
               </article>
             ) : strongestRateValue > 0 ? (
               <article className="cardpg-block" id="earning">
@@ -589,6 +596,14 @@ export default async function CardPage({
                     </div>
                   ))}
                 </div>
+                {card.earnCaps?.notes || (card.earnCaps?.reward_caps?.length ?? 0) > 0 ? (
+                <div className="cardpg-earncaps">
+                  {card.earnCaps?.notes ? <p className="cardpg-capnote"><strong>Reward limits:</strong> {card.earnCaps.notes}</p> : null}
+                  {(card.earnCaps?.reward_caps?.length ?? 0) > 0 ? (
+                    <div className="cardpg-caps">{card.earnCaps!.reward_caps!.map((cap, index) => <p key={`${cap.type}-${index}`}><strong>{cap.type || "Earning cap"}</strong><span>{cap.description}</span></p>)}</div>
+                  ) : null}
+                </div>
+              ) : null}
               </article>
             ) : (
               <article className="cardpg-block cardpg-no-rewards" id="earning">
@@ -606,42 +621,6 @@ export default async function CardPage({
 
         {/* ── Full-width detail: perks + verdict ── */}
         <div className="cardpg-wide">
-          <article className="cardpg-block" id="fees-eligibility">
-              <div className="cardpg-section-head">
-                <div><span>Costs and requirements</span><h2 className="cardpg-h2">Fees &amp; eligibility</h2></div>
-                <p>Confirm final approval criteria and current rates directly with the issuer.</p>
-              </div>
-              <div className="cardpg-economics">
-                {economics.map((item) => (
-                  <div key={item.label}><span>{item.label}</span><strong>{item.value}</strong>{item.note ? <small>{item.note}</small> : null}</div>
-                ))}
-              </div>
-              {creditTiers && csr ? (
-                <div className="cardpg-credit-panel">
-                  <div className="cardpg-credit-head">
-                    <div><span>Recommended credit score</span><strong>{csr.min}+ <small>{csr.range_label || "estimated"}</small></strong></div>
-                    <p>{card.creditScore?.description || "ClearFin's estimated recommendation for this product."}</p>
-                  </div>
-                  <div className="cardpg-credit-scale" role="img" aria-label={`ClearFin estimated recommended credit score ${csr.min} and above`}>
-                    {creditTiers.map((tier) => (
-                      <div className={`cardpg-credit-band${tier.active ? " is-recommended" : ""}`} key={tier.label} style={{ "--tier": tier.color } as CSSProperties}>
-                        <span>{tier.min}{tier.active && tier.min === csr.min ? "+" : ""}</span>
-                        <i />
-                        <strong>{tier.label}</strong>
-                      </div>
-                    ))}
-                  </div>
-                  <p className="cardpg-credit-note">
-                    ClearFin estimate on Canada&apos;s 300–900 scale. This is not an issuer cutoff or approval guarantee; lenders may use different bureau scores and underwriting criteria. {card.creditScore?.note}
-                  </p>
-                </div>
-              ) : null}
-              {card.earnCaps?.notes ? <p className="cardpg-capnote"><strong>Reward limits:</strong> {card.earnCaps.notes}</p> : null}
-              {(card.earnCaps?.reward_caps?.length ?? 0) > 0 ? (
-                <div className="cardpg-caps">{card.earnCaps!.reward_caps!.map((cap, index) => <p key={`${cap.type}-${index}`}><strong>{cap.type || "Earning cap"}</strong><span>{cap.description}</span></p>)}</div>
-              ) : null}
-          </article>
-
           {/* ── Perks & coverage: first 8 (two rows) shown, rest behind a toggle ── */}
           <article className="cardpg-block" id="benefits">
             <div className="cardpg-section-head">

@@ -8609,3 +8609,22 @@ body {
   .bshow-photo > .bshow-grid:not(.bshow-extras):has(> :only-child) .bshow-media { flex:none; aspect-ratio:16/9; min-height:0; }
   .bshow-photo > .bshow-grid:not(.bshow-extras):has(> :nth-child(2):last-child) { grid-template-columns:1fr; }
 }
+
+/* ── Card-page key facts strip: 8 boxes (4 x 2) under the hero ── */
+.cardpg-pilot .cardpg-keyfacts {
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  margin:0 0 20px;
+  background:#fff;
+}
+.cardpg-pilot .cardpg-keyfacts .cardpg-stat:nth-child(2n) { border-right:1px solid rgba(34,37,32,.09); }
+.cardpg-pilot .cardpg-keyfacts .cardpg-stat:nth-child(4n) { border-right:0; }
+.cardpg-pilot .cardpg-keyfacts .cardpg-stat:nth-last-child(-n+4) { border-bottom:0; }
+.cardpg-earncaps { margin-top:22px; }
+@media (max-width:900px) {
+  .cardpg-pilot .cardpg-keyfacts { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .cardpg-pilot .cardpg-keyfacts .cardpg-stat:nth-child(2n) { border-right:0; }
+  .cardpg-pilot .cardpg-keyfacts .cardpg-stat:nth-last-child(-n+4) { border-bottom:1px solid rgba(34,37,32,.09); }
+  .cardpg-pilot .cardpg-keyfacts .cardpg-stat:nth-last-child(-n+2) { border-bottom:0; }
+}
+/* The stats no longer sit inside the hero, so it doesn't need its old minimum height. */
+.cardpg-pilot .cardpg-hero:has(+ .cardpg-keyfacts) { min-height:0; padding-bottom:36px; }
