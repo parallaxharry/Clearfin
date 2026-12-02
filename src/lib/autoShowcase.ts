@@ -1,0 +1,197 @@
+/**
+ * Automatic benefit showcase for every card page that has no hand-written entry
+ * in benefitShowcase.ts. Benefits are sorted into themes by keyword, each theme
+ * has one shared ClearFin photo, and a card shows at most one photo per theme —
+ * further benefits of the same theme become compact cards, so no photo repeats.
+ *
+ * Text is never rewritten: the headline is the benefit's own title, the summary
+ * is the first sentence of its own description, and the full description sits
+ * behind the "+".
+ */
+import type { ResolvedShowcaseGroup, ResolvedShowcaseItem } from "@/lib/benefitShowcase";
+
+type Entry = { title: string; description?: string | null };
+
+type Theme =
+  | "phone" | "travelInsurance" | "purchase" | "carCover"
+  | "lounge" | "nexus" | "hotel" | "airline" | "travelCredit" | "car" | "travel"
+  | "dining" | "grocery" | "gas" | "entertainment" | "shopping"
+  | "rewards" | "account";
+
+type GroupKey = "travel" | "everyday" | "protection" | "extras";
+
+const P = "/images/benefits/amex-platinum";
+const T = "/images/benefits/themes";
+
+const THEME_PHOTO: Partial<Record<Theme, { src: string; alt: string }>> = {
+  lounge: { src: `${P}/lounge.webp`, alt: "Bright airport lounge with a curved bar and runway views" },
+  nexus: { src: `${P}/nexus.webp`, alt: "Traveller with a carry-on walking past a queue in a bright airport hall" },
+  hotel: { src: `${P}/hotel-status.webp`, alt: "Guest receiving a key card at a boutique hotel front desk" },
+  airline: { src: `${T}/airline.webp`, alt: "Traveller handing over a suitcase at an airport check-in counter" },
+  travelCredit: { src: `${P}/travel-credit.webp`, alt: "Couple relaxing in a stone pool at a sunny villa" },
+  travel: { src: `${T}/airline.webp`, alt: "Traveller handing over a suitcase at an airport check-in counter" },
+  car: { src: `${P}/car-rental.webp`, alt: "Couple loading luggage into a rental car at a mountain lookout" },
+  carCover: { src: `${P}/car-rental.webp`, alt: "Couple loading luggage into a rental car at a mountain lookout" },
+  dining: { src: `${P}/dining.webp`, alt: "Friends sharing plates at a warm, busy restaurant" },
+  grocery: { src: `${T}/groceries.webp`, alt: "Fresh groceries being unpacked on a bright kitchen counter" },
+  gas: { src: `${T}/gas.webp`, alt: "Refuelling a car at a bright gas station at dusk" },
+  entertainment: { src: `${T}/entertainment.webp`, alt: "Friends laughing on a sofa while watching a show" },
+  shopping: { src: `${T}/shopping.webp`, alt: "Smiling shopper with bags on a sunny city street" },
+  phone: { src: `${T}/phone.webp`, alt: "Hands holding a smartphone with a cracked screen at a café table" },
+  travelInsurance: { src: `${P}/travel-coverage.webp`, alt: "Traveller smiling at her phone in an airplane window seat" },
+  purchase: { src: `${P}/purchase-coverage.webp`, alt: "Customer tapping a card to pay at a bright café counter" },
+};
+
+/** Order matters: the first rule that matches wins. Insurance rules come first so
+ *  "Flight Delay and Baggage Insurance" is coverage, not an airline perk. */
+const RULES: [Theme, RegExp][] = [
+  // Account features first, so add-ons like "credit protection insurance" or
+  // "fraud alerts" never land in Protection or Entertainment.
+  ["account", /fraud|\balerts?\b|identity|zero liability|id check|instal+ments?|payment plan|pay(?:smart| it)|selectpay|plan it|credit (?:protection|balance|coach|keeper|building)|balance (?:protection|insurance)|account (?:protection|management)|budgeting|budget control|financial insights|annual fee|additional card|supplementary|authori[sz]ed user|concierge|mobile (?:app|wallet)|card (?:management|controls)|virtual card|auto-?pay|card replacement|guaranteed approval|money transfer|disputes/i],
+  ["phone", /mobile device|cell ?phone|smartphone|device (?:insurance|protection)/i],
+  ["carCover", /(?:car|auto|vehicle) rental.*(?:insurance|coverage|collision|damage|theft)|(?:collision|loss) damage|rental (?:car|vehicle).*(?:insurance|coverage|damage|theft)|car-rental theft/i],
+  ["travelInsurance", /emergency medical|travel medical|out-of-province|trip (?:cancel|interrupt)|flight delay|baggage|luggage|travel accident|common carrier|travel insurance|hotel.{0,20}burglary|(?:travel|trip).{0,20}(?:insurance|coverage)/i],
+  ["purchase", /purchase (?:security|protection|assurance)|shopping (?:coverage|protection)|extended (?:warranty|protection)|warranty|buyer'?s assurance|price protection|return protection/i],
+  ["lounge", /lounge|priority pass|dragonpass|plaza premium/i],
+  ["nexus", /nexus|global entry/i],
+  ["airline", /checked bag|first (?:checked )?bag|companion (?:voucher|fare|pass)|priority (?:boarding|check-?in|lane|security)|boarding|aeroplan|westjet|air canada|porter|airline|flight (?:credit|discount)|seat selection|upgrade/i],
+  ["hotel", /hotel|marriott|hilton|bonvoy|fine hotels|resort|elite status/i],
+  ["travelCredit", /travel credit|travel (?:booking|portal)|credit.{0,30}travel/i],
+  ["car", /car rental|rental car|auto rental|\bavis\b|hertz|national car/i],
+  ["dining", /dining|restaurant|skip|doordash|uber ?eats|food delivery|\bdine\b|takeout/i],
+  ["grocery", /grocer|instacart|supermarket|pc optimum|loblaw|sobeys|safeway|save-on|food basics/i],
+  ["gas", /\bfuel|\bgas\b|ev charg|journie|petro-canada|\bshell\b|\besso\b|chevron|roadside|auto club/i],
+  ["entertainment", /disney|netflix|spotify|\bstream|presale|\btickets?\b|concert|entertainment|cineplex|\bmovie|front of the line|experiences|apple tv|\bcrave\b|\bmusic\b|\bevents?\b/i],
+  ["rewards", /redemption|redeem|pay with points|points? never expire|no expiry|rewards? (?:program|structure|store)|earn (?:structure|boost)|\bearning\b|stacking|category optimi/i],
+  ["travel", /travel|airport|flight|\btrip\b|vacation|expedia|foreign (?:transaction|exchange)|no fx|currency/i],
+  ["shopping", /shop|retail|merchant offer|amex offers|cash ?back|amazon|discount|savings|offer/i],
+];
+
+const THEME_GROUP: Record<Theme, GroupKey> = {
+  phone: "protection", travelInsurance: "protection", purchase: "protection", carCover: "protection",
+  lounge: "travel", nexus: "travel", hotel: "travel", airline: "travel", travelCredit: "travel", car: "travel", travel: "travel",
+  dining: "everyday", grocery: "everyday", gas: "everyday", entertainment: "everyday", shopping: "everyday",
+  rewards: "extras", account: "extras",
+};
+
+const GROUP_COPY: Record<GroupKey, { title: string; subtitle: string }> = {
+  travel: { title: "Travel perks", subtitle: "Extras for when you're on the move." },
+  everyday: { title: "Everyday perks", subtitle: "Value on the things you buy week to week." },
+  protection: { title: "Protection", subtitle: "Coverage that comes with the card. Certificate terms apply." },
+  extras: { title: "Card extras", subtitle: "Account features and smaller perks." },
+};
+
+const GROUP_ORDER: GroupKey[] = ["travel", "everyday", "protection", "extras"];
+
+export function themeFor(entry: Entry): Theme {
+  const text = `${entry.title} ${entry.description ?? ""}`;
+  // Title first: it is the most reliable signal; the description is the fallback.
+  for (const [theme, re] of RULES) if (re.test(entry.title)) return theme;
+  for (const [theme, re] of RULES) if (re.test(text)) return theme;
+  return "account";
+}
+
+/** First sentence of the catalogue text, cut at a word if it runs long. */
+export function firstSentence(text: string, max = 150): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (!clean) return "";
+  const m = clean.match(/^.+?[.!?](?=\s+[A-Z(]|$)/);
+  const s = (m ? m[0] : clean).trim();
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max);
+  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:]$/, "")}…`;
+}
+
+function toItem(entry: Entry, theme: Theme, withPhoto: boolean): ResolvedShowcaseItem {
+  const description = (entry.description ?? "").trim();
+  const photo = withPhoto ? THEME_PHOTO[theme] : undefined;
+  return {
+    match: entry.title,
+    headline: entry.title.trim(),
+    summary: firstSentence(description),
+    image: photo?.src,
+    imageAlt: photo?.alt,
+    details: [{ title: entry.title, description }],
+  };
+}
+
+function dedupe(entries: Entry[]): Entry[] {
+  const seen = new Set<string>();
+  return entries.filter((e) => {
+    const k = e.title.trim().toLowerCase();
+    if (!e.title.trim() || seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+}
+
+/** Benefits section: themed groups, one photo per theme, the rest compact. */
+export function autoBenefitShowcase(benefits: Entry[]): ResolvedShowcaseGroup[] {
+  const buckets = new Map<GroupKey, { photo: ResolvedShowcaseItem[]; compact: ResolvedShowcaseItem[] }>();
+  const usedPhotos = new Set<string>();
+  for (const entry of dedupe(benefits)) {
+    const theme = themeFor(entry);
+    const group = THEME_GROUP[theme];
+    const bucket = buckets.get(group) ?? { photo: [], compact: [] };
+    buckets.set(group, bucket);
+    const src = THEME_PHOTO[theme]?.src;
+    if (src && !usedPhotos.has(src)) {
+      usedPhotos.add(src);
+      bucket.photo.push(toItem(entry, theme, true));
+    } else {
+      bucket.compact.push(toItem(entry, theme, false));
+    }
+  }
+  return GROUP_ORDER.flatMap((key) => {
+    const b = buckets.get(key);
+    if (!b || (b.photo.length === 0 && b.compact.length === 0)) return [];
+    return [{
+      ...GROUP_COPY[key],
+      variant: b.photo.length ? ("photo" as const) : ("compact" as const),
+      items: b.photo.length ? b.photo : b.compact,
+      extras: b.photo.length ? b.compact : [],
+    }];
+  });
+}
+
+const COVER_COPY: Partial<Record<Theme, string>> = {
+  travelInsurance: "Travel coverage",
+  carCover: "Car rental coverage",
+  purchase: "Purchase coverage",
+  phone: "Mobile device coverage",
+};
+
+function listTitles(titles: string[]): string {
+  if (titles.length === 1) return titles[0];
+  return `${titles.slice(0, -1).join(", ")} and ${titles[titles.length - 1]}`;
+}
+
+/** Insurance section: one photo card per kind of coverage, each listing its items. */
+export function autoCoverageShowcase(insurance: Entry[]): ResolvedShowcaseGroup[] {
+  const byTheme = new Map<Theme, Entry[]>();
+  for (const entry of dedupe(insurance)) {
+    let theme = themeFor(entry);
+    if (!COVER_COPY[theme]) theme = theme === "car" ? "carCover" : "travelInsurance";
+    byTheme.set(theme, [...(byTheme.get(theme) ?? []), entry]);
+  }
+  const order: Theme[] = ["travelInsurance", "carCover", "purchase", "phone"];
+  const items: ResolvedShowcaseItem[] = order.flatMap((theme) => {
+    const entries = byTheme.get(theme);
+    if (!entries?.length) return [];
+    const photo = THEME_PHOTO[theme];
+    const titles = entries.map((e) => e.title.trim());
+    return [{
+      match: titles,
+      headline: COVER_COPY[theme]!,
+      summary: entries.length === 1
+        ? firstSentence(entries[0].description ?? "") || titles[0]
+        : `Includes ${listTitles(titles)}.`,
+      image: photo?.src,
+      imageAlt: photo?.alt,
+      details: entries.map((e) => ({ title: e.title.trim(), description: (e.description ?? "").trim() })),
+    }];
+  });
+  return items.length
+    ? [{ title: "Coverage", subtitle: "", variant: "photo", items, extras: [] }]
+    : [];
+}

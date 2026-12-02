@@ -16,6 +16,7 @@ import { offerExpiryStatus } from "@/lib/offerExpiry";
 import { CARDS } from "@/lib/cards";
 import BenefitShowcase from "@/components/BenefitShowcase";
 import { getBenefitShowcase, getCoverageShowcase } from "@/lib/benefitShowcase";
+import { autoBenefitShowcase, autoCoverageShowcase } from "@/lib/autoShowcase";
 
 // FinlyWealth agreement §17(a): never show an exact interest rate — say low or high.
 const LOW_INTEREST_MAX = 15;
@@ -246,8 +247,13 @@ export default async function CardPage({
   const { id } = await params;
   const card = await getCard(id);
   if (!card) notFound();
-  const benefitShowcase = getBenefitShowcase(card.id, card.benefits);
-  const coverageShowcase = getCoverageShowcase(card.id, card.insurance);
+  // Hand-written showcase (benefitShowcase.ts) when one exists, else the automatic one.
+  const benefitShowcase =
+    getBenefitShowcase(card.id, card.benefits) ??
+    (card.benefits.length > 0 ? { groups: autoBenefitShowcase(card.benefits), unplaced: [] } : null);
+  const coverageShowcase =
+    getCoverageShowcase(card.id, card.insurance) ??
+    (card.insurance.length > 0 ? { groups: autoCoverageShowcase(card.insurance), unplaced: [] } : null);
   const currentStatic = CARDS.find((candidate) => candidate.id === id || candidate.name === card.name);
   const isCobaltCard = currentStatic?.id === "cobalt";
   const isCreditBuilder = /secured|guaranteed|credit builder|credit-building|rebuild/i.test(`${card.name} ${card.description}`);

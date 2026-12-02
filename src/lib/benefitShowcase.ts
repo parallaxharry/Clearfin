@@ -160,6 +160,8 @@ export interface ResolvedShowcaseItem extends ShowcaseItem {
 
 export interface ResolvedShowcaseGroup extends Omit<ShowcaseGroup, "items"> {
   items: ResolvedShowcaseItem[];
+  /** Same-theme overflow shown as compact text cards under the photo row. */
+  extras?: ResolvedShowcaseItem[];
 }
 
 type Entry = { title: string; description?: string | null };

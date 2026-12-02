@@ -8471,7 +8471,7 @@ body {
 }
 .bshow-group-head p { font-size:15px; line-height:1.55; color:#5f645c; margin:0; }
 .bshow-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
-.bshow-photo .bshow-grid:has(> :nth-child(4):last-child) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.bshow-photo .bshow-grid:has(> :nth-child(4):last-child) { grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
 .bshow-card {
   display:flex; flex-direction:column; overflow:hidden; border-radius:18px;
   background:#fff; border:1px solid rgba(35,38,33,.08);
@@ -8587,4 +8587,25 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .hero-chat, .hero-chat button { transition:none; }
   .hero-chat button:hover { transform:none; }
+}
+
+/* ── Automatic showcase layouts (src/lib/autoShowcase.ts) ── */
+/* Photo rows size to how many photo cards a group has. */
+.bshow-photo > .bshow-grid:not(.bshow-extras):has(> :only-child) { grid-template-columns:1fr; }
+.bshow-photo > .bshow-grid:not(.bshow-extras):has(> :only-child) > .bshow-card { flex-direction:row; }
+.bshow-photo > .bshow-grid:not(.bshow-extras):has(> :only-child) .bshow-media { flex:0 0 46%; aspect-ratio:auto; min-height:240px; }
+.bshow-photo > .bshow-grid:not(.bshow-extras):has(> :nth-child(2):last-child) { grid-template-columns:repeat(2,minmax(0,400px)); justify-content:center; }
+/* Same-theme overflow: quieter text cards under the photo row. */
+.bshow-extras { margin-top:16px; gap:14px; }
+.bshow-extras .bshow-card,
+.bshow-compact .bshow-card { background:#f7f9fc; box-shadow:none; }
+.bshow-extras .bshow-card:hover { transform:none; }
+.bshow-extras .bshow-body h4,
+.bshow-compact .bshow-body h4 { font-size:16.5px; }
+.bshow-extras .bshow-summary,
+.bshow-compact .bshow-summary { font-size:14px; }
+@media (max-width:700px) {
+  .bshow-photo > .bshow-grid:not(.bshow-extras):has(> :only-child) > .bshow-card { flex-direction:column; }
+  .bshow-photo > .bshow-grid:not(.bshow-extras):has(> :only-child) .bshow-media { flex:none; aspect-ratio:16/9; min-height:0; }
+  .bshow-photo > .bshow-grid:not(.bshow-extras):has(> :nth-child(2):last-child) { grid-template-columns:1fr; }
 }
