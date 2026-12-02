@@ -13,6 +13,7 @@ import FinlyEmbed from "@/components/FinlyEmbed"; // FinlyWealth embeds experime
 import { FINLY_EMBED_BY_CARD } from "@/lib/finlyEmbeds"; // FinlyWealth embeds experiment
 import { offerExpiryStatus } from "@/lib/offerExpiry";
 import { CARDS } from "@/lib/cards";
+import { displayCaps } from "@/lib/earnCaps";
 import BenefitShowcase from "@/components/BenefitShowcase";
 import { getBenefitShowcase, getCoverageShowcase } from "@/lib/benefitShowcase";
 import { autoBenefitShowcase, autoCoverageShowcase } from "@/lib/autoShowcase";
@@ -229,6 +230,7 @@ export default async function CardPage({
   const card = await getCard(id);
   if (!card) notFound();
   // Hand-written showcase (benefitShowcase.ts) when one exists, else the automatic one.
+  const earnCaps = displayCaps(card.earnCaps?.reward_caps); // normalised; empty entries dropped
   const pagePhotos = new Set<string>(); // shared so no photo repeats between Benefits and Insurance
   const benefitShowcase =
     getBenefitShowcase(card.id, card.benefits) ??
@@ -571,11 +573,11 @@ export default async function CardPage({
                     </li>
                   ))}
                 </ul>
-                {card.earnCaps?.notes || (card.earnCaps?.reward_caps?.length ?? 0) > 0 ? (
+                {card.earnCaps?.notes || earnCaps.length > 0 ? (
                 <div className="cardpg-earncaps">
                   {card.earnCaps?.notes ? <p className="cardpg-capnote"><strong>Reward limits:</strong> {card.earnCaps.notes}</p> : null}
-                  {(card.earnCaps?.reward_caps?.length ?? 0) > 0 ? (
-                    <div className="cardpg-caps">{card.earnCaps!.reward_caps!.map((cap, index) => <p key={`${cap.type}-${index}`}><strong>{cap.type || "Earning cap"}</strong><span>{cap.description}</span></p>)}</div>
+                  {earnCaps.length > 0 ? (
+                    <div className="cardpg-caps">{earnCaps.map((cap, index) => <p key={`${cap.title}-${index}`}><strong>{cap.title}</strong><span>{cap.text}</span></p>)}</div>
                   ) : null}
                 </div>
               ) : null}
@@ -596,11 +598,11 @@ export default async function CardPage({
                     </div>
                   ))}
                 </div>
-                {card.earnCaps?.notes || (card.earnCaps?.reward_caps?.length ?? 0) > 0 ? (
+                {card.earnCaps?.notes || earnCaps.length > 0 ? (
                 <div className="cardpg-earncaps">
                   {card.earnCaps?.notes ? <p className="cardpg-capnote"><strong>Reward limits:</strong> {card.earnCaps.notes}</p> : null}
-                  {(card.earnCaps?.reward_caps?.length ?? 0) > 0 ? (
-                    <div className="cardpg-caps">{card.earnCaps!.reward_caps!.map((cap, index) => <p key={`${cap.type}-${index}`}><strong>{cap.type || "Earning cap"}</strong><span>{cap.description}</span></p>)}</div>
+                  {earnCaps.length > 0 ? (
+                    <div className="cardpg-caps">{earnCaps.map((cap, index) => <p key={`${cap.title}-${index}`}><strong>{cap.title}</strong><span>{cap.text}</span></p>)}</div>
                   ) : null}
                 </div>
               ) : null}

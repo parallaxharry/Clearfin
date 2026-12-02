@@ -8659,3 +8659,12 @@ body {
 /* Photos keep their full 16:9 frame in wide cards (no top/bottom crop on big monitors);
    if any crop does happen, favour the top of the frame, where faces are. */
 .bshow-media img { object-position:center 30%; }
+/* Earning caps under "How you earn": readable, full width of the column. */
+.cardpg-earncaps .cardpg-caps { display:grid; grid-template-columns:1fr; gap:10px; }
+.cardpg-earncaps .cardpg-caps p {
+  display:flex; flex-direction:column; gap:4px; margin:0;
+  padding:14px 16px; border:1px solid rgba(34,37,32,.09); border-radius:12px; background:#f7f9fc;
+}
+.cardpg-earncaps .cardpg-caps strong { font-size:14px; font-weight:650; color:#1f2220; }
+.cardpg-earncaps .cardpg-caps span { font-size:14px; line-height:1.55; color:#4a4f47; }
+.cardpg-earncaps .cardpg-capnote { font-size:14px; line-height:1.55; color:#4a4f47; margin:0 0 10px; }
