@@ -250,10 +250,10 @@ export default async function CardPage({
   // Hand-written showcase (benefitShowcase.ts) when one exists, else the automatic one.
   const benefitShowcase =
     getBenefitShowcase(card.id, card.benefits) ??
-    (card.benefits.length > 0 ? { groups: autoBenefitShowcase(card.benefits), unplaced: [] } : null);
+    (card.benefits.length > 0 ? { groups: autoBenefitShowcase(card.benefits, card), unplaced: [] } : null);
   const coverageShowcase =
     getCoverageShowcase(card.id, card.insurance) ??
-    (card.insurance.length > 0 ? { groups: autoCoverageShowcase(card.insurance), unplaced: [] } : null);
+    (card.insurance.length > 0 ? { groups: autoCoverageShowcase(card.insurance, card), unplaced: [] } : null);
   const currentStatic = CARDS.find((candidate) => candidate.id === id || candidate.name === card.name);
   const isCobaltCard = currentStatic?.id === "cobalt";
   const isCreditBuilder = /secured|guaranteed|credit builder|credit-building|rebuild/i.test(`${card.name} ${card.description}`);

@@ -42,6 +42,133 @@ const THEME_PHOTO: Partial<Record<Theme, { src: string; alt: string }>> = {
   purchase: { src: `${P}/purchase-coverage.webp`, alt: "Customer tapping a card to pay at a bright café counter" },
 };
 
+/**
+ * Per-card photo variety. Like Amex's own pages, each card's benefit photos are
+ * chosen to fit who that card is for: premium cards get calmer, upscale scenes;
+ * mid-fee cards get energetic travel and family scenes; no-fee cards get
+ * relatable everyday scenes. Within a tier, a stable hash of the card id picks
+ * the photo, so neighbouring cards look different but a card never changes.
+ */
+export type CardTier = "premium" | "mid" | "nofee";
+
+export function tierFor(annualFee: number | null | undefined): CardTier {
+  const fee = annualFee ?? 0;
+  return fee >= 250 ? "premium" : fee > 0 ? "mid" : "nofee";
+}
+
+type Photo = { src: string; alt: string };
+const V = "/images/benefits/variants";
+const v = (name: string, alt: string): Photo => ({ src: `${V}/${name}.webp`, alt });
+
+/** Pools per theme and tier. A tier with no entry borrows the theme's other tiers. */
+const VARIANTS: Partial<Record<Theme, Partial<Record<CardTier, Photo[]>>>> = {
+  purchase: {
+    premium: [THEME_PHOTO.purchase!, v("purchase-mid-3", "Two friends trying out a sofa in a furniture showroom")],
+    mid: [v("purchase-mid-1", "Couple carrying a new TV box into their apartment"), v("purchase-mid-2", "Woman paying for a new bicycle at a neighbourhood bike shop"), v("purchase-mid-3", "Two friends trying out a sofa in a furniture showroom"), THEME_PHOTO.purchase!],
+    nofee: [v("purchase-nofee-1", "Student tapping a card to pay for headphones at an electronics counter"), v("purchase-nofee-2", "Young person unboxing a new laptop at a home desk"), v("purchase-nofee-3", "Paying by phone for a plant at an outdoor market stall")],
+  },
+  travelInsurance: {
+    premium: [THEME_PHOTO.travelInsurance!, v("travelins-mid-3", "Couple collecting suitcases from an airport baggage carousel")],
+    mid: [v("travelins-mid-1", "Family with kids rolling suitcases through an airport terminal"), v("travelins-mid-2", "Friends with backpacks on a sunny train station platform"), v("travelins-mid-3", "Couple collecting suitcases from an airport baggage carousel"), THEME_PHOTO.travelInsurance!],
+    nofee: [v("travelins-nofee-1", "Young traveller with a backpack looking up at a departures board"), v("travelins-nofee-2", "Student at an airport gate with a coffee, plane outside the window")],
+  },
+  carCover: {
+    premium: [THEME_PHOTO.carCover!, v("car-mid-2", "Family loading bikes onto a rental SUV beside a lake cottage")],
+    mid: [v("car-mid-1", "Friends laughing in an open-top jeep on a coastal road"), v("car-mid-2", "Family loading bikes onto a rental SUV beside a lake cottage"), THEME_PHOTO.carCover!],
+    nofee: [v("car-nofee-1", "Young couple laughing in a compact car on a sunny city street"), v("car-nofee-2", "Traveller receiving car keys at a rental counter")],
+  },
+  phone: {
+    premium: [THEME_PHOTO.phone!, v("phone-mid-1", "Young professional filming a selfie on a sunny rooftop terrace")],
+    mid: [v("phone-mid-1", "Young professional filming a selfie on a sunny rooftop terrace"), THEME_PHOTO.phone!],
+    nofee: [v("phone-nofee-1", "Student texting on a sunny campus lawn"), v("phone-nofee-2", "Customer receiving a repaired phone at a small shop counter"), THEME_PHOTO.phone!],
+  },
+  airline: {
+    premium: [v("airline-premium-1", "Traveller relaxing with sparkling wine in a premium cabin seat"), THEME_PHOTO.airline!],
+    mid: [v("airline-mid-1", "Family walking down a sunlit jet bridge to board a plane"), THEME_PHOTO.airline!],
+    nofee: [v("airline-nofee-1", "Young traveller at a gate window watching a plane at sunrise"), THEME_PHOTO.airline!],
+  },
+  gas: {
+    premium: [THEME_PHOTO.gas!, v("gas-mid-2", "Couple stretching beside their car at a mountain fuel stop")],
+    mid: [v("gas-mid-1", "Family charging an electric SUV on a road trip, kids with snacks"), v("gas-mid-2", "Couple stretching beside their car at a mountain fuel stop"), THEME_PHOTO.gas!],
+    nofee: [v("gas-nofee-1", "Young driver refuelling a car at a sunny gas station"), THEME_PHOTO.gas!],
+  },
+  shopping: {
+    premium: [THEME_PHOTO.shopping!, v("shopping-mid-1", "Friends trying on sunglasses in a colourful boutique")],
+    mid: [v("shopping-mid-1", "Friends trying on sunglasses in a colourful boutique"), THEME_PHOTO.shopping!],
+    nofee: [v("shopping-nofee-1", "Two friends browsing jackets in a vintage thrift store"), v("shopping-nofee-2", "Young man carrying shopping bags through a bright mall"), THEME_PHOTO.shopping!],
+  },
+  dining: {
+    premium: [THEME_PHOTO.dining!, v("dining-mid-1", "Couple toasting at a sunny vineyard lunch")],
+    mid: [v("dining-mid-1", "Couple toasting at a sunny vineyard lunch"), THEME_PHOTO.dining!],
+    nofee: [v("dining-nofee-1", "Friends sharing pizza at a neighbourhood pizzeria"), v("dining-nofee-2", "Courier handing a takeout bag to a smiling person at their door")],
+  },
+  entertainment: {
+    premium: [THEME_PHOTO.entertainment!, v("entertainment-mid-1", "Friends cheering at an outdoor music festival under coloured lights")],
+    mid: [v("entertainment-mid-1", "Friends cheering at an outdoor music festival under coloured lights"), THEME_PHOTO.entertainment!],
+    nofee: [v("entertainment-nofee-1", "Friends sharing popcorn in red movie theatre seats"), THEME_PHOTO.entertainment!],
+  },
+  grocery: {
+    premium: [THEME_PHOTO.grocery!, v("grocery-mid-1", "Box of fresh vegetables delivered to a doorstep")],
+    mid: [v("grocery-mid-1", "Box of fresh vegetables delivered to a doorstep"), THEME_PHOTO.grocery!],
+    nofee: [v("grocery-nofee-1", "Young woman picking apples in a supermarket produce aisle"), THEME_PHOTO.grocery!],
+  },
+  lounge: {
+    premium: [THEME_PHOTO.lounge!, v("lounge-mid-1", "Woman on her phone wheeling a carry-on through a bright airport lounge")],
+    mid: [v("lounge-mid-1", "Woman on her phone wheeling a carry-on through a bright airport lounge"), THEME_PHOTO.lounge!],
+  },
+  hotel: {
+    premium: [THEME_PHOTO.hotel!, v("hotel-mid-1", "Couple checking in at an open-air tropical hotel lobby")],
+    mid: [v("hotel-mid-1", "Couple checking in at an open-air tropical hotel lobby"), THEME_PHOTO.hotel!],
+  },
+  nexus: {
+    premium: [THEME_PHOTO.nexus!],
+    mid: [v("nexus-mid-1", "Parent and child walking quickly through an airport fast lane"), THEME_PHOTO.nexus!],
+  },
+  // Car-rental perks (discounts, status) and general travel perks reuse the travel
+  // pools, ordered so the first pick differs from the coverage cards' first pick.
+  car: {
+    premium: [v("car-mid-2", "Family loading bikes onto a rental SUV beside a lake cottage"), THEME_PHOTO.car!],
+    mid: [v("car-nofee-2", "Traveller receiving car keys at a rental counter"), v("car-mid-1", "Friends laughing in an open-top jeep on a coastal road"), v("car-mid-2", "Family loading bikes onto a rental SUV beside a lake cottage")],
+    nofee: [v("car-nofee-2", "Traveller receiving car keys at a rental counter"), v("car-nofee-1", "Young couple laughing in a compact car on a sunny city street")],
+  },
+  travel: {
+    premium: [v("travelcredit-mid-1", "Couple running hand in hand down a colourful old-town street"), v("airline-premium-1", "Traveller relaxing with sparkling wine in a premium cabin seat"), THEME_PHOTO.travel!],
+    mid: [v("travelins-mid-2", "Friends with backpacks on a sunny train station platform"), v("travelcredit-mid-1", "Couple running hand in hand down a colourful old-town street"), v("airline-mid-1", "Family walking down a sunlit jet bridge to board a plane"), THEME_PHOTO.travel!],
+    nofee: [v("travelins-nofee-1", "Young traveller with a backpack looking up at a departures board"), v("airline-nofee-1", "Young traveller at a gate window watching a plane at sunrise"), THEME_PHOTO.travel!],
+  },
+  travelCredit: {
+    premium: [THEME_PHOTO.travelCredit!, v("travelcredit-mid-1", "Couple running hand in hand down a colourful old-town street")],
+    mid: [v("travelcredit-mid-1", "Couple running hand in hand down a colourful old-town street"), THEME_PHOTO.travelCredit!],
+  },
+};
+
+/** FNV-1a: small, stable string hash (same card id → same photo on every build). */
+function hash(text: string): number {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return h >>> 0;
+}
+
+export interface CardPhotoContext {
+  id: string;
+  annualFee?: number | null;
+}
+
+/** The photo for one theme on one card. Falls back to the theme's shared photo. */
+export function photoFor(theme: Theme, card?: CardPhotoContext): Photo | undefined {
+  const base = THEME_PHOTO[theme];
+  if (!card) return base;
+  const tiers = VARIANTS[theme];
+  if (!tiers) return base;
+  const tier = tierFor(card.annualFee);
+  const pool = tiers[tier] ?? tiers.mid ?? tiers.premium ?? tiers.nofee;
+  if (!pool?.length) return base;
+  return pool[hash(`${card.id}:${theme}`) % pool.length];
+}
+
 /** Order matters: the first rule that matches wins. Insurance rules come first so
  *  "Flight Delay and Baggage Insurance" is coverage, not an airline perk. */
 const RULES: [Theme, RegExp][] = [
@@ -102,9 +229,9 @@ export function firstSentence(text: string, max = 150): string {
   return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:]$/, "")}…`;
 }
 
-function toItem(entry: Entry, theme: Theme, withPhoto: boolean): ResolvedShowcaseItem {
+function toItem(entry: Entry, theme: Theme, withPhoto: boolean, card?: CardPhotoContext): ResolvedShowcaseItem {
   const description = (entry.description ?? "").trim();
-  const photo = withPhoto ? THEME_PHOTO[theme] : undefined;
+  const photo = withPhoto ? photoFor(theme, card) : undefined;
   return {
     match: entry.title,
     headline: entry.title.trim(),
@@ -126,7 +253,7 @@ function dedupe(entries: Entry[]): Entry[] {
 }
 
 /** Benefits section: themed groups, one photo per theme, the rest compact. */
-export function autoBenefitShowcase(benefits: Entry[]): ResolvedShowcaseGroup[] {
+export function autoBenefitShowcase(benefits: Entry[], card?: CardPhotoContext): ResolvedShowcaseGroup[] {
   const buckets = new Map<GroupKey, { photo: ResolvedShowcaseItem[]; compact: ResolvedShowcaseItem[] }>();
   const usedPhotos = new Set<string>();
   for (const entry of dedupe(benefits)) {
@@ -134,12 +261,14 @@ export function autoBenefitShowcase(benefits: Entry[]): ResolvedShowcaseGroup[] 
     const group = THEME_GROUP[theme];
     const bucket = buckets.get(group) ?? { photo: [], compact: [] };
     buckets.set(group, bucket);
-    const src = THEME_PHOTO[theme]?.src;
-    if (src && !usedPhotos.has(src)) {
+    // One photo per theme per card; travel and airline share a pool, so key by src too.
+    const src = photoFor(theme, card)?.src;
+    if (src && !usedPhotos.has(theme) && !usedPhotos.has(src)) {
+      usedPhotos.add(theme);
       usedPhotos.add(src);
-      bucket.photo.push(toItem(entry, theme, true));
+      bucket.photo.push(toItem(entry, theme, true, card));
     } else {
-      bucket.compact.push(toItem(entry, theme, false));
+      bucket.compact.push(toItem(entry, theme, false, card));
     }
   }
   return GROUP_ORDER.flatMap((key) => {
@@ -167,7 +296,7 @@ function listTitles(titles: string[]): string {
 }
 
 /** Insurance section: one photo card per kind of coverage, each listing its items. */
-export function autoCoverageShowcase(insurance: Entry[]): ResolvedShowcaseGroup[] {
+export function autoCoverageShowcase(insurance: Entry[], card?: CardPhotoContext): ResolvedShowcaseGroup[] {
   const byTheme = new Map<Theme, Entry[]>();
   for (const entry of dedupe(insurance)) {
     let theme = themeFor(entry);
@@ -178,7 +307,7 @@ export function autoCoverageShowcase(insurance: Entry[]): ResolvedShowcaseGroup[
   const items: ResolvedShowcaseItem[] = order.flatMap((theme) => {
     const entries = byTheme.get(theme);
     if (!entries?.length) return [];
-    const photo = THEME_PHOTO[theme];
+    const photo = photoFor(theme, card);
     const titles = entries.map((e) => e.title.trim());
     return [{
       match: titles,
