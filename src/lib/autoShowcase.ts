@@ -9,6 +9,7 @@
  * behind the "+".
  */
 import type { ResolvedShowcaseGroup, ResolvedShowcaseItem } from "@/lib/benefitShowcase";
+import { CARDS } from "@/lib/cards";
 
 type Entry = { title: string; description?: string | null };
 
@@ -63,9 +64,9 @@ const v = (name: string, alt: string): Photo => ({ src: `${V}/${name}.webp`, alt
 /** Pools per theme and tier. A tier with no entry borrows the theme's other tiers. */
 const VARIANTS: Partial<Record<Theme, Partial<Record<CardTier, Photo[]>>>> = {
   purchase: {
-    premium: [THEME_PHOTO.purchase!, v("purchase-mid-3", "Two friends trying out a sofa in a furniture showroom")],
-    mid: [v("purchase-mid-1", "Couple carrying a new TV box into their apartment"), v("purchase-mid-2", "Woman paying for a new bicycle at a neighbourhood bike shop"), v("purchase-mid-3", "Two friends trying out a sofa in a furniture showroom"), THEME_PHOTO.purchase!],
-    nofee: [v("purchase-nofee-1", "Student tapping a card to pay for headphones at an electronics counter"), v("purchase-nofee-2", "Young person unboxing a new laptop at a home desk"), v("purchase-nofee-3", "Paying by phone for a plant at an outdoor market stall")],
+    premium: [THEME_PHOTO.purchase!, v("purchase-premium-3", "Woman examining a leather handbag in a minimalist boutique"), v("purchase-mid-8", "Man paying for a camera at a camera shop counter"), v("purchase-mid-3", "Two friends trying out a sofa in a furniture showroom")],
+    mid: [v("purchase-mid-1", "Couple carrying a new TV box into their apartment"), v("purchase-mid-2", "Woman paying for a new bicycle at a neighbourhood bike shop"), v("purchase-mid-3", "Two friends trying out a sofa in a furniture showroom"), v("purchase-mid-4", "Woman buying a stand mixer at a kitchenware store counter"), v("purchase-mid-5", "Couple assembling a new bookshelf in their living room"), v("purchase-mid-6", "Father fitting a bike helmet on his daughter in a sports store"), v("purchase-mid-7", "Woman trying on running shoes in a sports store"), v("purchase-mid-8", "Man paying for a camera at a camera shop counter"), THEME_PHOTO.purchase!],
+    nofee: [v("purchase-nofee-1", "Student tapping a card to pay for headphones at an electronics counter"), v("purchase-nofee-2", "Young person unboxing a new laptop at a home desk"), v("purchase-nofee-3", "Paying by phone for a plant at an outdoor market stall"), v("purchase-nofee-4", "Student buying textbooks at a campus bookstore"), v("purchase-nofee-5", "Young woman unboxing new sneakers on her bed"), v("purchase-nofee-6", "Young man paying for a skateboard at a skate shop"), v("purchase-nofee-7", "Friends picking out houseplants in a greenhouse garden centre")],
   },
   travelInsurance: {
     premium: [THEME_PHOTO.travelInsurance!, v("travelins-mid-3", "Couple collecting suitcases from an airport baggage carousel")],
@@ -103,9 +104,9 @@ const VARIANTS: Partial<Record<Theme, Partial<Record<CardTier, Photo[]>>>> = {
     nofee: [v("dining-nofee-1", "Friends sharing pizza at a neighbourhood pizzeria"), v("dining-nofee-2", "Courier handing a takeout bag to a smiling person at their door")],
   },
   entertainment: {
-    premium: [THEME_PHOTO.entertainment!, v("entertainment-mid-1", "Friends cheering at an outdoor music festival under coloured lights")],
-    mid: [v("entertainment-mid-1", "Friends cheering at an outdoor music festival under coloured lights"), THEME_PHOTO.entertainment!],
-    nofee: [v("entertainment-nofee-1", "Friends sharing popcorn in red movie theatre seats"), THEME_PHOTO.entertainment!],
+    premium: [v("entertainment-premium-2", "Couple in good seats at an elegant theatre"), THEME_PHOTO.entertainment!, v("entertainment-mid-1", "Friends cheering at an outdoor music festival under coloured lights")],
+    mid: [v("entertainment-mid-1", "Friends cheering at an outdoor music festival under coloured lights"), v("entertainment-mid-2", "Family cheering at a hockey game"), v("entertainment-mid-3", "Family watching a movie under blankets at home"), THEME_PHOTO.entertainment!],
+    nofee: [v("entertainment-nofee-1", "Friends sharing popcorn in red movie theatre seats"), v("entertainment-nofee-2", "Friends celebrating a strike at a bowling alley"), v("entertainment-mid-3", "Family watching a movie under blankets at home"), THEME_PHOTO.entertainment!],
   },
   grocery: {
     premium: [THEME_PHOTO.grocery!, v("grocery-mid-1", "Box of fresh vegetables delivered to a doorstep")],
@@ -157,16 +158,57 @@ export interface CardPhotoContext {
   annualFee?: number | null;
 }
 
-/** The photo for one theme on one card. Falls back to the theme's shared photo. */
-export function photoFor(theme: Theme, card?: CardPhotoContext): Photo | undefined {
-  const base = THEME_PHOTO[theme];
-  if (!card) return base;
+/** Catalogue ids that differ from cards.ts ids (mirror of ID_ALIASES in cardDetail.ts). */
+const STATIC_ID: Record<string, string> = { "Amex-cobalt": "cobalt" };
+
+/**
+ * Each card's position among its issuer's cards of the same tier. Cards from one
+ * bank walk through a pool in order, so a photo can't repeat within that bank
+ * until the pool is used up — the repetition people notice when comparing one
+ * issuer's cards side by side.
+ */
+const ISSUER_SLOT = (() => {
+  const groups = new Map<string, string[]>();
+  for (const c of CARDS) {
+    const key = `${c.issuer}|${tierFor(c.annualFee)}`;
+    groups.set(key, [...(groups.get(key) ?? []), c.id]);
+  }
+  const slot = new Map<string, { issuer: string; index: number }>();
+  for (const [key, ids] of groups) {
+    ids.sort().forEach((id, index) => slot.set(id, { issuer: key, index }));
+  }
+  return slot;
+})();
+
+/** The card's tier pool first, then the other tiers' photos, without duplicates. */
+function poolFor(theme: Theme, tier: CardTier): Photo[] {
   const tiers = VARIANTS[theme];
-  if (!tiers) return base;
-  const tier = tierFor(card.annualFee);
-  const pool = tiers[tier] ?? tiers.mid ?? tiers.premium ?? tiers.nofee;
-  if (!pool?.length) return base;
-  return pool[hash(`${card.id}:${theme}`) % pool.length];
+  const base = THEME_PHOTO[theme];
+  if (!tiers) return base ? [base] : [];
+  const order: CardTier[] = [tier, ...(["mid", "premium", "nofee"] as CardTier[]).filter((t) => t !== tier)];
+  const seen = new Set<string>();
+  return order.flatMap((t) => tiers[t] ?? []).filter((ph) => (seen.has(ph.src) ? false : (seen.add(ph.src), true)));
+}
+
+/**
+ * The photo for one theme on one card, skipping any photo in `used` (already on
+ * this page). Undefined when every photo in the pool is already used.
+ */
+export function photoFor(theme: Theme, card?: CardPhotoContext, used?: Set<string>): Photo | undefined {
+  if (!card) return THEME_PHOTO[theme];
+  const pool = poolFor(theme, tierFor(card.annualFee));
+  if (!pool.length) return undefined;
+  const slot = ISSUER_SLOT.get(STATIC_ID[card.id] ?? card.id);
+  // Different themes start at different points so one card's photos don't all
+  // come from the same end of their pools.
+  const start = slot
+    ? hash(`${slot.issuer}:${theme}`) + slot.index
+    : hash(`${card.id}:${theme}`);
+  for (let step = 0; step < pool.length; step++) {
+    const photo = pool[(start + step) % pool.length];
+    if (!used?.has(photo.src)) return photo;
+  }
+  return undefined;
 }
 
 /** Order matters: the first rule that matches wins. Insurance rules come first so
@@ -229,9 +271,8 @@ export function firstSentence(text: string, max = 150): string {
   return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:]$/, "")}…`;
 }
 
-function toItem(entry: Entry, theme: Theme, withPhoto: boolean, card?: CardPhotoContext): ResolvedShowcaseItem {
+function toItem(entry: Entry, photo?: Photo): ResolvedShowcaseItem {
   const description = (entry.description ?? "").trim();
-  const photo = withPhoto ? photoFor(theme, card) : undefined;
   return {
     match: entry.title,
     headline: entry.title.trim(),
@@ -253,22 +294,27 @@ function dedupe(entries: Entry[]): Entry[] {
 }
 
 /** Benefits section: themed groups, one photo per theme, the rest compact. */
-export function autoBenefitShowcase(benefits: Entry[], card?: CardPhotoContext): ResolvedShowcaseGroup[] {
+export function autoBenefitShowcase(
+  benefits: Entry[],
+  card?: CardPhotoContext,
+  /** Photos already on the page; shared with autoCoverageShowcase so no photo repeats. */
+  usedPhotos: Set<string> = new Set(),
+): ResolvedShowcaseGroup[] {
   const buckets = new Map<GroupKey, { photo: ResolvedShowcaseItem[]; compact: ResolvedShowcaseItem[] }>();
-  const usedPhotos = new Set<string>();
+  const usedThemes = new Set<Theme>();
   for (const entry of dedupe(benefits)) {
     const theme = themeFor(entry);
     const group = THEME_GROUP[theme];
     const bucket = buckets.get(group) ?? { photo: [], compact: [] };
     buckets.set(group, bucket);
-    // One photo per theme per card; travel and airline share a pool, so key by src too.
-    const src = photoFor(theme, card)?.src;
-    if (src && !usedPhotos.has(theme) && !usedPhotos.has(src)) {
-      usedPhotos.add(theme);
-      usedPhotos.add(src);
-      bucket.photo.push(toItem(entry, theme, true, card));
+    // One photo per theme per card, and never the same photo twice on a page.
+    const photo = usedThemes.has(theme) ? undefined : photoFor(theme, card, usedPhotos);
+    if (photo) {
+      usedThemes.add(theme);
+      usedPhotos.add(photo.src);
+      bucket.photo.push(toItem(entry, photo));
     } else {
-      bucket.compact.push(toItem(entry, theme, false, card));
+      bucket.compact.push(toItem(entry));
     }
   }
   return GROUP_ORDER.flatMap((key) => {
@@ -296,7 +342,11 @@ function listTitles(titles: string[]): string {
 }
 
 /** Insurance section: one photo card per kind of coverage, each listing its items. */
-export function autoCoverageShowcase(insurance: Entry[], card?: CardPhotoContext): ResolvedShowcaseGroup[] {
+export function autoCoverageShowcase(
+  insurance: Entry[],
+  card?: CardPhotoContext,
+  usedPhotos: Set<string> = new Set(),
+): ResolvedShowcaseGroup[] {
   const byTheme = new Map<Theme, Entry[]>();
   for (const entry of dedupe(insurance)) {
     let theme = themeFor(entry);
@@ -307,7 +357,8 @@ export function autoCoverageShowcase(insurance: Entry[], card?: CardPhotoContext
   const items: ResolvedShowcaseItem[] = order.flatMap((theme) => {
     const entries = byTheme.get(theme);
     if (!entries?.length) return [];
-    const photo = photoFor(theme, card);
+    const photo = photoFor(theme, card, usedPhotos);
+    if (photo) usedPhotos.add(photo.src);
     const titles = entries.map((e) => e.title.trim());
     return [{
       match: titles,
