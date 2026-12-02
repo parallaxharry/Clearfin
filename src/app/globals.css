@@ -8594,7 +8594,11 @@ body {
 .bshow-photo > .bshow-grid:not(.bshow-extras):has(> :only-child) { grid-template-columns:1fr; }
 .bshow-photo > .bshow-grid:not(.bshow-extras):has(> :only-child) > .bshow-card { flex-direction:row; }
 .bshow-photo > .bshow-grid:not(.bshow-extras):has(> :only-child) .bshow-media { flex:0 0 46%; aspect-ratio:auto; min-height:240px; }
-.bshow-photo > .bshow-grid:not(.bshow-extras):has(> :nth-child(2):last-child) { grid-template-columns:repeat(2,minmax(0,400px)); justify-content:center; }
+/* Two photo perks: full-width horizontal cards (photo beside text), alternating sides. */
+.bshow-photo > .bshow-grid:not(.bshow-extras):has(> :nth-child(2):last-child) { grid-template-columns:1fr; }
+.bshow-photo > .bshow-grid:not(.bshow-extras):has(> :nth-child(2):last-child) > .bshow-card { flex-direction:row; }
+.bshow-photo > .bshow-grid:not(.bshow-extras):has(> :nth-child(2):last-child) > .bshow-card:nth-child(2) { flex-direction:row-reverse; }
+.bshow-photo > .bshow-grid:not(.bshow-extras):has(> :nth-child(2):last-child) .bshow-media { flex:0 0 46%; aspect-ratio:auto; min-height:240px; }
 /* Same-theme overflow: quieter text cards under the photo row. */
 .bshow-extras { margin-top:16px; gap:14px; }
 .bshow-extras .bshow-card,
@@ -8628,3 +8632,26 @@ body {
 }
 /* The stats no longer sit inside the hero, so it doesn't need its old minimum height. */
 .cardpg-pilot .cardpg-hero:has(+ .cardpg-keyfacts) { min-height:0; padding-bottom:36px; }
+
+/* ── Fill rows edge to edge: leftover cards stretch instead of leaving blank space ── */
+.bshow-extras,
+.bshow-compact > .bshow-grid,
+.bshow-photo > .bshow-grid:not(.bshow-extras):has(> :nth-child(5)) {
+  display:flex; flex-wrap:wrap;
+}
+.bshow-extras > .bshow-card,
+.bshow-compact > .bshow-grid > .bshow-card {
+  flex:1 1 calc((100% - 28px) / 3); min-width:240px;
+}
+.bshow-photo > .bshow-grid:not(.bshow-extras):has(> :nth-child(5)) > .bshow-card {
+  flex:1 1 calc((100% - 40px) / 3); min-width:260px;
+}
+/* A stretched photo card on a short last row keeps a sensible image height. */
+.bshow-photo > .bshow-grid:not(.bshow-extras):has(> :nth-child(5)) .bshow-media { aspect-ratio:auto; height:220px; }
+@media (max-width:700px) {
+  .bshow-photo > .bshow-grid:not(.bshow-extras):has(> :nth-child(2):last-child) > .bshow-card,
+  .bshow-photo > .bshow-grid:not(.bshow-extras):has(> :nth-child(2):last-child) > .bshow-card:nth-child(2) { flex-direction:column; }
+  .bshow-photo > .bshow-grid:not(.bshow-extras):has(> :nth-child(2):last-child) .bshow-media { flex:none; aspect-ratio:16/9; min-height:0; }
+  .bshow-extras > .bshow-card, .bshow-compact > .bshow-grid > .bshow-card,
+  .bshow-photo > .bshow-grid:not(.bshow-extras):has(> :nth-child(5)) > .bshow-card { flex-basis:100%; min-width:0; }
+}
