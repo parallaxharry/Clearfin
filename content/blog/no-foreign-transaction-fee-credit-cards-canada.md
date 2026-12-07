@@ -1,6 +1,6 @@
 ---
 title: Credit Cards With No Foreign Transaction Fees in Canada
-description: Only five of the 120 cards we track waive the 2.5% foreign transaction fee — and four of them come from the same bank.
+description: Only six of the 121 cards we track waive the 2.5% foreign transaction fee — and four of them come from the same bank.
 tags: [travel, fees]
 publishedAt: 2026-10-05
 coverImg: /images/blog/no-foreign-transaction-fee-credit-cards-canada.webp
@@ -8,9 +8,9 @@ coverImg: /images/blog/no-foreign-transaction-fee-credit-cards-canada.webp
 
 ## The Short Answer
 
-Five Canadian credit cards charge no foreign transaction fee: the [Scotia Gold Amex](/credit-cards/scotia-gold), the [Scotia Passport Visa Infinite +](/credit-cards/scotia-passport), the [Wealthsimple Card](/credit-cards/wealthsimple), the [Scotiabank Platinum Amex](/credit-cards/scotia-platinum), and the [Scotia Passport Visa Infinite Privilege](/credit-cards/scotia-passport-privilege).
+Six Canadian credit cards charge no foreign transaction fee: the [Scotia Gold Amex](/credit-cards/scotia-gold), the [Scotia Passport Visa Infinite +](/credit-cards/scotia-passport), the [Wealthsimple Card](/credit-cards/wealthsimple), the [Scotiabank Platinum Amex](/credit-cards/scotia-platinum), the [Scotia Passport Visa Infinite Privilege](/credit-cards/scotia-passport-privilege), and the [BMO eclipse Visa Infinite Privilege](/credit-cards/bmo-eclipse-privilege).
 
-That is five out of the 120 cards in our catalogue, and four of the five come from Scotiabank. Everyone else charges you to spend in another currency — usually 2.5%, sometimes more.
+That is six out of the 121 cards in our catalogue, and four of the six come from Scotiabank. Everyone else charges you to spend in another currency — usually 2.5%, sometimes more.
 
 ## What the 2.5% FX Fee Actually Costs
 
@@ -34,7 +34,7 @@ The FX fee goes unnoticed in most cases. An annual fee is deducted once and you 
 
 ## Every Card in Canada With No FX Fee
 
-Verified against our catalogue on **5 October 2026**. Fees and earn rates change, so check the issuer before you apply.
+Verified against our catalogue on **5 October 2026**, and updated on **7 December 2026** to add the BMO eclipse Visa Infinite Privilege, whose no-foreign-transaction-fee benefit we confirmed on BMO's product page. Fees and earn rates change, so check the issuer before you apply.
 
 | Card | Annual fee | Notable earn | Minimum income |
 | --- | --- | --- | --- |
@@ -43,6 +43,7 @@ Verified against our catalogue on **5 October 2026**. Fees and earn rates change
 | [Wealthsimple Card](/credit-cards/wealthsimple) | $240 ($20/month) | 2% flat on everything | $150,000 |
 | [Scotiabank Platinum Amex](/credit-cards/scotia-platinum) | $399 | 2% flat, low purchase interest | $12,000 |
 | [Scotia Passport Visa Infinite Privilege](/credit-cards/scotia-passport-privilege) | $599 | 3% travel, 2% dining | $150,000 |
+| [BMO eclipse Visa Infinite Privilege](/credit-cards/bmo-eclipse-privilege) | $599 | 5 points per $1 on travel, gas, groceries, health and wellness, and dining | $150,000 |
 
 Two things in that table deserve a closer look.
 
@@ -52,15 +53,15 @@ The **Wealthsimple Card**'s $240 is billed as $20 a month, and Wealthsimple waiv
 
 Note that the $150,000 figure applies to the **Visa Infinite Privilege** tier listed here, and income is not the only route to it — Wealthsimple also accepts $50,000 in annual card spend or $400,000 in assets held with them. Wealthsimple issues a lower Visa Infinite + tier as well, with an easier bar, which is the one most applicants will qualify for.
 
-## Why Four of the Five Are Scotiabank
+## Why Four of the Six Are Scotiabank
 
 Because waiving the FX fee is a bank-level decision, not a card-level one.
 
 Look at the other end of the table and the pattern repeats. Every Neo Financial card in our catalogue charges 3%. Every ATB Financial card charges 2.9%. Both Brim cards charge 1.5%. Issuers pick a number and apply it across the lineup. The real question is which banks decide to compete.
 
-Right now, in Canada, that is Scotiabank — and Wealthsimple, which is not a bank in the traditional sense and is using the card to pull assets onto its platform.
+Right now, in Canada, that is mostly Scotiabank. Wealthsimple waives the fee across its card, and BMO waives it on its top-tier eclipse Visa Infinite Privilege, a $599 card with a $150,000 personal income requirement.
 
-The practical consequence is concentration. Four of the five options come from one issuer, so if a Scotiabank card does not suit you — you already hold one, or you were declined, or you simply prefer another bank — the entire rest of the market is a single card. And that card, the Wealthsimple, requires an active Wealthsimple chequing account, so it comes with a banking relationship attached whether you wanted one or not.
+The practical consequence is concentration. Four of the six options come from one issuer, so if a Scotiabank card does not suit you — you already hold one, or you were declined, or you simply prefer another bank — the rest of the market is two cards. The Wealthsimple Card requires an active Wealthsimple chequing account, so it comes with a banking relationship attached whether you wanted one or not. The BMO eclipse Visa Infinite Privilege carries a $599 annual fee and a $150,000 personal or $200,000 household income requirement.
 
 ## The Cards That Charge More Than 2.5%
 
@@ -89,7 +90,7 @@ Take the Scotia Gold Amex at $120 against a no-fee card charging 2.5%:
 - At **$4,800**, the saving is $120 and you break even on the fee alone.
 - At **$6,000**, you save $150 against a $120 fee — **$30 ahead**, plus the grocery and dining earn you get the rest of the year.
 
-So the break-even on FX fees alone is roughly **$4,800 of foreign spending a year** for a $120 card. For the $599 Passport Privilege it is about $24,000 — which no normal traveller reaches, meaning that card has to justify itself on its 10 annual lounge visits and travel coverage, not on FX.
+So the break-even on FX fees alone is roughly **$4,800 of foreign spending a year** for a $120 card. For the two $599 cards, the Scotia Passport Privilege and the BMO eclipse Privilege, it is about $24,000 — which no normal traveller reaches, meaning those cards have to justify themselves on their 10 annual lounge visits, travel credits and coverage, not on FX.
 
 That break-even is purely the FX number, though, and it is the harshest way to read these cards. They are not blank between trips: the Scotia Gold earns 6 Scene+ points per dollar on groceries and 5 on dining all year, on spending that has nothing to do with foreign currency. Count that earn and the fee is usually covered long before the FX saving is even counted. The $4,800 figure is the point at which the FX saving alone pays the fee — in practice, the card is ahead well before that.
 
