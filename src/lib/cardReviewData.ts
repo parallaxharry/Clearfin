@@ -410,7 +410,7 @@ const CURATED_CARD_REVIEW_ENRICHMENT: Record<string, CardReviewEnrichment> = {
       { title: "$200 annual travel credit", description: "Use the annual credit toward an eligible booking through American Express Travel Online or Platinum Card Travel Service." },
       { title: "$200 annual dining credit", description: "Receive a statement credit after an eligible purchase of at least $200 at participating Canadian restaurants; registration and terms apply." },
       { title: "$100 NEXUS credit", description: "Receive up to $100 in statement credits for an eligible NEXUS application or renewal fee every four years." },
-      { title: "Global Lounge Collection", description: "Access more than 1,550 participating airport lounges across 140 countries, subject to each lounge program's terms." },
+      { title: "Global Lounge Collection", description: "Access more than 1,550 participating airport lounges across 140 countries. From January 1, 2027, the basic cardmember gets 6 complimentary Priority Pass visits and 6 complimentary Plaza Premium visits per calendar year (2 each for supplementary Platinum cardmembers); access to each becomes unlimited after $20,000 in eligible purchases in a calendar year. Centurion Lounge access is not capped." },
       { title: "Fine Hotels + Resorts", description: "Eligible bookings can include breakfast for two, a guaranteed 4 p.m. checkout, and other property benefits." },
       { title: "Hotel elite status", description: "Enrollment can provide Marriott Bonvoy Gold Elite and Hilton Honors Gold status while eligibility is maintained." },
     ],
