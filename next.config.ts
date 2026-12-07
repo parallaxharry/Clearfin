@@ -4,6 +4,10 @@ const nextConfig: NextConfig = {
   /* Next 16 allows only quality 75 unless more are listed here. Page hero
      images are photographs shown large, and 75 visibly softens them. */
   images: {
+    /* Vercel's optimizer returns 402 once the plan's quota is used, which blanks
+       every uncached image. Serve files from public/ as they are: compress and
+       size images before committing them. */
+    unoptimized: true,
     qualities: [75, 90],
     remotePatterns: [
       {
