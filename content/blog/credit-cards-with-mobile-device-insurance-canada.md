@@ -3,7 +3,7 @@ title: Credit Cards With Mobile Phone Insurance in Canada
 description: Which Canadian credit cards include mobile device insurance, including 15 with no annual fee, what each issuer lists as its coverage limit, and how the coverage is triggered.
 tags: [insurance, mobile-device, no-fee]
 publishedAt: 2026-12-07
-coverImg: /images/blog/credit-cards-with-mobile-device-insurance-canada.webp
+coverImg: /images/blog/credit-cards-with-mobile-device-insurance-canada-cards.webp
 ---
 
 ## The Short Answer
