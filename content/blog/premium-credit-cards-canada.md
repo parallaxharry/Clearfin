@@ -3,7 +3,7 @@ title: Premium Credit Cards in Canada: What $400 to $800 a Year Actually Buys
 description: The 10 Canadian cards that charge $395 or more, what each one gives back in fixed credits and lounge access, and the fee and benefit changes announced for January 2027.
 tags: [premium-cards, travel, annual-fees]
 publishedAt: 2026-12-07
-coverImg: /images/blog/premium-credit-cards-canada.webp
+coverImg: /images/blog/premium-credit-cards-canada-perks.webp
 ---
 
 ## The Short Answer
