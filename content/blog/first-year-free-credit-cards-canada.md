@@ -1,30 +1,32 @@
 ---
-title: First-Year-Free Credit Cards in Canada — Are They Worth It After Year One?
-description: 23 cards waive the annual fee for the first year. Here is what each one costs from month 13, and how much you need to spend for it to beat a no-fee card.
+title: First-Year-Free Credit Cards in Canada — What Does “First Year Rebated” Mean?
+metaTitle: What Does First Year Rebated Mean? | ClearFin Canada
+description: Learn when a first-year fee rebate appears, what to check before renewal and how to compare year-two rewards with a no-fee Canadian credit card.
+updatedAt: 2026-12-15
 tags: [annual-fees, fine-print]
 publishedAt: 2026-10-13
 coverImg: /images/blog/first-year-free-credit-cards-canada.webp
 ---
 
-## The Short Answer
+## What does “first year rebated” mean on a credit card?
 
-A first-year-free card is a normal fee-paying card with the first year's fee waived. From month 13 the full annual fee is charged automatically, every year, until you cancel or switch.
+**The issuer refunds the first year’s annual fee if you meet the offer conditions.** You may see a fee on your statement before the credit arrives. A waiver can prevent the charge from appearing in the first place. Neither wording promises a free second year.
 
-Of the 120 cards in our catalogue, **23 currently waive the first-year fee**. From year two they cost between **$29 and $199** a year, and more than half of them land between $120 and $139.
+For example, if a $139 annual fee appears and the issuer later posts a $139 rebate, your net annual fee for year one is $0. Interest and other charges still apply. Follow your statement’s payment instructions while you wait for the credit.
 
-Whether one is worth keeping comes down to a single number: how much you spend in its bonus categories. For the cash back cards below, that number ranges from **$290 a month** to more than **$1,100 a month** in groceries, depending on the card.
+## How do I qualify for the rebate?
 
-## What "First Year Free" Actually Means
+Check the offer you applied under. Look for the activation deadline, any required purchase, which cardholders qualify and when the credit should appear. For instance, [TD’s Cash Back Visa Infinite offer terms](https://www.td.com/ca/en/personal-banking/products/credit-cards/cash-back/cash-back-visa-infinite-card) describe an activation and first-purchase requirement. Save a copy of your own terms because offers change.
 
-The offer is a promotion on top of the card, not a feature of it. It applies to your first year only, and the card charges you the advertised annual fee starting second year.
+## Is it worth keeping the card in year two?
 
-The wording varies by issuer. TD and CIBC describe theirs as a **rebate**, while BMO, Scotiabank, ATB and PC describe a **waiver**. In practice a rebate usually means the fee appears on your statement and is credited back, so do not be alarmed if you see it charged in month one. The annual fee will be credited into your account in the form of a rebate.
+Compare the extra rewards with the renewal fee. If one card earns 3% and a [no-fee alternative](/best-no-fee-credit-cards-canada) earns 1% on the same eligible spending, the difference is two percentage points. Covering a $139 fee takes $6,950 a year, or about $579 a month, in those categories. That assumes you pay in full, stay within earning limits and get no extra value from other benefits.
 
-The offers also come and go. A card that is first-year-free today may not be next quarter, so treat the list below as a snapshot.
+Try the [Canadian credit card rewards calculator](/credit-card-calculator-canada) with your usual spending. Leave out any one-time welcome bonus when assessing renewal.
 
-## The 23 Cards and What They Cost From Year Two
+## 23 examples of fees after the first year
 
-Verified against our catalogue on **13 October 2026**.
+This table reflects ClearFin’s **13 October 2026** catalogue. Use it to compare renewal costs. Check each issuer’s current terms before applying because the offers and fees may have changed.
 
 | Card | Fee from year two | Rewards |
 | --- | --- | --- |
@@ -119,7 +121,5 @@ A month before, decide which of three things to do:
 You can also ask the bank whether a retention offer is available. Some issuers will waive or reduce the fee for another year to keep you. It is not guaranteed, but the call costs nothing.
 
 ## How to Use This
-
-A first-year-free card is a free trial. It is a good one, as long as you treat year one as the test and decide on year two with your own numbers.
 
 For cash back, compare your monthly grocery spend against the break-even table. For points, look at what you actually redeemed. For the low-rate cards, look at whether you carried a balance. Our [best cashback credit cards](/best-cashback-credit-cards-canada) and [best no-fee credit cards](/best-no-fee-credit-cards-canada) pages are ranked on merit, and are a good place to look if year two says it is time to switch.
