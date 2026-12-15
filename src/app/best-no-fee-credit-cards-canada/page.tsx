@@ -8,12 +8,12 @@ import SeoLayout from "@/components/SeoLayout";
 export const revalidate = 300;
 
 const pageUrl = "https://www.clearfin.ca/best-no-fee-credit-cards-canada";
-const pageTitle = "Best No Annual Fee Credit Cards in Canada for 2026";
+const pageTitle = "Best No-Fee Credit Cards in Canada for 2026";
 const pageDescription =
-  "Compare no annual fee credit cards in Canada for cash back, groceries and everyday spending. Review reward rates and limits before choosing a card.";
+  "Compare five Canadian credit cards with no annual fee. See when selectable categories beat a flat base rate and how to spot a temporary first-year rebate.";
 
 export const metadata: Metadata = {
-  title: "Best No Fee Credit Cards Canada: Cash Back & Rewards | ClearFin",
+  title: "Best No Annual Fee Credit Cards in Canada | 5 picks",
   description: pageDescription,
   keywords: [
     "best no annual fee credit cards Canada",
@@ -94,7 +94,7 @@ export default function BestNoFeeCreditCardsCanada() {
       url: "https://www.clearfin.ca",
     },
     datePublished: "2026-05-01",
-    dateModified: "2026-07-26",
+    dateModified: "2026-12-15",
   };
 
   return (
@@ -105,29 +105,34 @@ export default function BestNoFeeCreditCardsCanada() {
       />
       <SeoLayout
         title={pageTitle}
-        subtitle="A no-fee card is easy to keep, but the right one still needs to match your stores, categories and preferred reward type."
+        subtitle="Compare what you earn at your regular stores and how easily you can use the rewards."
         breadcrumb={[
           { label: "Home", href: "/" },
           { label: "Credit Cards", href: "/credit-cards" },
           { label: "Best No-Fee Cards", href: pageUrl },
         ]}
-        lastUpdated="July 26, 2026"
+        lastUpdated="December 15, 2026"
       >
-        <p>
-          No annual fee does not mean no trade-offs. A no-fee card may have a
-          lower base rate, a spending cap on its best category, fewer insurance
-          benefits, or rewards tied to a specific group of stores. The upside is
-          simple: you do not have to earn back a fee before the card creates
-          value.
-        </p>
-        <p>
-          These five cards cover different needs rather than pretending one card
-          suits everybody. We checked the ongoing earn rates on official issuer
-          pages on July 26, 2026 and left short-lived welcome bonuses out of the
-          comparison.
-        </p>
-
         <AffiliateDisclosure rebates />
+        <h2>Which no-fee credit card earns more on everyday spending?</h2>
+        <p>
+          <Link href="/credit-cards/tangerine-money-back">Tangerine Money-Back</Link> works well when spending clusters in your chosen categories.{" "}
+          <Link href="/credit-cards/amex-simply-cash">SimplyCash from American Express</Link> has a higher base rate on other eligible purchases.
+          If you shop mainly at participating PC Optimum stores, compare PC Financial World Elite and check its income requirements.
+        </p>
+        <p>
+          Imagine $1,000 a month in purchases that qualify for the SimplyCash base rate, with no gas or groceries.
+          If $700 falls in your selected Tangerine categories, you earn $14 at 2% plus $1.50 on the other $300 at 0.5%.
+          That’s $15.50 versus $12.50 at 1.25% with SimplyCash. If only $300 qualifies for Tangerine’s bonus,
+          its return drops to $9.50. This assumes both cards are accepted and excludes promotions.
+        </p>
+        <h2>Does a first-year rebate count as no annual fee?</h2>
+        <p>
+          A <Link href="/blog/first-year-free-credit-cards-canada">first-year rebate</Link> can offset a fee temporarily.
+          The five cards below have a regular annual fee of $0. Interest, cash advance charges and foreign transaction fees can still apply.
+          To compare them with fee-based options, see our <Link href="/best-cashback-credit-cards-canada">cash back card guide</Link>.
+        </p>
+        <p>We grouped these five cards by spending habits and excluded temporary welcome bonuses. Confirm current fees and eligibility with each issuer before applying.</p>
         <h2>Five no-fee cards worth comparing</h2>
         <div className="seo-card-grid">
           {cards.map((card) => (
@@ -273,7 +278,7 @@ export default function BestNoFeeCreditCardsCanada() {
           </a>
           , and{" "}
           <a
-            href="https://www.bmo.com/en-ca/main/personal/credit-cards/choosing-a-no-annual-fee-card/"
+            href="https://www.bmo.com/main/personal/credit-cards/bmo-cashback-mastercard/"
             target="_blank"
             rel="noopener noreferrer"
           >

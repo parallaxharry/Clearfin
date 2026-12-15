@@ -12,6 +12,26 @@ type ReviewAnswer = {
 const td = "https://www.td.com/ca/en/personal-banking/products/credit-cards/";
 
 export const reviewAnswers: Partial<Record<string, ReviewAnswer>> = {
+  "triangle": {
+    title: "Canadian Tire Triangle Mastercard | Rewards and eligibility",
+    description: "See how Canadian Tire’s no-fee Triangle Mastercard earns CT Money on groceries, fuel and store purchases. Compare World Elite before applying online.",
+    lead: "The Triangle Mastercard from Canadian Tire Bank has no annual fee. It earns 4% in Canadian Tire Money on eligible purchases at Canadian Tire and participating partner stores. You redeem CT Money at participating retailers.",
+    question: "How much CT Money would I earn in a typical month?",
+    answer: "A $200 eligible pre-tax Canadian Tire purchase earns $8 in CT Money. Add $400 in eligible groceries at 1.5% and 60 litres at a participating Gas+ station at 5¢ per litre. That brings the total to $17. The grocery rate applies to the first $12,000 a year and excludes Costco and Walmart. To apply, select the standard Triangle Mastercard on Canadian Tire Bank’s site. Applicants must be Canadian residents of legal age in their province or territory.",
+    source: "https://triangle.canadiantire.ca/mastercard",
+    related: "/credit-cards/triangle-world-elite",
+    linkText: "Compare World Elite grocery rewards and income requirements",
+  },
+  "triangle-world-elite": {
+    title: "Triangle World Elite Mastercard | Eligibility and benefits",
+    description: "Check Canadian Tire Bank’s income requirements, online application process, grocery rewards and roadside assistance for the Triangle World Elite Mastercard.",
+    lead: "Canadian Tire Bank accepts Triangle World Elite Mastercard applications online. You must be a Canadian resident of legal age with at least $80,000 in annual personal income or $150,000 in household income. Approval is subject to a credit assessment.",
+    question: "How much more does World Elite earn on groceries?",
+    answer: "At $400 a month in eligible groceries, World Elite earns $144 a year in CT Money at 3%. The standard Triangle Mastercard earns $72 at 1.5%. Both grocery rates apply to the first $12,000 a year and exclude Costco and Walmart. Both cards have no annual fee. World Elite also includes a roadside assistance plan, so check coverage before paying for a separate membership.",
+    source: "https://triangle.canadiantire.ca/mastercard",
+    related: "/credit-cards/triangle",
+    linkText: "Review the standard Canadian Tire Triangle Mastercard",
+  },
   "cibc-costco": {
     title: "CIBC Costco Mastercard Canada | In-store vs. online rewards",
     description: "Compare cash back at Costco warehouses, Costco.ca and Costco Gas. See how a $500 purchase earns different amounts and how to redeem your certificate.",

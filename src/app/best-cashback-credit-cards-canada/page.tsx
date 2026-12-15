@@ -8,12 +8,12 @@ import SeoLayout from "@/components/SeoLayout";
 export const revalidate = 300;
 
 const pageUrl = "https://www.clearfin.ca/best-cashback-credit-cards-canada";
-const pageTitle = "Best Cashback Credit Cards in Canada for 2026";
+const pageTitle = "Best Cash Back Credit Cards in Canada for 2026";
 const pageDescription =
-  "Compare cash back credit cards in Canada for groceries, gas and recurring bills. See annual fees, category limits and how to estimate rewards after fees.";
+  "Compare five Canadian cash back cards by grocery limits, bill payments and annual fees. See what $800 in groceries earns on BMO and Tangerine Mastercards.";
 
 export const metadata: Metadata = {
-  title: "Best Cash Back Credit Cards Canada: Compare Rewards | ClearFin",
+  title: "Best Cash Back Credit Cards in Canada | Rates and caps",
   description: pageDescription,
   keywords: [
     "best cash back credit cards Canada",
@@ -65,7 +65,7 @@ const cards = [
     issuer: "BMO",
     label: "Several everyday bonus categories",
     detail:
-      "5% on eligible groceries, 4% on transit, 3% on gas and EV charging, 2% on recurring bills and 1% on other purchases; $120 annual fee.",
+      "5% on the first $500 in eligible Canadian groceries per statement cycle, then 1%. Earn up to 4% on transit, 3% on gas and EV charging and 2% on recurring bills. Annual fee of $139.",
     take:
       "The headline rates are attractive, but check each category's monthly cap before estimating your return.",
   },
@@ -94,7 +94,7 @@ export default function BestCashbackCreditCardsCanada() {
       url: "https://www.clearfin.ca",
     },
     datePublished: "2026-05-01",
-    dateModified: "2026-07-26",
+    dateModified: "2026-12-15",
   };
 
   return (
@@ -105,29 +105,34 @@ export default function BestCashbackCreditCardsCanada() {
       />
       <SeoLayout
         title={pageTitle}
-        subtitle="Cash back is easy to value, but the best card still depends on where you spend and how much of an annual fee you can recover."
+        subtitle="Choose a card using the rewards you keep after spending limits and annual fees."
         breadcrumb={[
           { label: "Home", href: "/" },
           { label: "Credit Cards", href: "/credit-cards" },
           { label: "Best Cashback", href: pageUrl },
         ]}
-        lastUpdated="July 26, 2026"
+        lastUpdated="December 15, 2026"
       >
-        <p>
-          Cash back is the least mysterious credit card reward: one dollar of
-          cash back is one dollar. The complicated part is everything around
-          it. The biggest earn rate may apply only to one category, only up to a
-          spending limit, and only when the merchant is coded the way the issuer
-          expects.
-        </p>
-        <p>
-          So this is not a universal ranking. These are five useful starting
-          points for different types of Canadian spending. We checked the
-          ongoing earn rates and annual fees on issuer pages on July 26, 2026.
-          Welcome offers change often and are not used to decide the order.
-        </p>
-
         <AffiliateDisclosure rebates />
+        <h2>Which cash back card fits your spending?</h2>
+        <p>
+          For groceries and recurring bills, start with <Link href="/credit-cards/scotia-momentum-infinite">Scotia Momentum Visa Infinite</Link>.
+          For groceries and gas, compare <Link href="/credit-cards/cibc-dividend-infinite">CIBC Dividend Visa Infinite</Link>.
+          If you want to choose your own categories without an annual fee, start with Tangerine.
+        </p>
+        <h2>Which cash back Mastercard pays more on $800 in groceries?</h2>
+        <p>
+          On $800 in eligible Canadian groceries in one statement cycle, <Link href="/credit-cards/bmo-cashback-world-elite">BMO CashBack World Elite</Link> earns
+          $25 on the first $500 at 5% and $3 on the remaining $300 at 1%. That’s $28.
+          With groceries selected, <Link href="/credit-cards/tangerine-money-back">Tangerine Money-Back</Link> earns $16 at 2%.
+        </p>
+        <p>
+          Repeat that spending for 12 cycles and BMO returns $197 after its $139 annual fee.
+          Tangerine returns $192. The difference is just $5 a year on groceries alone.
+          This example excludes welcome offers, interest, fee rebates and other purchases.
+          Check how your supermarket is classified before counting on the bonus.
+        </p>
+        <p>We grouped these five cards by spending habits and excluded temporary welcome bonuses. Confirm current fees and eligibility with each issuer before applying.</p>
         <h2>Five cash back cards worth comparing</h2>
         <div className="seo-card-grid">
           {cards.map((card) => (
@@ -176,7 +181,7 @@ export default function BestCashbackCreditCardsCanada() {
               </tr>
               <tr>
                 <td>BMO CashBack World Elite</td>
-                <td>$120</td>
+                <td>$139</td>
                 <td>You spend across groceries, transit, gas and bills</td>
                 <td>Monthly category caps can change the result</td>
               </tr>
@@ -263,7 +268,7 @@ export default function BestCashbackCreditCardsCanada() {
           </a>
           ,{" "}
           <a
-            href="https://www.scotiabank.com/ca/en/personal/loans-lines/help-me-choose-payments/momentum-visa-infinite.html"
+            href="https://www.scotiabank.com/ca/en/personal/credit-cards/visa/momentum-infinite-card.html"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -271,7 +276,7 @@ export default function BestCashbackCreditCardsCanada() {
           </a>
           ,{" "}
           <a
-            href="https://www.bmo.com/en-ca/main/personal/credit-cards/what-are-credit-card-fees/"
+            href="https://www.bmo.com/en-ca/main/personal/credit-cards/bmo-cashback-world-elite-mastercard/"
             target="_blank"
             rel="noopener noreferrer"
           >
