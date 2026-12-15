@@ -1,3 +1,4 @@
+import { reviewAnswers } from "@/lib/cardReviewAnswers";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -52,8 +53,9 @@ export async function generateMetadata({
   if (!card) return { title: "Card not found | ClearFin" };
 
   const feeText = card.annualFee > 0 ? `$${card.annualFee}/year` : "no annual fee";
-  const title = cardSeoTitle(card.name);
-  const description = `Review ${card.name}: ${feeText}, reward rates, welcome offer and key benefits. See whether it fits your spending on ClearFin.`;
+  const review = reviewAnswers[card.id];
+  const title = review?.title ?? cardSeoTitle(card.name);
+  const description = review?.description ?? `Review ${card.name}: ${feeText}, reward rates, welcome offer and key benefits. See whether it fits your spending on ClearFin.`;
 
   return {
     title,
@@ -230,6 +232,8 @@ export default async function CardPage({
   const { id } = await params;
   const card = await getCard(id);
   if (!card) notFound();
+  const review = reviewAnswers[card.id];
+  const existingOnly = card.id === "td-emerald";
   // Hand-written showcase (benefitShowcase.ts) when one exists, else the automatic one.
   const earnCaps = displayCaps(card.earnCaps?.reward_caps); // normalised; empty entries dropped
   const pagePhotos = new Set<string>(); // shared so no photo repeats between Benefits and Insurance
@@ -436,17 +440,23 @@ export default async function CardPage({
               {card.network ? ` · ${card.network}` : ""}
             </p>
             <h1 className="cardpg-title">{card.name}</h1>
-            <p className="cardpg-lede">{heroLede}</p>
-            {card.bankUrl ? (
+            <p className="cardpg-lede">{review?.lead ?? heroLede}</p>
+            {!existingOnly && card.bankUrl ? (
               <AffiliateDisclosure rebates={getFinlyRebate(card.id, card.bankUrl) !== null} />
             ) : null}
             <div className="cardpg-hero-actions">
-              {card.bankUrl ? (
+              {!existingOnly && card.bankUrl ? (
                 <TrackedApplyLink cardId={card.id} href={card.bankUrl} issuer={card.issuer} />
               ) : null}
-              <Link href="/credit-card-calculator-canada" className="cardpg-cta-secondary">
-                Calculate my rewards
-              </Link>
+              {existingOnly ? (
+                <Link href="/compare-credit-cards-canada" className="cardpg-cta-secondary">
+                  Compare other cards
+                </Link>
+              ) : (
+                <Link href="/credit-card-calculator-canada" className="cardpg-cta-secondary">
+                  Calculate my rewards
+                </Link>
+              )}
             </div>
             <div className="cardpg-trustline">
               <span>Independent comparison</span>
@@ -457,11 +467,11 @@ export default async function CardPage({
           </div>
 
           <div className="cardpg-hero-media">
-            <FinlyRebateBadge
+            {!existingOnly && <FinlyRebateBadge
               cardId={card.id}
               applicationUrl={card.bankUrl}
               className="finly-rebate-badge-detail"
-            />
+            />}
             {card.img ? (
               <Image
                 src={card.img}
@@ -475,6 +485,18 @@ export default async function CardPage({
             {card.badge ? <span className="cardpg-badge">{card.badge}</span> : null}
           </div>
         </header>
+        {existingOnly && review ? (
+          <article className="cardpg-block">
+            <h2 className="cardpg-h2">{review.question}</h2>
+            <p className="cardpg-intro">{review.answer}</p>
+            <p className="cardpg-disclosure">
+              <a href={review.source}>TD’s account information for existing cardholders</a>
+              {" · "}
+              <a href="https://www.td.com/content/dam/tdct/document/pdf/personal-banking/12128-599186-cha-25-a1-en.pdf#page=19">TD cardholder agreement (PDF)</a>
+            </p>
+          </article>
+        ) : (
+          <>
 
         <dl className="cardpg-hero-stats cardpg-keyfacts">
           {heroStats.map((s) => (
@@ -489,6 +511,17 @@ export default async function CardPage({
         <div className="cardpg-editorial">
           <article className="cardpg-bottomline">
             <div className="cardpg-bottomline-kicker">The ClearFin bottom line</div>
+            {review ? (
+              <>
+                <h2>{review.question}</h2>
+                <p>{review.answer}</p>
+                <p><Link href={review.related}>{review.linkText}</Link></p>
+                <small className="cardpg-reviewed">
+                  <a href={review.source}>Check {card.issuer} terms</a>
+                </small>
+              </>
+            ) : (
+              <>
             <h2>{card.badge || `${card.issuer} credit card`}</h2>
             <p>
               {card.editorialSummary ? `${card.editorialSummary} ` : ""}
@@ -508,6 +541,8 @@ export default async function CardPage({
                     : "Official issuer catalogue"}
               </small>
             ) : null}
+              </>
+            )}
           </article>
           <nav className="cardpg-onpage" aria-label="On this page">
             <span>On this page</span>
@@ -869,6 +904,8 @@ export default async function CardPage({
             : <> Confirm current terms on the <a href={card.sourceUrl} target="_blank" rel="noopener noreferrer">issuer&apos;s official page</a>.</>
           : null}
         </p>
+          </>
+        )}
       </main>
 
       <SiteFooter />
