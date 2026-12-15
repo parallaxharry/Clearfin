@@ -14,6 +14,7 @@ import "./globals.css";
 const ChatWidget = dynamic(() => import("@/components/ChatWidget"));
 
 const GOOGLE_ANALYTICS_ID = "G-7E7SRWHXL4";
+const SECONDARY_GOOGLE_ANALYTICS_ID = "G-5TSNQK9G8P";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.clearfin.ca"),
@@ -122,6 +123,7 @@ export default async function RootLayout({
             window.gtag = window.gtag || function(){dataLayer.push(arguments);}
             window.gtag("js", new Date());
             window.gtag("config", "${GOOGLE_ANALYTICS_ID}");
+            window.gtag("config", "${SECONDARY_GOOGLE_ANALYTICS_ID}");
           `}
         </Script>
         <script
