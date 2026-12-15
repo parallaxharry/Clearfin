@@ -4,6 +4,17 @@ import { CARDS, type CardDef, type SpendKey } from "@/lib/cards";
 import type { SearchCard, RichSearchCard } from "@/lib/searchIndex";
 import { CARD_REVIEW_ENRICHMENT, type CardResearchLevel } from "@/lib/cardReviewData";
 
+// Retired issuer URLs can still appear in older catalogue rows. Preserve all other destinations.
+function currentApplicationUrl(url: string | null | undefined) {
+  if (url === "https://www.canadiantire.ca/en/credit-services/triangle-mastercard.html") {
+    return "https://www.ctfs.com/content/ctfs3/en/credit-cards.html";
+  }
+  if (url === "https://www.canadiantire.ca/en/credit-services/triangle-world-elite-mastercard.html") {
+    return "https://www.ctfs.com/content/ctfs3/en/triangle-world-elite-mastercard.html";
+  }
+  return url ?? null;
+}
+
 // ---------- Rich card_catalog shapes (jsonb) ----------
 
 export interface WelcomeBonusStage {
@@ -384,7 +395,7 @@ function merge(row: CardCatalogRow | null, fallback: CardDef | undefined): CardD
     badge: row?.badge ?? fallback?.badge ?? "",
     color: row?.color ?? fallback?.color ?? "var(--accent)",
     img: row?.img ?? fallback?.img ?? "",
-    bankUrl: row?.bank_url ?? fallback?.bankUrl ?? "",
+    bankUrl: currentApplicationUrl(row?.bank_url) ?? fallback?.bankUrl ?? "",
     network: row?.network ?? null,
     rewardProgram: resolvedRewardProgram,
     firstYearFree: row?.first_year_free ?? null,
@@ -562,7 +573,7 @@ export const getCatalogDisplayMap = cache(async (): Promise<Record<string, Catal
       issuer: r.issuer,
       img: r.img,
       badge: r.badge,
-      bankUrl: r.bank_url,
+      bankUrl: currentApplicationUrl(r.bank_url),
       rewards: r.rewards ?? [],
       minIncome: typeof r.min_income_personal === "number" ? r.min_income_personal : null,
       minHouseholdIncome: typeof r.min_income_household === "number" ? r.min_income_household : null,
@@ -656,7 +667,7 @@ export const getCatalogOrderedCards = cache(async (): Promise<CatalogListCard[]>
     img: row.img ?? CARDS.find((c) => c.id === (staticIdByCatalogId.get(row.id) ?? row.id))?.img ?? "",
     annualFee: row.annual_fee,
     badge: row.badge ?? "",
-    bankUrl: row.bank_url,
+    bankUrl: currentApplicationUrl(row.bank_url),
   }));
 });
 

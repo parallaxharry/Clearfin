@@ -10,10 +10,10 @@ export const revalidate = 300;
 const pageUrl = "https://www.clearfin.ca/best-travel-credit-cards-canada";
 const pageTitle = "Best Travel Credit Cards in Canada for 2026";
 const pageDescription =
-  "Compare travel credit cards in Canada for Aeroplan, flexible points and airport benefits. Weigh annual fees, foreign transaction fees and redemption options.";
+  "Compare five Canadian travel rewards cards for Air Canada flights, flexible bookings and foreign purchases. Calculate what a redemption is worth after taxes.";
 
 export const metadata: Metadata = {
-  title: "Best Travel Credit Cards Canada: Points & Fees | ClearFin",
+  title: "Best Travel Credit Cards in Canada | Flights, FX and fees",
   description: pageDescription,
   keywords: [
     "best travel credit cards Canada",
@@ -74,7 +74,7 @@ const cards = [
     issuer: "American Express",
     label: "For earning travel points through food spending",
     detail:
-      "5 Membership Rewards points per dollar on eligible Canadian eats and drinks, subject to a monthly limit; $15.99 monthly fee.",
+      "5 Membership Rewards points per dollar on eligible Canadian eats and drinks, subject to a monthly limit. The fee is $15.99 a month outside Quebec and $191.88 annually in Quebec.",
     take:
       "It is an everyday earning card first. It suits travellers who know how they want to redeem or transfer Membership Rewards points.",
   },
@@ -94,7 +94,7 @@ export default function BestTravelCreditCardsCanada() {
       url: "https://www.clearfin.ca",
     },
     datePublished: "2026-05-01",
-    dateModified: "2026-07-26",
+    dateModified: "2026-12-15",
   };
 
   return (
@@ -105,30 +105,33 @@ export default function BestTravelCreditCardsCanada() {
       />
       <SeoLayout
         title={pageTitle}
-        subtitle="A travel card should fit the airline you use, the way you redeem points and the benefits you would otherwise pay for."
+        subtitle="Start with your next trip. The airline, baggage fees and currency you pay in can change which card comes out ahead."
         breadcrumb={[
           { label: "Home", href: "/" },
           { label: "Credit Cards", href: "/credit-cards" },
           { label: "Best Travel Cards", href: pageUrl },
         ]}
-        lastUpdated="July 26, 2026"
+        lastUpdated="December 15, 2026"
       >
-        <p>
-          Travel credit cards are difficult to rank honestly because two people
-          can redeem the same number of points for very different value. One
-          traveller wants an Air Canada checked bag. Another wants to book any
-          airline. Someone else spends enough in foreign currencies that
-          avoiding the usual foreign transaction fee matters more than airport
-          perks.
-        </p>
-        <p>
-          We grouped these cards by the job they do best. Ongoing fees and earn
-          rates were checked against official issuer pages on July 26, 2026.
-          Welcome offers can change quickly, so they are not the foundation of
-          this comparison.
-        </p>
-
         <AffiliateDisclosure rebates />
+        <h2>Which travel rewards card fits your next trip?</h2>
+        <p>
+          If you regularly pay to check a bag on eligible Air Canada flights, start with <Link href="/credit-cards/td-aeroplan">TD Aeroplan Visa Infinite</Link>.
+          If you usually choose the lowest fare across airlines, compare <Link href="/credit-cards/rbc-avion">RBC Avion Visa Infinite</Link>.
+          For spending abroad, <Link href="/credit-cards/scotia-passport">Scotiabank Passport Visa Infinite</Link> waives the foreign transaction fee. The exchange rate still applies.
+        </p>
+        <h2>What are 25,000 travel points worth?</h2>
+        <p>
+          Suppose the same round trip costs $450 in cash or 25,000 points plus $100 in taxes and fees.
+          Redeeming points saves $350, or 1.4 cents per point. If a comparable flight you would actually book costs $300,
+          the savings fall to $200, or 0.8 cents per point. Compare similar baggage and cancellation rules.
+        </p>
+        <p>
+          For a separate check, $4,000 of foreign spending in Canadian dollars would cost $100 in fees on a card charging 2.5%.
+          That saving alone leaves $50 of a $150 annual fee to cover through rewards or benefits.
+          Compare the <Link href="/best-no-fee-credit-cards-canada">no-fee alternatives</Link> if you travel only occasionally.
+        </p>
+        <p>We grouped these five cards by spending habits and excluded temporary welcome bonuses. Confirm current fees and eligibility with each issuer before applying.</p>
         <h2>Five travel cards worth comparing</h2>
         <div className="seo-card-grid">
           {cards.map((card) => (
@@ -183,7 +186,7 @@ export default function BestTravelCreditCardsCanada() {
               </tr>
               <tr>
                 <td>American Express Cobalt</td>
-                <td>$15.99/month</td>
+                <td>$15.99/month ($191.88/year in Quebec)</td>
                 <td>Building travel points through eligible food spending</td>
                 <td>Can I use the points well and shop where Amex is accepted?</td>
               </tr>
