@@ -14,6 +14,11 @@ import ClearFinWordmark from "@/components/ClearFinWordmark";
 import InstitutionMarquee from "@/components/InstitutionMarquee";
 import SiteFooter from "@/components/SiteFooter";
 
+// Bing Webmaster Tools checks this public tag to maintain site verification.
+export const metadata = {
+  verification: { other: { "msvalidate.01": "019C8FEF292A4B477800DA88BDDAA203" } },
+};
+
 // ISR: home-page card display refreshes from Supabase card_catalog every ~5 min.
 export const revalidate = 300;
 
