@@ -11,6 +11,7 @@ import { useSpend } from "@/context/SpendContext";
 import { useCatalog } from "@/context/CatalogContext";
 import { rankCards, qualifiesByIncome, REWARD_MODEL_VERSION } from "@/lib/rewardModel";
 import CalculatorPreview from "@/components/CalculatorPreview";
+import { trackGa } from "@/lib/gaEvents";
 import { trackMetaAction } from "@/lib/metaPixel";
 import AffiliateDisclosure from "@/components/AffiliateDisclosure";
 import { getFinlyRebate } from "@/lib/finlyRebates";
@@ -73,6 +74,10 @@ export default function InteractiveTool() {
   const [animDir, setAnimDir] = useState<"in" | "out">("in");
   const [visible, setVisible] = useState(true);
   const [modalCard, setModalCard] = useState<(CardDef & { netValue: number }) | null>(null);
+
+  useEffect(() => {
+    if (toolState === "result") trackGa("calculator_complete", "calculator");
+  }, [toolState]);
 
   // Sync stepValue when entering a spend step or when a saved profile is restored.
   useEffect(() => {
@@ -142,6 +147,7 @@ export default function InteractiveTool() {
   };
 
   const handleRestart = () => {
+    trackGa("calculator_start", "calculator");
     transition(() => {
       setCurrentStep(0);
       onSpendChange(DEFAULT_SPEND);
@@ -199,6 +205,7 @@ export default function InteractiveTool() {
                   annual rewards after fees. Your assumptions stay visible.
                 </p>
                 <button className="gate-btn" onClick={() => {
+                  trackGa("calculator_start", "calculator");
                   setToolState("step");
                   setTimeout(() => {
                     document.getElementById("tool")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -544,6 +551,7 @@ export default function InteractiveTool() {
               rel={applyRel(modalCard.bankUrl)}
               className="card-modal-cta"
               onClick={() => {
+                trackGa("issuer_click", "calculator");
                 trackMetaAction("ApplyClick");
                 fetch("/api/track-click", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cardId: modalCard.id }) }).catch(() => {});
               }}

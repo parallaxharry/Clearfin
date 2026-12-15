@@ -1,5 +1,6 @@
 "use client";
 
+import { trackGa } from "@/lib/gaEvents";
 import { trackMetaAction } from "@/lib/metaPixel";
 import { applyLabel, applyRel } from "@/lib/applyLink";
 
@@ -36,7 +37,10 @@ export default function TrackedApplyLink({
       target="_blank"
       rel={applyRel(href)}
       className={className}
-      onClick={() => trackClick(cardId)}
+      onClick={() => {
+        trackGa("issuer_click", className === "seo-card-apply" ? "guide" : "card_review");
+        trackClick(cardId);
+      }}
     >
       <span>{applyLabel(issuer, href)}</span>
       <span className="cardpg-apply-arrow" aria-hidden="true">

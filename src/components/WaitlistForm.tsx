@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { trackGa } from "@/lib/gaEvents";
 import { trackMetaAction } from "@/lib/metaPixel";
 
 type Status = "idle" | "loading" | "success" | "error";
@@ -29,7 +30,10 @@ export default function WaitlistForm() {
         setStatus("success");
         setEmail("");
         // Existing addresses receive the same success UI without a second lead.
-        if (data.created === true) trackMetaAction("Lead");
+        if (data.created === true) {
+          trackGa("generate_lead", "waitlist");
+          trackMetaAction("Lead");
+        }
       } else {
         const data = await res.json();
         setErrorMsg(data.error || "Something went wrong. Try again.");

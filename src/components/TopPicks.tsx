@@ -9,6 +9,7 @@ import FinlyRebateBadge from "@/components/FinlyRebateBadge";
 import AffiliateDisclosure from "@/components/AffiliateDisclosure";
 import { getFinlyRebate } from "@/lib/finlyRebates";
 import { applyLabel, applyRel } from "@/lib/applyLink";
+import { trackGa } from "@/lib/gaEvents";
 import { trackMetaAction } from "@/lib/metaPixel";
 
 interface PickCard {
@@ -53,6 +54,7 @@ const PICKS: PickCard[] = CURATION.flatMap((pick) => {
 });
 
 async function trackClick(cardId: string) {
+  trackGa("issuer_click", "top_picks");
   trackMetaAction("ApplyClick");
   try {
     await fetch("/api/track-click", {
