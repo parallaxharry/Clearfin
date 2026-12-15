@@ -46,7 +46,7 @@ const aboutSchema = {
   "@type": "AboutPage",
   url: "https://www.clearfin.ca/about",
   mainEntity: {
-    "@context": "https://schema.org",
+    "@id": "https://www.clearfin.ca/#organization",
     "@type": "Organization",
     name: "ClearFin",
     alternateName: "ClearFin Digital Inc.",
@@ -117,8 +117,21 @@ export default async function AboutPage() {
           </p>
         </section>
 
-        <section className="info-section">
-          <h2>How we handle card information</h2>
+        <section className="info-section" id="editorial" style={{ scrollMarginTop: 110 }}>
+          <h2>How ClearFin compares cards</h2>
+          <p>
+            ClearFin Digital Inc. publishes the reviews and guides on this site. Articles
+            credited to the ClearFin Team or ClearFin Editorial Team are published collectively.
+            Our comparisons are educational. The issuer makes the application decision.
+          </p>
+          <p>
+            We estimate annual rewards using spending by category, the card’s earning
+            rates and an estimated redemption value for points. We subtract the annual
+            fee. For example, $12,000 in eligible purchases at 2% earns $240. After a
+            $120 annual fee, that leaves $120 before interest or other charges.
+            Spending caps, merchant classifications and redemption choices can change
+            your result. Check whether a first-year offer applies again at renewal.
+          </p>
           <p>
             We use issuer information, product pages, benefit guides, insurance
             certificates, and other primary sources where available. Card terms can
@@ -126,7 +139,7 @@ export default async function AboutPage() {
             and we encourage users to confirm current issuer terms before applying.
           </p>
           <p>
-            If you spot something that looks outdated or incorrect, email us at{" "}
+            To report an error, include the page link, the detail in question and an issuer source if available. Email us at{" "}
             <a href="mailto:info@clearfin.ca">info@clearfin.ca</a>. Corrections are part of
             maintaining the catalogue, not an afterthought.
           </p>

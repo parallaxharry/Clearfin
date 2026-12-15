@@ -1,3 +1,4 @@
+import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
@@ -45,7 +46,7 @@ export default function HowClearFinHelpsPage() {
     description: pageDescription,
     datePublished: "2026-08-10",
     dateModified: "2026-08-10",
-    author: { "@type": "Organization", name: "ClearFin Team", url: "https://www.clearfin.ca" },
+    author: { "@type": "Organization", name: "ClearFin Team", url: "https://www.clearfin.ca/about#editorial" },
     publisher: { "@type": "Organization", name: "ClearFin", url: "https://www.clearfin.ca" },
     mainEntityOfPage: pageUrl,
     image: "https://www.clearfin.ca/images/blog/how-clearfin-helps-photo.webp",
@@ -59,6 +60,11 @@ export default function HowClearFinHelpsPage() {
       />
       <Nav />
       <main className="catalog-page how-helps-page">
+        <BreadcrumbSchema items={[
+          { label: "Home", href: "/" },
+          { label: "Blog", href: "/blog" },
+          { label: "How ClearFin helps", href: pageUrl },
+        ]} />
         <nav className="blog-index-crumb" aria-label="Breadcrumb">
           <Link href="/">Home</Link>
           <span aria-hidden="true">›</span>
@@ -71,9 +77,10 @@ export default function HowClearFinHelpsPage() {
           <div className="home-seo-intro-inner">
             <div className="home-seo-intro-heading">
               <div className="home-seo-kicker">How ClearFin helps</div>
-              <h2 id="home-seo-intro-title">
+              <h1 id="home-seo-intro-title">
                 Compare Canadian credit cards around the way you <span>actually spend.</span>
-              </h2>
+              </h1>
+              <Link href="/about#editorial">By ClearFin Team</Link>
               <p className="home-seo-lede">
                 Credit card rewards look simple until you try to compare them.
                 Grocery rates can depend on the store, travel points can change

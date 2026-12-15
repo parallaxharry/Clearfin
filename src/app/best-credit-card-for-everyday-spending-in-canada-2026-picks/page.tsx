@@ -150,7 +150,7 @@ export default function BestEverydaySpendingCreditCardPage() {
         <p>
           For Canadians who spend heavily on groceries, restaurants, cafés, and
           food delivery, the{" "}
-          <Link href="/credit-cards/cobalt">American Express Cobalt Card</Link>{" "}
+          <Link href="/credit-cards/Amex-cobalt">American Express Cobalt Card</Link>{" "}
           is one of the strongest everyday options. It is widely known for high
           rewards in food-related categories and is often considered a strong
           lifestyle card for urban spenders.

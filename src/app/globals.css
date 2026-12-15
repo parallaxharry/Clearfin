@@ -2372,7 +2372,7 @@ section {
   background: #0071e3;
 }
 
-.home-seo-intro h2 {
+.home-seo-intro :is(h1, h2) {
   margin: 0;
   color: #1d1d1f;
   font-family: var(--font-archivo), system-ui, sans-serif;
@@ -2382,7 +2382,7 @@ section {
   letter-spacing: -0.055em;
 }
 
-.home-seo-intro h2 > span {
+.home-seo-intro :is(h1, h2) > span {
   color: #0071e3;
   background: linear-gradient(100deg, #0066cc 4%, #2997ff 96%);
   background-clip: text;
@@ -2526,7 +2526,7 @@ section {
   .home-seo-intro {
     padding: 76px 20px;
   }
-  .home-seo-intro h2 {
+  .home-seo-intro :is(h1, h2) {
     font-size: clamp(2.55rem, 13vw, 3.55rem);
   }
   .home-seo-story {

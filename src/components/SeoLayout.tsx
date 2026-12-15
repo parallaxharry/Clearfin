@@ -1,3 +1,4 @@
+import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import Image from "next/image";
 import Link from "next/link";
 import Nav from "@/components/Nav";
@@ -9,6 +10,7 @@ interface SeoLayoutProps {
   subtitle: string;
   breadcrumb: { label: string; href: string }[];
   lastUpdated: string;
+  author?: string;
   eyebrow?: string;
   heroImage?: string | null;
   heroImageAlt?: string;
@@ -20,6 +22,7 @@ export default function SeoLayout({
   subtitle,
   breadcrumb,
   lastUpdated,
+  author,
   eyebrow = "ClearFin editorial guide",
   heroImage,
   heroImageAlt,
@@ -33,6 +36,7 @@ export default function SeoLayout({
       <Nav />
 
       <main className="seo-main">
+        <BreadcrumbSchema items={breadcrumb} />
         {/* ── Breadcrumb ── */}
         <nav className="seo-breadcrumb" aria-label="Breadcrumb">
           {breadcrumb.map((crumb, i) => (
@@ -59,8 +63,8 @@ export default function SeoLayout({
             <p className="seo-hero-sub">{subtitle}</p>
             <div className="seo-hero-meta">
               <span className="seo-updated">Last updated: {lastUpdated}</span>
-              <span>Independent Canadian guide</span>
-              <span>Issuer terms checked before applying</span>
+              <Link href="/about#editorial">{author ? `By ${author}` : "How ClearFin compares cards"}</Link>
+              <Link href="/disclosures">How we make money</Link>
             </div>
           </div>
           {heroImage ? (
