@@ -10,6 +10,7 @@ import {
 import { useSpend } from "@/context/SpendContext";
 import { useCatalog } from "@/context/CatalogContext";
 import { getModelCards, rankCards } from "@/lib/rewardModel";
+import { trackGa } from "@/lib/gaEvents";
 import { trackMetaAction } from "@/lib/metaPixel";
 import AffiliateDisclosure from "@/components/AffiliateDisclosure";
 import { getFinlyRebate } from "@/lib/finlyRebates";
@@ -86,6 +87,7 @@ function CardColumn({
         <AffiliateDisclosure compact rebates={getFinlyRebate(card.id, card.bankUrl) !== null} />
         <a href={card.bankUrl} target="_blank" rel={applyRel(card.bankUrl)} className="card-modal-cta cmp-apply"
           onClick={() => {
+            trackGa("issuer_click", "comparison");
             trackMetaAction("ApplyClick");
             fetch("/api/track-click", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({cardId:card.id}) }).catch(() => {});
           }}>
@@ -251,11 +253,26 @@ export default function CompareSection() {
   const [queries, setQueries] = useState<[string, string]>(["", ""]);
   const [openSlot, setOpenSlot] = useState<0 | 1 | null>(null);
 
+  // Only count deliberate selections, never the default pair or a page reload.
+  const comparisonRequested = useRef(false);
+  const previousPair = useRef(selectedIds);
+  useEffect(() => {
+    const [left, right] = selectedIds;
+    const [oldLeft, oldRight] = previousPair.current;
+    if (comparisonRequested.current && left && right && left !== right &&
+        (left !== oldLeft || right !== oldRight)) {
+      trackGa("comparison_complete", "comparison");
+    }
+    previousPair.current = selectedIds;
+    comparisonRequested.current = false;
+  }, [selectedIds]);
+
   // Compare-from-search: ?compare=a,b on page load, and the clearfin:compare
   // event when the palette is used while this section is already mounted.
   useEffect(() => {
-    const apply = (ids: string[]) => {
+    const apply = (ids: string[], requested = false) => {
       const valid = ids.filter((id) => getModelCards(catalog).some((c) => c.id === id)).slice(0, 2);
+      comparisonRequested.current = requested && valid.length > 0;
       if (valid.length === 2) setSelectedIds([valid[0], valid[1]]);
       else if (valid.length === 1) setSelectedIds((prev) => [valid[0], prev[1]]);
     };
@@ -263,13 +280,14 @@ export default function CompareSection() {
     if (fromUrl) apply(fromUrl.split(","));
     const onCompare = (e: Event) => {
       const ids = (e as CustomEvent<{ ids?: string[] }>).detail?.ids;
-      if (ids) apply(ids);
+      if (ids) apply(ids, true);
     };
     window.addEventListener("clearfin:compare", onCompare);
     return () => window.removeEventListener("clearfin:compare", onCompare);
   }, [catalog]);
 
   const selectCard = (slot: 0 | 1, id: string) => {
+    comparisonRequested.current = true;
     if (selectedIds[slot] !== id && selectedIds[slot === 0 ? 1 : 0]) {
       trackMetaAction("CardComparison");
     }

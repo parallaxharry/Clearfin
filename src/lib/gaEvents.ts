@@ -1,0 +1,14 @@
+import { ANALYTICS_CONSENT_KEY, readConsent } from "./trackingConsent";
+
+type Action = "calculator_start" | "calculator_complete" | "comparison_complete" | "issuer_click" | "generate_lead";
+type Placement = "calculator" | "comparison" | "card_review" | "guide" | "top_picks" | "waitlist";
+
+// One command reaches both GA4 destinations. Never include form values or URLs.
+export function trackGa(action: Action, placement: Placement) {
+  if (typeof window === "undefined" || readConsent(ANALYTICS_CONSENT_KEY) !== "granted") return;
+  try {
+    window.gtag?.("event", action, { placement });
+  } catch {
+    // Analytics must not interrupt navigation or calculations.
+  }
+}
