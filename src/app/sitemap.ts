@@ -4,12 +4,11 @@ import { getPosts, getPostPath } from "@/lib/blog";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://www.clearfin.ca";
-  const now = new Date();
   const seoRefresh = new Date("2026-07-26");
 
   const posts = await getPosts();
   const blogPages: MetadataRoute.Sitemap = [
-    { url: `${baseUrl}/blog`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${baseUrl}/blog`, changeFrequency: "weekly", priority: 0.8 },
     ...posts.map((p) => ({
       url: `${baseUrl}${getPostPath(p)}`,
       lastModified: new Date(p.updatedAt),
@@ -24,7 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const cardIds = (await getAllCardIds()).filter((id) => id !== "cobalt");
   const cardPages: MetadataRoute.Sitemap = cardIds.map((id) => ({
     url: `${baseUrl}/credit-cards/${encodeURIComponent(id)}`,
-    lastModified: now,
+
     changeFrequency: "weekly" as const,
     priority: 0.7,
   }));
@@ -32,19 +31,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     {
       url: baseUrl,
-      lastModified: now,
+
       changeFrequency: "weekly",
       priority: 1,
     },
     {
       url: `${baseUrl}/best-credit-cards-canada`,
-      lastModified: now,
+
       changeFrequency: "monthly",
       priority: 0.9,
     },
     {
       url: `${baseUrl}/credit-cards`,
-      lastModified: now,
+
       changeFrequency: "weekly",
       priority: 0.9,
     },
@@ -56,19 +55,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}/credit-card-calculator-canada`,
-      lastModified: now,
+
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: `${baseUrl}/compare-credit-cards-canada`,
-      lastModified: now,
+
       changeFrequency: "weekly",
       priority: 0.85,
     },
     {
       url: `${baseUrl}/early-access`,
-      lastModified: now,
+
       changeFrequency: "monthly",
       priority: 0.6,
     },
@@ -86,7 +85,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}/best-points-credit-cards-canada`,
-      lastModified: now,
+
       changeFrequency: "monthly",
       priority: 0.8,
     },
@@ -104,7 +103,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}/best-student-credit-cards-canada`,
-      lastModified: now,
+
       changeFrequency: "monthly",
       priority: 0.8,
     },
@@ -116,31 +115,32 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}/about`,
-      lastModified: now,
+      lastModified: new Date("2026-12-15"),
+
       changeFrequency: "monthly",
       priority: 0.6,
     },
     {
       url: `${baseUrl}/contact`,
-      lastModified: now,
+
       changeFrequency: "monthly",
       priority: 0.5,
     },
     {
       url: `${baseUrl}/faq`,
-      lastModified: now,
+
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: `${baseUrl}/privacy`,
-      lastModified: now,
+
       changeFrequency: "yearly",
       priority: 0.3,
     },
     {
       url: `${baseUrl}/disclosures`,
-      lastModified: now,
+
       changeFrequency: "yearly",
       priority: 0.3,
     },

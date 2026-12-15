@@ -74,9 +74,10 @@ export default function BlogPostArticle({
     author: {
       "@type": "Organization",
       name: post.author,
-      url: SITE_URL,
+      url: SITE_URL + "/about#editorial",
     },
     publisher: {
+      "@id": SITE_URL + "/#organization",
       "@type": "Organization",
       name: "ClearFin",
       url: SITE_URL,
@@ -93,7 +94,7 @@ export default function BlogPostArticle({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema).replace(/</g, "\\u003c") }}
       />
       <SeoLayout
         title={post.title}
@@ -104,6 +105,7 @@ export default function BlogPostArticle({
           { label: post.title, href: path },
         ]}
         lastUpdated={formatPostDate(post.updatedAt)}
+        author={post.author}
         eyebrow="ClearFin blog"
         heroImage={BLOG_ARTWORK[post.slug]?.hero ?? coverImg}
         heroImageAlt={BLOG_ARTWORK[post.slug]?.alt ?? post.title}
@@ -145,7 +147,7 @@ export default function BlogPostArticle({
               const external = href?.startsWith("http");
               return (
                 <a
-                  href={href}
+                  href={href === "/credit-cards/cobalt" ? "/credit-cards/Amex-cobalt" : href}
                   target={external ? "_blank" : undefined}
                   rel={external ? "noopener noreferrer" : undefined}
                   {...props}

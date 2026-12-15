@@ -1,3 +1,4 @@
+import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import { reviewAnswers } from "@/lib/cardReviewAnswers";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -419,6 +420,24 @@ export default async function CardPage({
       <Nav />
 
       <main className="cardpg-main">
+        <BreadcrumbSchema items={[
+          { label: "Home", href: "/" },
+          { label: "All cards", href: "/credit-cards" },
+          { label: card.name, href: `/credit-cards/${encodeURIComponent(card.id)}` },
+        ]} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Article",
+            mainEntityOfPage: `https://www.clearfin.ca/credit-cards/${encodeURIComponent(card.id)}`,
+            headline: card.name,
+            description: review?.lead ?? heroLede,
+            image: card.img ? new URL(card.img, "https://www.clearfin.ca").href : undefined,
+            author: { "@type": "Organization", name: "ClearFin", url: "https://www.clearfin.ca/about#editorial" },
+            publisher: { "@id": "https://www.clearfin.ca/#organization" },
+            inLanguage: "en-CA",
+          }).replace(/</g, "\\u003c"),
+        }} />
         {/* ── Breadcrumb ── */}
         <nav className="seo-breadcrumb" aria-label="Breadcrumb">
           <Link href="/">Home</Link>
@@ -436,7 +455,7 @@ export default async function CardPage({
         <header className="cardpg-hero">
           <div className="cardpg-hero-copy">
             <p className="cardpg-eyebrow">
-              Independent ClearFin review · {card.issuer}
+              <Link href="/about#editorial">ClearFin review</Link> · {card.issuer}
               {card.network ? ` · ${card.network}` : ""}
             </p>
             <h1 className="cardpg-title">{card.name}</h1>
@@ -877,7 +896,7 @@ export default async function CardPage({
               {alternatives.map((alternative) => {
                 const alternativeBest = Math.max(...Object.values(alternative.rates));
                 return (
-                  <Link href={`/credit-cards/${alternative.id}`} key={alternative.id}>
+                  <Link href={`/credit-cards/${alternative.id === "cobalt" ? "Amex-cobalt" : alternative.id}`} key={alternative.id}>
                     <span>{alternative.issuer}</span>
                     <div className="cardpg-alternative-title">
                       <Image src={alternative.img} alt="" width={78} height={49} />
