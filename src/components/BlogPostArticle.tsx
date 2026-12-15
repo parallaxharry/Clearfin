@@ -160,6 +160,9 @@ export default function BlogPostArticle({
         >
           {post.bodyMd}
         </ReactMarkdown>
+        {post.slug === "credit-card-earn-rate-caps-canada" && (
+          <p>See the <a href="/best-grocery-credit-cards-canada#grocery-study">ClearFin grocery study</a> for a worked example of two $6,000 budgets and four cards, with a downloadable spreadsheet.</p>
+        )}
         {BLOG_ARTWORK[post.slug]?.guide ? (
           <figure style={{ margin: "40px 0" }}>
             <Image

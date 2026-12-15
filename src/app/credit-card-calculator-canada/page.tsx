@@ -163,6 +163,7 @@ export default async function CalculatorPage() {
           </div>
 
           <div className={styles.foot}>
+            If your grocery spending varies, check <Link href="/best-grocery-credit-cards-canada#grocery-study">how billing cycles affect cash back</Link> before using a monthly average.{" "}
             Already deciding between two specific cards? Open the{" "}
             <Link href="/compare-credit-cards-canada">
               side-by-side Canadian credit card comparison

@@ -572,6 +572,25 @@ export default async function CardPage({
         {/* ── Body: single-column content ── */}
         <div className="cardpg-body">
           <div className="cardpg-content">
+            {card.id === "td-platinum-travel" && (
+              <section className="cardpg-block">
+                <h2 className="cardpg-h2">Which TD travel credit card fits your trips?</h2>
+                <div style={{ overflowX: "auto" }}>
+                  <table style={{ width: "100%", textAlign: "left", borderSpacing: "8px 12px" }}>
+                    <thead><tr><th scope="col">TD card</th><th scope="col">Annual fee</th><th scope="col">When to consider it</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row"><Link href="/credit-cards/td-rewards-visa">Rewards Visa</Link></th><td>$0</td><td>You travel occasionally and want TD Rewards without a fixed cost.</td></tr>
+                      <tr><th scope="row">Platinum Travel Visa</th><td>$89</td><td>You use Expedia for TD and can cover the fee through extra rewards and benefits.</td></tr>
+                      <tr><th scope="row"><Link href="/credit-cards/td-first-class">First Class Travel Visa Infinite</Link></th><td>$139</td><td>You can use more than $50 in extra value over Platinum each year and meet the $60,000 personal or $100,000 household income minimum.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p className="cardpg-intro">
+                  All three earn TD Rewards Points. For Air Canada redemptions, compare the <Link href="/credit-cards/td-aeroplan">TD Aeroplan Visa Infinite</Link> separately.
+                  Check <a href="https://www.td.com/ca/en/personal-banking/products/credit-cards/travel-rewards">TD’s eligibility and current offers</a>. Fees above exclude introductory rebates.
+                </p>
+              </section>
+            )}
             <div className="cardpg-split">
             {/* ── Welcome bonus (promoted) ── */}
             <article className="cardpg-block" id="welcome-offer">

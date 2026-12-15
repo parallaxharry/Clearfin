@@ -10,7 +10,7 @@ export const revalidate = 300;
 const pageUrl = "https://www.clearfin.ca/best-grocery-credit-cards-canada";
 const pageTitle = "Best Grocery Credit Cards in Canada for 2026";
 const pageDescription =
-  "Compare Canadian grocery credit cards by store acceptance, earn rate, annual fee and spending limits. Find a card that fits where your household shops.";
+  "Compare grocery credit cards in Canada by store, fee and spending cap. See why the same $6,000 grocery bill earned up to $72 less in our four-card example.";
 
 export const metadata: Metadata = {
   title: "Best Grocery Credit Cards Canada 2026 | ClearFin",
@@ -94,7 +94,7 @@ export default function BestGroceryCreditCardsCanada() {
       url: "https://www.clearfin.ca",
     },
     datePublished: "2026-05-01",
-    dateModified: "2026-07-26",
+    dateModified: "2026-12-15",
   };
 
   return (
@@ -111,7 +111,7 @@ export default function BestGroceryCreditCardsCanada() {
           { label: "Credit Cards", href: "/credit-cards" },
           { label: "Best Grocery Cards", href: pageUrl },
         ]}
-        lastUpdated="July 26, 2026"
+        lastUpdated="December 15, 2026"
       >
         <p>
           Grocery rewards are unusually dependent on the details. Some cards
@@ -128,6 +128,44 @@ export default function BestGroceryCreditCardsCanada() {
         </p>
 
         <AffiliateDisclosure rebates />
+        <h2 id="grocery-study" style={{ scrollMarginTop: "112px" }}>Can the same $6,000 grocery bill earn less cash back?</h2>
+        <p>
+          <strong>Yes. In our four-card comparison, uneven spending cost up to $72 in annual rewards.</strong>{" "}
+          We compared $500 every statement with six statements of $200 alternating with six of $800.
+          Both households spent $6,000. Only one went over a $500 grocery cap.
+        </p>
+        <div className="seo-table-wrap">
+          <table className="seo-table">
+            <caption>ClearFin grocery study · Annual cash back in CAD after regular fees</caption>
+            <thead><tr><th scope="col">Card</th><th scope="col">Steady</th><th scope="col">Uneven</th><th scope="col">Lost rewards</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><Link href="/credit-cards/bmo-cashback">BMO CashBack Mastercard</Link></th><td>$180</td><td>$135</td><td>$45</td></tr>
+              <tr><th scope="row"><Link href="/credit-cards/bmo-cashback-world-elite">BMO CashBack World Elite</Link></th><td>$161</td><td>$89</td><td>$72</td></tr>
+              <tr><th scope="row"><Link href="/credit-cards/tangerine-money-back">Tangerine Money-Back</Link></th><td>$120</td><td>$120</td><td>$0</td></tr>
+              <tr><th scope="row"><Link href="/credit-cards/amex-simply-cash">Amex SimplyCash</Link></th><td>$120</td><td>$120</td><td>$0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Each $800 statement puts $300 above the cap. Over six statements that’s $1,800.
+          The <a href="https://www.bmo.com/en-ca/main/personal/credit-cards/bmo-cashback-world-elite-mastercard/">World Elite</a> rate drops from 5% to 1% on those dollars.
+          Multiply $1,800 by four percentage points and you get $72. After the $139 annual fee, $300 becomes $161 and $228 becomes $89.
+          On the <a href="https://www.bmo.com/main/personal/credit-cards/bmo-cashback-mastercard/">no-fee BMO card</a>, the rate falls from 3% to 0.5%, a $45 difference.
+        </p>
+        <p>
+          <a href="https://www.tangerine.ca/en/personal/spend/credit-cards/cash-back">Tangerine</a> pays 2% with groceries selected.
+          The 2% grocery rate on <a href="https://www.americanexpress.com/en-ca/benefits/simplycash-card/">SimplyCash</a> applies to the first $15,000 of eligible annual purchases.
+          Both have no annual fee.
+        </p>
+        <p>
+          <strong>How we calculated it.</strong> These are hypothetical purchases across 12 billing cycles at qualifying Canadian grocery stores that accept each card.
+          We assume payment in full and exclude promotions, fee rebates, other purchases and insurance.
+          Check your own statements against the <Link href="/blog/credit-card-earn-rate-caps-canada">spending caps</Link> before using a monthly average.
+        </p>
+        <p><a href="/ClearFin-Grocery-Scenarios.csv" download>Download all 20 calculations (CSV)</a>{" · "}
+          <Link href="/credit-card-calculator-canada">Estimate rewards for your spending</Link>
+        </p>
+
         <h2>Five grocery cards worth putting on your shortlist</h2>
         <div className="seo-card-grid">
           {cards.map((card) => (

@@ -132,8 +132,19 @@ export default function BestCashbackCreditCardsCanada() {
           This example excludes welcome offers, interest, fee rebates and other purchases.
           Check how your supermarket is classified before counting on the bonus.
         </p>
-        <p>We grouped these five cards by spending habits and excluded temporary welcome bonuses. Confirm current fees and eligibility with each issuer before applying.</p>
+        <p>
+          At the same $800 each cycle, the no-fee <Link href="/credit-cards/bmo-cashback">BMO CashBack Mastercard</Link> earns $16.50 per statement, or $198 annually.
+          See <Link href="/best-grocery-credit-cards-canada#grocery-study">how uneven grocery spending changes the ranking</Link>.
+        </p>
+        <h2>Is a $120 annual fee worth it for 4% cash back on groceries?</h2>
+        <p>
+          Compared with a free 2% card, you break even at $500 a month in eligible groceries.
+          The extra 2% on $6,000 a year covers the $120 fee. At $600 a month you come out $24 ahead per year.
+          This assumes both rates apply to every dollar, you pay in full and you use no other benefits or rebates.
+        </p>
         <h2>Five cash back cards worth comparing</h2>
+        <p>We grouped these five cards by spending habits and excluded temporary welcome bonuses. Confirm current fees and eligibility with each issuer before applying.</p>
+
         <div className="seo-card-grid">
           {cards.map((card) => (
             <div className="seo-card-box" key={card.name}>

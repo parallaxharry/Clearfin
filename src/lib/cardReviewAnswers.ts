@@ -12,6 +12,26 @@ type ReviewAnswer = {
 const td = "https://www.td.com/ca/en/personal-banking/products/credit-cards/";
 
 export const reviewAnswers: Partial<Record<string, ReviewAnswer>> = {
+  "pc-world-elite": {
+    title: "PC World Elite Mastercard Review | PC Insiders Compared",
+    description: "Compare PC World Elite and PC Insiders grocery rewards, eligibility and annual fees. See when the extra points and PC Express Pass cover $120.",
+    lead: "The PC Financial World Elite Mastercard has no annual fee and earns 3% back in PC Optimum points on eligible purchases at participating grocery stores. The minimum annual income is $80,000 personal or $150,000 household. PC Financial decides which tier you qualify for.",
+    question: "When does PC Insiders World Elite pay for itself?",
+    answer: "For in-store groceries alone, the two cards tie at $1,000 a month. PC Insiders earns 4% instead of 3%, so an extra 1% on $12,000 covers its regular $120 annual fee. If the included PC Express Pass saves you $60 a year in fees you would actually pay, the threshold falls to $500 a month. This assumes you redeem points for groceries and excludes pickup bonuses, promotions and other spending.",
+    related: "/credit-cards/pc-insiders",
+    linkText: "Check PC Insiders World Elite benefits and fees",
+    source: "https://www.pcfinancial.ca/en/credit-cards/world-elite/",
+  },
+  "td-platinum-travel": {
+    title: "TD Platinum Travel Visa Review | Compare TD Travel Cards",
+    description: "Compare TD Platinum Travel Visa with TD Rewards Visa and First Class Travel. Check the $89 fee, Expedia for TD earnings and when Aeroplan may fit.",
+    lead: "The TD Platinum Travel Visa costs $89 a year and earns 6 TD Rewards Points per dollar on eligible Expedia for TD bookings. It sits between the no-fee TD Rewards Visa and First Class Travel.",
+    question: "Is TD Platinum Travel worth $89 a year?",
+    answer: "A $1,000 eligible booking through Expedia for TD earns 6,000 TD Rewards Points on Platinum. To justify the fee, count only the extra value over your no-fee alternative. If the extra points are worth $40 to you over a year, you still need $49 in benefits you would otherwise pay for to break even.",
+    related: "/best-travel-credit-cards-canada",
+    linkText: "Compare travel credit cards across Canadian banks",
+    source: td + "travel-rewards/platinum-travel-visa-card",
+  },
   "triangle": {
     title: "Canadian Tire Triangle Mastercard | Rewards and eligibility",
     description: "See how Canadian Tire’s no-fee Triangle Mastercard earns CT Money on groceries, fuel and store purchases. Compare World Elite before applying online.",
