@@ -217,11 +217,10 @@ export default function BestNoFeeCreditCardsCanada() {
 
         <h2>Read the cap before trusting the top rate</h2>
         <p>
-          BMO CashBack earns 3% on eligible grocery purchases, but its
-          accelerated category has a monthly spending limit. SimplyCash has an
+          BMO CashBack earns 3% on the first $500 of eligible groceries per statement cycle. SimplyCash has an
           annual grocery limit on its 2% rate. CIBC also sets limits in its cash
           back terms. For an accurate estimate, apply the bonus rate only up to
-          the cap and the base rate after it.
+          the cap and the base rate after it. See <Link href="/best-grocery-credit-cards-canada#grocery-study">why the same $6,000 grocery budget earned $45 less on BMO CashBack</Link>.
         </p>
 
         <h2>No annual fee does not mean no interest</h2>

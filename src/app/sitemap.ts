@@ -91,7 +91,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}/best-grocery-credit-cards-canada`,
-      lastModified: seoRefresh,
+      lastModified: new Date("2026-12-15"),
       changeFrequency: "monthly",
       priority: 0.8,
     },
