@@ -79,3 +79,12 @@ test("COPY never says 'you are covered'", () => {
   for (const value of Object.values(m.COPY)) assert.doesNotMatch(value, /you are covered/i);
   assert.equal(m.COPY.footer, "The insurance certificate decides coverage. Read it or call the number below before you spend money.");
 });
+
+test("situationBySlug finds a known slug and returns null otherwise", () => {
+  assert.equal(m.situationBySlug("rental-car").name, "Rental car damage and theft");
+  assert.equal(m.situationBySlug("pet-insurance"), null);
+});
+
+test("formatCheckedDate gives a long Canadian date", () => {
+  assert.equal(m.formatCheckedDate("2026-12-05"), "5 December 2026");
+});

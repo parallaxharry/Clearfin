@@ -102,3 +102,15 @@ export function rankAlternatives<T extends { name: string; annualFee: number; he
   );
   return max === undefined ? sorted : sorted.slice(0, max);
 }
+
+export function situationBySlug(slug: string): { slug: SituationSlug; name: string } | null {
+  return SITUATIONS.find((situation) => situation.slug === slug) ?? null;
+}
+
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+/** "2026-12-05" → "5 December 2026" (no timezone shifts). */
+export function formatCheckedDate(checkedAt: string): string {
+  const [year, month, day] = checkedAt.split("-").map(Number);
+  return `${day} ${MONTHS[month - 1]} ${year}`;
+}
