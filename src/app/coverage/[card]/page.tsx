@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import SeoLayout from "@/components/SeoLayout";
+import TripPlanner from "@/components/coverage/TripPlanner";
 import styles from "@/components/coverage/coverage.module.css";
 import { getCard } from "@/lib/cardDetail";
 import { getAllCoverage, getCoverageBySlug } from "@/lib/coverageFiles";
 import { formatCheckedDate, SITUATIONS } from "@/lib/coverageModel";
+import { getPlannerCards } from "@/lib/coveragePlanner";
 
 export const revalidate = 300;
 
@@ -38,6 +40,7 @@ export default async function CoverageCardHub({ params }: { params: Promise<Para
   const { file, card } = await load(params);
   const listed = SITUATIONS.filter((s) => file.coverages[s.slug]);
   const included = listed.filter((s) => file.coverages[s.slug]?.status === "included");
+  const plannerCards = file.trip ? await getPlannerCards() : [];
 
   return (
     <SeoLayout
@@ -70,6 +73,13 @@ export default async function CoverageCardHub({ params }: { params: Promise<Para
           );
         })}
       </ul>
+      {file.trip ? (
+        <>
+          <h2>Planning a trip? Check how much of it the {card.name} covers</h2>
+          <TripPlanner cards={plannerCards} initialSlug={file.slug} compact />
+          <p><Link href="/coverage/trip-planner">Compare with other cards in the trip planner →</Link></p>
+        </>
+      ) : null}
       <h2>Source</h2>
       <p className={styles.source}>
         <a href={file.certificate.url} target="_blank" rel="noopener noreferrer">{file.certificate.title}</a>, {file.certificate.version}.

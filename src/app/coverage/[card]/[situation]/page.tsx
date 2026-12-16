@@ -15,6 +15,8 @@ export const revalidate = 300;
 
 type Params = { card: string; situation: string };
 
+const TRIP_LINK_SITUATIONS = new Set<string>(["emergency-medical", "trip-cancellation", "trip-interruption", "flight-delay", "baggage-delay", "lost-baggage"]);
+
 export async function generateStaticParams(): Promise<Params[]> {
   const files = getAllCoverage();
   assertCardIdsExist(files, await getAllCardIds());
@@ -142,6 +144,10 @@ export default async function CoverageToolPage({ params }: { params: Promise<Par
         max={3}
         heading={included ? `Other cards with ${situation.name.toLowerCase()} coverage` : `Cards that include ${situation.name.toLowerCase()} coverage`}
       />
+
+      {TRIP_LINK_SITUATIONS.has(situation.slug) ? (
+        <p><Link href="/coverage/trip-planner">Planning a trip? See how much of it your card covers →</Link></p>
+      ) : null}
 
       <h2>More about this card&rsquo;s coverage</h2>
       <ul className={styles.links}>

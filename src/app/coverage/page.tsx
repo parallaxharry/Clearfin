@@ -29,6 +29,9 @@ export default async function CoverageIndex() {
       breadcrumb={[{ label: "Home", href: "/" }, { label: "Coverage checker", href: "/coverage" }]}
       lastUpdated={new Date().toLocaleDateString("en-CA", { day: "numeric", month: "long", year: "numeric" })}
     >
+      <p className={styles.planCta}>
+        Planning a trip? <Link href="/coverage/trip-planner">See how many days and dollars your card covers →</Link>
+      </p>
       <h2>Pick your card</h2>
       <ul className={styles.hubList}>
         {cards.map(({ file, card }) => (

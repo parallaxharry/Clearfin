@@ -255,3 +255,24 @@ export function planTrip(trip: TripBlock, input: TripInput): TripResult {
 export function tripHeadline(daysCovered: number, days: number): string {
   return `Your card's certificate covers ${daysCovered} of ${days} days`;
 }
+
+/**
+ * Cards whose certificate covers this trip if it's paid on that card.
+ * Whole trip first; if none, all medical days; merit-ordered (fee, medical max, name). Never payout.
+ */
+export function recommendTrip<T extends { slug: string; name: string; annualFee: number; stale: boolean; trip: TripBlock }>(
+  cards: T[],
+  selectedSlug: string,
+  input: TripInput,
+  max = 3,
+): { kind: "whole" | "medical" | "none"; cards: T[] } {
+  const asCard: TripInput = { ...input, paidWith: "card" };
+  const scored = cards
+    .filter((c) => c.slug !== selectedSlug && !c.stale)
+    .map((c) => ({ card: c, result: planTrip(c.trip, asCard), headlineLimit: c.trip.medical?.maxPerPerson, name: c.name, annualFee: c.annualFee }));
+  for (const [kind, key] of [["whole", "coversWholeTrip"], ["medical", "coversAllMedicalDays"]] as const) {
+    const fits = scored.filter((s) => s.result[key]);
+    if (fits.length) return { kind, cards: rankAlternatives(fits, max).map((s) => s.card) };
+  }
+  return { kind: "none", cards: [] };
+}

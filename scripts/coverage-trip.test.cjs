@@ -192,3 +192,32 @@ test("validate: slug trip-planner is reserved", () => {
   const f = { ...file(undefined), slug: "trip-planner" };
   assert.match(v.validateCoverageFile(f, "trip-planner.json", new Date("2026-12-15")).join("\n"), /reserved/);
 });
+
+// recommendations
+const pc = (slug, annualFee, over = {}) => ({ slug, name: slug, annualFee, stale: false, trip: { ...cobaltLike(), ...over } });
+test("recommendTrip: whole-trip cards first, merit order, excludes selected and stale, paid on the card", () => {
+  const cards = [
+    pc("sel", 0, { cancellation: limit() }),
+    pc("pricey", 599, { cancellation: limit() }),
+    pc("free", 0, { cancellation: limit() }),
+    pc("old", 0, { cancellation: limit() }),
+    pc("medonly", 0),
+  ];
+  cards[3].stale = true;
+  const r = m.recommendTrip(cards, "sel", input({ paidWith: "other" }));
+  assert.equal(r.kind, "whole");
+  assert.deepEqual(plain(r.cards.map((c) => c.slug)), ["free", "pricey"]);
+});
+test("recommendTrip: no whole-trip card → cards covering all medical days", () => {
+  const r = m.recommendTrip([pc("a", 0), pc("b", 120)], "x", input());
+  assert.equal(r.kind, "medical");
+  assert.deepEqual(plain(r.cards.map((c) => c.slug)), ["a", "b"]);
+});
+test("recommendTrip: nothing fits → empty list", () => {
+  const r = m.recommendTrip([pc("a", 0)], "x", input({ oldestAge: 80 }));
+  assert.deepEqual(plain(r), { kind: "none", cards: [] });
+});
+test("recommendTrip: max 3", () => {
+  const cards = ["a", "b", "c", "d"].map((s) => pc(s, 0));
+  assert.equal(m.recommendTrip(cards, "x", input()).cards.length, 3);
+});

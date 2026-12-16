@@ -25,6 +25,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const coveragePages: MetadataRoute.Sitemap = coverageFiles.length
     ? [
         { url: `${baseUrl}/coverage`, changeFrequency: "monthly", priority: 0.8 },
+        ...(coverageFiles.some((f) => f.trip) ? [{ url: `${baseUrl}/coverage/trip-planner`, changeFrequency: "monthly" as const, priority: 0.8 }] : []),
         ...coverageFiles.flatMap((file) => [
           { url: `${baseUrl}/coverage/${file.slug}`, lastModified: new Date(file.checkedAt), changeFrequency: "monthly" as const, priority: 0.7 },
           ...Object.keys(file.coverages).map((situation) => ({
