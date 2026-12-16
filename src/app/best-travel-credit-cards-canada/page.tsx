@@ -10,7 +10,7 @@ export const revalidate = 300;
 const pageUrl = "https://www.clearfin.ca/best-travel-credit-cards-canada";
 const pageTitle = "Best Travel Credit Cards in Canada for 2026";
 const pageDescription =
-  "Compare five travel rewards cards for flights, checked bags and spending abroad. See how the same 25,000 points can save $200 or $350 on a round trip.";
+  "Compare three Canadian travel credit cards with no annual fee and five paid options. See when booking direct beats points and how foreign fees change the math.";
 
 export const metadata: Metadata = {
   title: "Best Travel Credit Cards in Canada | Points and Flight Costs",
@@ -94,7 +94,7 @@ export default function BestTravelCreditCardsCanada() {
       url: "https://www.clearfin.ca",
     },
     datePublished: "2026-05-01",
-    dateModified: "2026-12-15",
+    dateModified: "2026-12-16",
   };
 
   return (
@@ -111,7 +111,7 @@ export default function BestTravelCreditCardsCanada() {
           { label: "Credit Cards", href: "/credit-cards" },
           { label: "Best Travel Cards", href: pageUrl },
         ]}
-        lastUpdated="December 15, 2026"
+        lastUpdated="December 16, 2026"
       >
         <AffiliateDisclosure rebates />
         <h2>Which travel credit card is best for the way you fly?</h2>
@@ -119,6 +119,65 @@ export default function BestTravelCreditCardsCanada() {
           If you regularly pay to check a bag on eligible Air Canada flights, start with <Link href="/credit-cards/td-aeroplan">TD Aeroplan Visa Infinite</Link>.
           If you usually choose the lowest fare across airlines, compare <Link href="/credit-cards/rbc-avion">RBC Avion Visa Infinite</Link>.
           For spending abroad, <Link href="/credit-cards/scotia-passport">Scotiabank Passport Visa Infinite</Link> waives the foreign transaction fee. The exchange rate still applies.
+        </p>
+        <h2 id="no-annual-fee" style={{ scrollMarginTop: "8rem" }}>Which travel credit cards in Canada have no annual fee?</h2>
+        <p>
+          For occasional trips, compare three cards with a $0 ongoing annual fee. Start with the way you book.
+          A card that rewards booking through a portal can lose its advantage if the hotel charges less directly.
+        </p>
+        <div className="seo-table-wrap">
+          <table className="seo-table">
+            <thead>
+              <tr><th scope="col">How you travel</th><th scope="col">Card to compare</th><th scope="col">What to check</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">You book through Expedia For TD</th>
+                <td><Link href="/credit-cards/td-rewards-visa">TD Rewards Visa</Link></td>
+                <td>Earn 4 TD Rewards points per $1 on eligible Expedia For TD purchases. Compare the total price and cancellation terms with booking direct.</td>
+              </tr>
+              <tr>
+                <th scope="row">You book directly with Air Canada</th>
+                <td><Link href="/credit-cards/cibc-aeroplan-no-fee">CIBC Aeroplan Visa</Link></td>
+                <td>Earn 1 Aeroplan point per $1 on eligible direct Air Canada purchases. Check the points and cash needed for your route before valuing the rewards.</td>
+              </tr>
+              <tr>
+                <th scope="row">You switch between airlines and hotels</th>
+                <td><Link href="/credit-cards/amex-green">American Express Green Card</Link></td>
+                <td>Earn 1 Membership Rewards point per $1 in eligible purchases. Check Amex acceptance and how you plan to redeem your points.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>One hotel stay in Canada</h3>
+        <p>
+          Suppose a Calgary hotel costs $1,000 through Expedia For TD. Paying with TD Rewards Visa earns 4,000 points,
+          worth $20 toward a future Expedia For TD booking at 200 points per dollar. That brings the effective cost to $980
+          if you use all the points. At the same price, a hypothetical 1% cash back card returns $10.
+        </p>
+        <p>
+          Now suppose the hotel offers the same room directly for $980 with identical taxes and cancellation terms.
+          Paying with the 1% card earns $9.80, bringing the cost to $970.20. Booking direct wins by $9.80.
+          If you have no plans to book through the portal again, the direct discount is even more useful.
+        </p>
+        <h3>One trip abroad</h3>
+        <p>
+          A $0 annual fee tells you what it costs to keep the card. Foreign currency purchases can still carry a separate fee.
+          On the equivalent of C$2,000 abroad, a hypothetical 2.5% fee costs $50. Even $20 in rewards leaves you $30 behind
+          a card with no currency surcharge and no rewards, assuming the same exchange rate and annual fee.
+          Compare <Link href="/blog/no-foreign-transaction-fee-credit-cards-canada">foreign transaction fees</Link> before leaving.
+        </p>
+        <h3>What if you skip travel this year?</h3>
+        <p>
+          A $0 annual fee saves $150 against a $150 card if rewards are equal and you use none of the paid benefits.
+          If you prefer money you can use immediately, check the <Link href="/best-no-fee-credit-cards-canada">no-fee cash back options</Link>.
+          These examples assume payment in full and exclude welcome offers.
+        </p>
+        <p>
+          <strong>Issuer terms checked December 16, 2026</strong> · <a href="https://www.td.com/ca/en/personal-banking/products/credit-cards/travel-rewards">TD travel cards</a>
+          {" · "}<a href="https://www.td.com/content/dam/tdct/document/pdf/personal-banking/new-td-rewards-ts-and-cs-final-en.pdf">TD Rewards program terms (PDF)</a>
+          {" · "}<a href="https://www.cibc.com/en/personal-banking/credit-cards/aeroplan-cards.html">CIBC Aeroplan cards</a>
+          {" · "}<a href="https://www.americanexpress.com/ca/en/benefits/green-card/">Amex Green benefits</a>
         </p>
         <h2>What are 25,000 travel points worth?</h2>
         <p>
@@ -129,9 +188,8 @@ export default function BestTravelCreditCardsCanada() {
         <p>
           For a separate check, $4,000 of foreign spending in Canadian dollars would cost $100 in fees on a card charging 2.5%.
           That saving alone leaves $50 of a $150 annual fee to cover through rewards or benefits.
-          Compare the <Link href="/best-no-fee-credit-cards-canada">no-fee alternatives</Link> if you travel only occasionally.
         </p>
-        <p>We grouped these five cards by spending habits and excluded temporary welcome bonuses. Confirm current fees and eligibility with each issuer before applying.</p>
+        <p>We grouped the five paid cards below by spending habits and excluded temporary welcome bonuses. Confirm current fees and eligibility with each issuer before applying.</p>
         <h2>When are travel points worth more than cash back?</h2>
         <p>
           Suppose you earn one point per dollar on $20,000 a year. At 1.4 cents per point, those 20,000 points buy $280 of travel.
@@ -139,7 +197,7 @@ export default function BestTravelCreditCardsCanada() {
           If the travel card costs $100 more a year, you need 1.5 cents per point to break even before counting perks.
         </p>
         <p>Use the fare you would pay, then <Link href="/compare-credit-cards-canada">compare two cards</Link> or check the <Link href="/best-cashback-credit-cards-canada">cash back alternatives</Link>.</p>
-        <h2>Five travel cards worth comparing</h2>
+        <h2>Five travel cards with annual fees</h2>
         <div className="seo-card-grid">
           {cards.map((card) => (
             <div className="seo-card-box" key={card.name}>
@@ -155,7 +213,7 @@ export default function BestTravelCreditCardsCanada() {
         </div>
 
 
-        <h2>Quick comparison</h2>
+        <h2>Paid travel cards at a glance</h2>
         <div className="seo-table-wrap">
           <table className="seo-table">
             <thead>

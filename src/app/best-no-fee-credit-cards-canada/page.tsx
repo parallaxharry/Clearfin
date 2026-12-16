@@ -141,6 +141,9 @@ export default function BestNoFeeCreditCardsCanada() {
           To compare them with fee-based options, see our <Link href="/best-cashback-credit-cards-canada">cash back card guide</Link>.
         </p>
         <p>We grouped these five cards by spending habits and excluded temporary welcome bonuses. Confirm current fees and eligibility with each issuer before applying.</p>
+        <p>
+          Planning a trip? Compare <Link href="/best-travel-credit-cards-canada#no-annual-fee">three travel credit cards with no annual fee</Link> and see when a lower hotel price beats extra points.
+        </p>
         <h2>Five no-fee cards worth comparing</h2>
         <div className="seo-card-grid">
           {cards.map((card) => (
