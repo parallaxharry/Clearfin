@@ -32,7 +32,14 @@ export default async function CoverageIndex() {
       lastUpdated={new Date().toLocaleDateString("en-CA", { day: "numeric", month: "long", year: "numeric" })}
     >
       <CoverageStart
-        cards={cards.map(({ file, card }) => ({ href: `/coverage/${file.slug}`, label: card!.name, img: card!.img || undefined }))}
+        providers={Object.entries(
+          cards.reduce<Record<string, { href: string; label: string; img?: string }[]>>((acc, { file, card }) => {
+            (acc[card!.issuer] ??= []).push({ href: `/coverage/${file.slug}`, label: card!.name, img: card!.img || undefined });
+            return acc;
+          }, {}),
+        )
+          .sort(([a], [b]) => a.localeCompare(b))
+          .map(([name, items]) => ({ name, items }))}
         situations={situations.map((s) => ({ href: `/coverage/situation/${s.slug}`, label: s.name }))}
         showTrip={files.some((f) => f.trip)}
       />

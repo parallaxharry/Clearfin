@@ -13,6 +13,7 @@ import styles from "./start.module.css";
  */
 
 type Item = { href: string; label: string; img?: string };
+type Provider = { name: string; items: Item[] };
 type Choice = "card" | "situation";
 
 const CardIcon = () => (
@@ -38,7 +39,27 @@ function List({ items, id, hidden, label }: { items: Item[]; id: string; hidden:
   );
 }
 
-export default function CoverageStart({ cards, situations, showTrip }: { cards: Item[]; situations: Item[]; showTrip: boolean }) {
+/* Cards grouped by provider: each provider is a native <details>, so every card link stays in the HTML. */
+function Providers({ providers, id, hidden }: { providers: Provider[]; id: string; hidden: boolean }) {
+  return (
+    <div id={id} className={styles.providers} hidden={hidden} role="group" aria-label="Card providers">
+      {providers.map((p) => (
+        <details key={p.name} className={styles.provider}>
+          <summary className={styles.providerHead}>
+            <span>{p.name}</span>
+            <small>{p.items.length} card{p.items.length === 1 ? "" : "s"}</small>
+            <span aria-hidden="true" className={styles.caret}>
+              <svg viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6" /></svg>
+            </span>
+          </summary>
+          <List items={p.items} id={`${id}-${p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} hidden={false} label={`${p.name} cards`} />
+        </details>
+      ))}
+    </div>
+  );
+}
+
+export default function CoverageStart({ providers, situations, showTrip }: { providers: Provider[]; situations: Item[]; showTrip: boolean }) {
   const [open, setOpen] = useState<Choice | null>(null);
   const box = (choice: Choice, title: string, sub: string, icon: React.ReactNode) => (
     <button
@@ -61,10 +82,10 @@ export default function CoverageStart({ cards, situations, showTrip }: { cards: 
         {box("situation", "What went wrong", "Delay, lost bag, medical, phone…", <TripIcon />)}
       </div>
 
-      <List items={cards} id="start-card" hidden={open !== "card"} label="Cards" />
+      <Providers providers={providers} id="start-card" hidden={open !== "card"} />
       <List items={situations} id="start-situation" hidden={open !== "situation"} label="What went wrong" />
       <noscript>
-        <List items={cards} id="start-card-nojs" hidden={false} label="Cards" />
+        <Providers providers={providers} id="start-card-nojs" hidden={false} />
         <List items={situations} id="start-situation-nojs" hidden={false} label="What went wrong" />
       </noscript>
 
