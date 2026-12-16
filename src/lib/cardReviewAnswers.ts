@@ -5,6 +5,7 @@ type ReviewAnswer = {
   question: string;
   answer: string;
   details?: {
+    limits?: string;
     rewardLabel: string;
     rewards: string[];
     redemptions: string[];
@@ -106,11 +107,31 @@ export const reviewAnswers: Partial<Record<string, ReviewAnswer>> = {
     linkText: "Review the standard Canadian Tire Triangle Mastercard",
   },
   "cibc-costco": {
-    title: "CIBC Costco Mastercard Canada | In-store vs. online rewards",
-    description: "Compare cash back at Costco warehouses, Costco.ca and Costco Gas. See how a $500 purchase earns different amounts and how to redeem your certificate.",
-    lead: "The CIBC Costco Mastercard earns 1% on regular warehouse shopping, 2% on eligible Costco.ca orders and 3% at Costco Gas, subject to spending limits.",
-    question: "How much cash back does a $500 Costco purchase earn?",
-    answer: "A $500 warehouse purchase earns $5. The same eligible purchase at Costco.ca earns $10 while you’re within the online bonus limit. Compare the delivered price first. A price difference of more than $5 would outweigh the extra cash back. CIBC issues an annual certificate you can redeem at a Canadian Costco warehouse.",
+    title: "CIBC Costco Mastercard Canada Review | Warehouse, Gas & Online",
+    description: "What does the Costco credit card earn in Canada? Compare 1% in warehouses, 2% at Costco.ca and 3% at Costco Gas, plus annual limits and a $500 example.",
+    lead: "The CIBC Costco Mastercard earns 1% in Canadian Costco warehouses, 2% on the first $8,000 spent at Costco.ca each year and 3% at Costco Gas in Canada within a shared $5,000 annual fuel and charging limit.",
+    question: "Is the CIBC Costco Mastercard worth it for warehouse shopping?",
+    answer: "If you mostly shop in the warehouse, a Mastercard earning more than 1% there can pay more. A $500 warehouse purchase earns $5 with CIBC versus $7.50 at 1.5%. A $500 Costco.ca order earns $10 within the online limit. Check the delivered price before ordering online for the extra $5.",
+    details: {
+      rewardLabel: "Annual Costco certificate",
+      rewards: [
+        "3% at eligible restaurants",
+        "3% at Costco Gas in Canada and 2% at other eligible gas stations and EV charging stations, up to a shared annual limit",
+        "2% at Costco.ca up to a separate annual limit",
+        "1% on regular Costco warehouse shopping and other eligible purchases",
+      ],
+      limits: "Gas and eligible EV charging share the first $5,000 in net purchases each calendar year. Costco.ca has its own $8,000 limit. After each limit, that category earns 1% for the rest of the year. Both reset January 1.",
+      redemptions: [
+        "CIBC issues a cash back gift certificate in January. To keep the year’s rewards, the account must be open and in good standing and the primary cardholder’s Costco membership active on December 31.",
+        "Show the certificate in the CIBC app or bring a printed copy to a Canadian Costco warehouse. You cannot apply it directly to your credit card balance.",
+      ],
+      terms: "https://www.cibc.com/content/dam/cibc-public-assets/personal-banking/credit-cards/all-credit-cards/costco/documents/cibc-costco-evc-station-guide-en.pdf",
+      summary: "Suppose you spend $500 in the warehouse, $100 at Costco.ca and $200 at Costco Gas every month. Over a year, that earns $60 in store, $24 online and $72 at the pump. That’s $156 with CIBC versus $144 at a flat 1.5% on the same $9,600. This assumes eligible purchases, payment in full and no welcome offers or membership rewards.",
+      earning: "If you spend $6,000 a year at Costco Gas in Canada and buy no other fuel or charging, the first $5,000 earns $150 and the remaining $1,000 earns $10. That’s $160 in total. Your Costco.ca limit is still untouched.",
+      audience: "For an existing Costco member who fills up there regularly, the gas rewards can make up for the lower warehouse rate. If you spend $500 a month only in warehouses, a 1.5% card earns $90 a year compared with $60 from CIBC.",
+      pros: ["No annual credit card fee", "3% on eligible dining", "Fuel purchases leave the Costco.ca bonus limit intact"],
+      cons: ["A paid Costco membership is required", "Regular warehouse purchases earn 1%", "Rewards arrive once a year as a warehouse certificate"],
+    },
     source: "https://www.cibc.com/en/personal-banking/credit-cards/all-credit-cards/costco-mastercard.html",
     related: "/blog/best-credit-card-for-costco-canada",
     linkText: "Compare cards for Costco shopping in Canada",
