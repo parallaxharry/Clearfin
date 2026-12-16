@@ -132,7 +132,8 @@ export type PointsRule = "covered" | "taxes-on-card" | "not-covered" | "unclear"
 /** How the trip must be paid for this coverage to apply. */
 export interface PaymentTerms { card: CardRule; ownPoints: PointsRule; otherPoints: PointsRule }
 export interface MedicalTrip {
-  maxPerPerson: number;
+  /** Dollars per person, or "unlimited" when the certificate sets no dollar maximum. */
+  maxPerPerson: number | "unlimited";
   /** Ascending maxAge. Older than the last band → 0 days. */
   daysByAge: { maxAge: number; days: number }[];
   longerTrips: "first-days-only" | "not-covered";
@@ -169,7 +170,7 @@ export interface TripInput { paidWith: PaidWith; cost: number; travellers: numbe
 export type PartStatus = "covered" | "partly" | "not-covered" | "not-included" | "payment-not-met" | "check" | "needs-cost" | "needs-days";
 export interface LimitResult { status: PartStatus; amountCovered: number; shortBy: number }
 export interface TripResult {
-  medical: { status: PartStatus; daysCovered: number; maxPerPerson: number | null };
+  medical: { status: PartStatus; daysCovered: number; maxPerPerson: number | "unlimited" | null };
   cancellation: LimitResult;
   interruption: LimitResult;
   otherTravel: { slug: TravelSituation; payment: PaymentCheck }[];
@@ -277,7 +278,7 @@ export function recommendTrip<T extends { slug: string; name: string; annualFee:
   const asCard: TripInput = { ...input, paidWith: "card" };
   const scored = cards
     .filter((c) => c.slug !== selectedSlug && !c.stale)
-    .map((c) => ({ card: c, result: planTrip(c.trip, asCard), headlineLimit: c.trip.medical?.maxPerPerson, name: c.name, annualFee: c.annualFee }));
+    .map((c) => ({ card: c, result: planTrip(c.trip, asCard), headlineLimit: c.trip.medical?.maxPerPerson === "unlimited" ? Infinity : c.trip.medical?.maxPerPerson, name: c.name, annualFee: c.annualFee }));
   for (const [kind, key] of [["whole", "coversWholeTrip"], ["medical", "coversAllMedicalDays"]] as const) {
     const fits = scored.filter((s) => s.result[key]);
     if (fits.length) return { kind, cards: rankAlternatives(fits, max).map((s) => s.card) };

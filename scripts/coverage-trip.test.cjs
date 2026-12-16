@@ -237,3 +237,20 @@ test("validate: cardPortionOnly must be boolean when present", () => {
   assert.deepEqual(plain(errs(f(true))), []);
   assert.equal(errs(f("yes")).length, 1);
 });
+
+// unlimited medical (RBC certificates: "the maximum benefit for emergency medical insurance is unlimited")
+test("planTrip: unlimited medical maximum passes through", () => {
+  const t = { ...cobaltLike(), medical: { ...cobaltLike().medical, maxPerPerson: "unlimited" } };
+  assert.deepEqual(plain(m.planTrip(t, input()).medical), { status: "covered", daysCovered: 10, maxPerPerson: "unlimited" });
+});
+test("validate: medical maxPerPerson accepts 'unlimited', rejects other text", () => {
+  const f = (x) => ({ ...cobaltLike(), medical: { ...cobaltLike().medical, maxPerPerson: x } });
+  const errs = (trip) => v.validateCoverageFile({ slug: "x", cardId: "x", checkedAt: "2026-01-01", certificate: { url: "https://a.b/c.pdf", title: "t", version: "v", insurer: "i", quebecUrl: null }, coverages: {}, trip }, "x.json", new Date("2026-12-16")).filter((e) => e.includes("maxPerPerson"));
+  assert.deepEqual(plain(errs(f("unlimited"))), []);
+  assert.equal(errs(f("lots")).length, 1);
+});
+test("recommendTrip: unlimited medical ranks above any dollar limit", () => {
+  const mk = (slug, max) => ({ slug, name: slug, annualFee: 0, stale: false, trip: { ...cobaltLike(), medical: { ...cobaltLike().medical, maxPerPerson: max } } });
+  const r = m.recommendTrip([mk("a", 5000000), mk("b", "unlimited")], "x", input());
+  assert.deepEqual(plain(r.cards.map((c) => c.slug)), ["b", "a"]);
+});

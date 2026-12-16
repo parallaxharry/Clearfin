@@ -54,7 +54,7 @@ function checkTrip(trip: unknown, errors: string[]) {
   if (med !== null) {
     if (!isObj(med)) errors.push("trip.medical must be an object or null");
     else {
-      if (!isPositive(med.maxPerPerson)) errors.push("trip.medical.maxPerPerson must be a positive number");
+      if (!isPositive(med.maxPerPerson) && med.maxPerPerson !== "unlimited") errors.push("trip.medical.maxPerPerson must be a positive number or \"unlimited\"");
       const bands = med.daysByAge;
       const bandsOk =
         Array.isArray(bands) &&

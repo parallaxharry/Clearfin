@@ -38,6 +38,7 @@ const RANGE = {
 } as const;
 
 const money = (n: number) => `$${Math.round(n).toLocaleString("en-CA")}`;
+const perPerson = (max: number | "unlimited" | null) => (max === "unlimited" ? "with no dollar maximum in the certificate" : `up to ${money(max ?? 0)} per person`);
 const tel = (v: string) => `tel:${v.replace(/[^+\d]/g, "")}`;
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
 
@@ -378,9 +379,9 @@ export default function TripPlanner({
             <li>
               <div className={styles.ledgerHead}><strong>Emergency medical</strong><Pill tone={TONE[r.medical.status]}>{STATUS[r.medical.status]}</Pill></div>
               <p>
-                {r.medical.status === "covered" && `All ${days} days, up to ${money(r.medical.maxPerPerson!)} per person.`}
+                {r.medical.status === "covered" && `All ${days} days, ${perPerson(r.medical.maxPerPerson)}.`}
                 {r.medical.status === "partly" && (
-                  <>The first {r.medical.daysCovered} days, up to {money(r.medical.maxPerPerson!)} per person. Days {r.medical.daysCovered + 1} to {days}{" "}aren&rsquo;t covered.
+                  <>The first {r.medical.daysCovered} days, {perPerson(r.medical.maxPerPerson)}. Days {r.medical.daysCovered + 1} to {days}{" "}aren&rsquo;t covered.
                     {med?.topUpPhone ? <> Top-up coverage from the insurer: <a href={tel(med.topUpPhone)}>{med.topUpPhone}</a>.</> : null}</>
                 )}
                 {r.medical.status === "not-covered" && (band && band.days > 0
