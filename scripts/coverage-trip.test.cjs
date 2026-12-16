@@ -254,3 +254,15 @@ test("recommendTrip: unlimited medical ranks above any dollar limit", () => {
   const r = m.recommendTrip([mk("a", 5000000), mk("b", "unlimited")], "x", input());
   assert.deepEqual(plain(r.cards.map((c) => c.slug)), ["b", "a"]);
 });
+
+// no overall per-trip cap (RBC Avion Privilege: "$5,000 per trip" per covered person, no overall maximum)
+test("planTrip: perTrip null → only the per-person limit applies", () => {
+  const t = { ...cobaltLike(), cancellation: { ...limit(), perPerson: 2500, perTrip: null } };
+  assert.deepEqual(plain(m.planTrip(t, input({ cost: 9000, travellers: 4 })).cancellation), { status: "covered", amountCovered: 9000, shortBy: 0 });
+});
+test("validate: perTrip may be null, not zero", () => {
+  const f = (x) => ({ ...cobaltLike(), cancellation: { ...limit(), perTrip: x } });
+  const errs = (trip) => v.validateCoverageFile({ slug: "x", cardId: "x", checkedAt: "2026-01-01", certificate: { url: "https://a.b/c.pdf", title: "t", version: "v", insurer: "i", quebecUrl: null }, coverages: {}, trip }, "x.json", new Date("2026-12-16")).filter((e) => e.includes("perTrip"));
+  assert.deepEqual(plain(errs(f(null))), []);
+  assert.equal(errs(f(0)).length, 1);
+});
