@@ -22,6 +22,8 @@ The issuers' descriptions share three conditions:
 
 Every card's certificate of insurance sets its own limits, exclusions and claim rules. Read it before you rely on the coverage, and keep your receipt and the statement showing the payment.
 
+Already have one of these cards? Use the [phone coverage checker](/coverage/situation/mobile-device) to see whether your situation meets the certificate's conditions, who to call and what to keep.
+
 ## The 15 No-Fee Cards With Phone Insurance
 
 | Card | Annual fee | Coverage limit listed by the issuer |

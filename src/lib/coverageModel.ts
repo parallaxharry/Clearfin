@@ -114,3 +114,11 @@ export function formatCheckedDate(checkedAt: string): string {
   const [year, month, day] = checkedAt.split("-").map(Number);
   return `${day} ${MONTHS[month - 1]} ${year}`;
 }
+
+/** Card-page insurance list built from a coverage file: included situations only, in SITUATIONS order. */
+export function insuranceItemsFromCoverage(file: Pick<CoverageFile, "coverages">): { title: string; description: string }[] {
+  return SITUATIONS.flatMap((situation) => {
+    const entry = file.coverages[situation.slug];
+    return entry?.status === "included" ? [{ title: situation.name, description: entry.summary }] : [];
+  });
+}

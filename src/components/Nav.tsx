@@ -57,6 +57,12 @@ const CARD_MENU = [
     icon: <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4.5 9.5 4L12 12.5l-9.5-4 9.5-4Z"/><path d="M6.5 10.5V15c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8v-4.5"/></svg>,
   },
   {
+    href: "/coverage",
+    title: "Coverage Checker",
+    sub: "What your card's insurance covers",
+    icon: <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19 6v5.5c0 4.3-2.9 7.9-7 9-4.1-1.1-7-4.7-7-9V6l7-2.5Z"/><path d="m9 12 2 2 4-4"/></svg>,
+  },
+  {
     href: "/credit-cards",
     title: "All Credit Cards",
     sub: "Browse the full catalogue",

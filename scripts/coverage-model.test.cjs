@@ -88,3 +88,17 @@ test("situationBySlug finds a known slug and returns null otherwise", () => {
 test("formatCheckedDate gives a long Canadian date", () => {
   assert.equal(m.formatCheckedDate("2026-12-05"), "5 December 2026");
 });
+
+test("insuranceItemsFromCoverage lists included entries in SITUATIONS order, skipping not-included", () => {
+  const file = {
+    coverages: {
+      "rental-car": { status: "included", summary: "Rental summary" },
+      "trip-cancellation": { status: "not-included", refs: "x" },
+      "emergency-medical": { status: "included", summary: "Medical summary" },
+    },
+  };
+  assert.deepEqual(plain(m.insuranceItemsFromCoverage(file)), [
+    { title: "Emergency medical while travelling", description: "Medical summary" },
+    { title: "Rental car damage and theft", description: "Rental summary" },
+  ]);
+});

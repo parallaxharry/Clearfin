@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { getAllCardIds } from "@/lib/cardDetail";
 import { getPosts, getPostPath } from "@/lib/blog";
+import { getAllCoverage } from "@/lib/coverageFiles";
+import { SITUATIONS } from "@/lib/coverageModel";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://www.clearfin.ca";
@@ -16,6 +18,29 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.75,
     })),
   ];
+
+  // Coverage checker: index, card hubs, card × situation pages, and situation
+  // hubs that list at least one card. lastModified is the certificate check date.
+  const coverageFiles = getAllCoverage();
+  const coveragePages: MetadataRoute.Sitemap = coverageFiles.length
+    ? [
+        { url: `${baseUrl}/coverage`, changeFrequency: "monthly", priority: 0.8 },
+        ...coverageFiles.flatMap((file) => [
+          { url: `${baseUrl}/coverage/${file.slug}`, lastModified: new Date(file.checkedAt), changeFrequency: "monthly" as const, priority: 0.7 },
+          ...Object.keys(file.coverages).map((situation) => ({
+            url: `${baseUrl}/coverage/${file.slug}/${situation}`,
+            lastModified: new Date(file.checkedAt),
+            changeFrequency: "monthly" as const,
+            priority: 0.7,
+          })),
+        ]),
+        ...SITUATIONS.filter((s) => coverageFiles.some((f) => f.coverages[s.slug]?.status === "included")).map((s) => ({
+          url: `${baseUrl}/coverage/situation/${s.slug}`,
+          changeFrequency: "monthly" as const,
+          priority: 0.75,
+        })),
+      ]
+    : [];
 
   // Every active card detail page. The legacy public id "cobalt" redirects to
   // the catalog-backed canonical id "Amex-cobalt", so do not publish both in
@@ -146,5 +171,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     ...blogPages,
     ...cardPages,
+    ...coveragePages,
   ];
 }
