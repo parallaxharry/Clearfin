@@ -78,7 +78,7 @@ function checkTrip(trip: unknown, errors: string[]) {
       errors.push(`trip.${part} must be an object or null`);
       continue;
     }
-    if (!isPositive(lim.perPerson)) errors.push(`trip.${part}.perPerson must be a positive number`);
+    if (lim.perPerson !== null && !isPositive(lim.perPerson)) errors.push(`trip.${part}.perPerson must be null or a positive number`);
     if (lim.perTrip !== null && !isPositive(lim.perTrip)) errors.push(`trip.${part}.perTrip must be a positive number or null`);
     checkPayment(lim.payment, `trip.${part}.payment`, errors);
     if (lim.cardPortionOnly !== undefined && typeof lim.cardPortionOnly !== "boolean")

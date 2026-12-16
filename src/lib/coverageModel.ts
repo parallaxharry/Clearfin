@@ -143,7 +143,8 @@ export interface MedicalTrip {
   refs: string;
 }
 export interface TripLimit {
-  perPerson: number;
+  /** null: the certificate sets no per-person dollar maximum. */
+  perPerson: number | null;
   /** Overall cap for everyone on the trip; null when the certificate sets none. */
   perTrip: number | null;
   payment: PaymentTerms;
@@ -217,7 +218,7 @@ function planLimit(limit: TripLimit | null, input: TripInput): LimitResult {
   if (pay === "not-met") return { status: "payment-not-met", amountCovered: 0, shortBy: cost };
   if (limit.cardPortionOnly && input.paidWith === "partly") return { status: "check", amountCovered: 0, shortBy: 0 };
   const travellers = Math.max(1, Math.floor(input.travellers || 1));
-  const amountCovered = Math.min(cost, limit.perPerson * travellers, limit.perTrip ?? Infinity);
+  const amountCovered = Math.min(cost, limit.perPerson === null ? Infinity : limit.perPerson * travellers, limit.perTrip ?? Infinity);
   const shortBy = cost - amountCovered;
   return { status: pay === "check" ? "check" : shortBy > 0 ? "partly" : "covered", amountCovered, shortBy };
 }

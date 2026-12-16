@@ -266,3 +266,13 @@ test("validate: perTrip may be null, not zero", () => {
   assert.deepEqual(plain(errs(f(null))), []);
   assert.equal(errs(f(0)).length, 1);
 });
+test("planTrip: perPerson null and perTrip null → no dollar cap, the whole card-paid cost is covered", () => {
+  const t = { ...cobaltLike(), interruption: { ...limit(), perPerson: null, perTrip: null } };
+  assert.deepEqual(plain(m.planTrip(t, input({ cost: 40000, travellers: 2 })).interruption), { status: "covered", amountCovered: 40000, shortBy: 0 });
+});
+test("validate: perPerson may be null (no maximum), not zero", () => {
+  const f = (x) => ({ ...cobaltLike(), interruption: { ...limit(), perPerson: x, perTrip: null } });
+  const errs = (trip) => v.validateCoverageFile({ slug: "x", cardId: "x", checkedAt: "2026-01-01", certificate: { url: "https://a.b/c.pdf", title: "t", version: "v", insurer: "i", quebecUrl: null }, coverages: {}, trip }, "x.json", new Date("2026-12-16")).filter((e) => e.includes("perPerson"));
+  assert.deepEqual(plain(errs(f(null))), []);
+  assert.equal(errs(f(0)).length, 1);
+});
