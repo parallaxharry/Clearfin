@@ -18,6 +18,8 @@ import { CARDS } from "@/lib/cards";
 import EqualColumns from "@/components/EqualColumns";
 import { displayCaps } from "@/lib/earnCaps";
 import BenefitShowcase from "@/components/BenefitShowcase";
+import { getCoverageByCardId } from "@/lib/coverageFiles";
+import { insuranceItemsFromCoverage } from "@/lib/coverageModel";
 import { getBenefitShowcase, getCoverageShowcase } from "@/lib/benefitShowcase";
 import { autoBenefitShowcase, autoCoverageShowcase } from "@/lib/autoShowcase";
 
@@ -247,9 +249,15 @@ export default async function CardPage({
   const benefitShowcase =
     getBenefitShowcase(card.id, card.benefits) ??
     (card.benefits.length > 0 ? { groups: autoBenefitShowcase(card.benefits, card, pagePhotos), unplaced: [] } : null);
-  const coverageShowcase =
-    getCoverageShowcase(card.id, card.insurance) ??
-    (card.insurance.length > 0 ? { groups: autoCoverageShowcase(card.insurance, card, pagePhotos), unplaced: [] } : null);
+  // Cards with a verified coverage file (content/coverage) take their insurance
+  // list from it, so this page and the coverage checker can't disagree.
+  const coverageFile = getCoverageByCardId(card.id);
+  const insurance = coverageFile ? insuranceItemsFromCoverage(coverageFile) : card.insurance;
+  const insuranceSourceUrl = coverageFile ? coverageFile.certificate.url : card.insuranceSourceUrl;
+  const coverageShowcase = coverageFile
+    ? null
+    : getCoverageShowcase(card.id, card.insurance) ??
+      (card.insurance.length > 0 ? { groups: autoCoverageShowcase(card.insurance, card, pagePhotos), unplaced: [] } : null);
   const currentStatic = CARDS.find((candidate) => candidate.id === id || candidate.name === card.name);
   const isCobaltCard = currentStatic?.id === "cobalt";
   const isCreditBuilder = /secured|guaranteed|credit builder|credit-building|rebuild/i.test(`${card.name} ${card.description}`);
@@ -324,8 +332,8 @@ export default async function CardPage({
     value: wbIsExpired ? "Previous offer ended" : "Not currently verified",
     sub: wbIsExpired ? "Check the issuer for a replacement offer" : "Offers can change without notice",
   });
-  if (card.insurance.length > 0)
-    heroStats.push({ label: "Insurance", value: `${card.insurance.length} coverages`, sub: "Certificate terms apply" });
+  if (insurance.length > 0)
+    heroStats.push({ label: "Insurance", value: `${insurance.length} coverages`, sub: "Certificate terms apply" });
   else if (details?.insuranceSummary) heroStats.push({ label: "Insurance", value: details.insuranceSummary.label, sub: "Policy terms apply" });
   else if (isPrivilege) heroStats.push({ label: "Insurance", value: "Travel medical", sub: "Age and trip limits apply" });
   else if (isCostco) heroStats.push({ label: "Insurance", value: "Device & purchase", sub: "Certificate terms apply" });
@@ -854,17 +862,17 @@ export default async function CardPage({
                 <span>Protection included</span>
                 <h2 className="cardpg-h2">Insurance at a glance</h2>
               </div>
-              <p>{card.insurance.length > 0 ? `${card.insurance.length} coverage${card.insurance.length === 1 ? "" : "s"} listed. Key terms are summarized below; full certificate terms apply.` : details?.insuranceSummary ? details.insuranceSummary.description : isPrivilege ? "TD lists travel medical, trip cancellation and trip interruption insurance." : isCostco ? "CIBC lists mobile device insurance, purchase security and extended warranty coverage." : "No included coverage is verified in ClearFin's current catalogue."}</p>
+              <p>{insurance.length > 0 ? `${insurance.length} coverage${insurance.length === 1 ? "" : "s"} listed. Key terms are summarized below; full certificate terms apply.` : details?.insuranceSummary ? details.insuranceSummary.description : isPrivilege ? "TD lists travel medical, trip cancellation and trip interruption insurance." : isCostco ? "CIBC lists mobile device insurance, purchase security and extended warranty coverage." : "No included coverage is verified in ClearFin's current catalogue."}{coverageFile ? <>{" "}<Link href={`/coverage/${coverageFile.slug}`}>Check your coverage →</Link></> : null}</p>
             </div>
-            {card.insurance.length > 0 ? (
+            {insurance.length > 0 ? (
               <>
               {coverageShowcase ? (
                 <BenefitShowcase groups={coverageShowcase.groups} cardName={card.name} />
               ) : null}
-              {(coverageShowcase ? coverageShowcase.unplaced : card.insurance).length > 0 ? (
+              {(coverageShowcase ? coverageShowcase.unplaced : insurance).length > 0 ? (
               <div className={`cardpg-insurance-grid${coverageShowcase ? " bshow-unplaced" : ""}`}>
-                {(coverageShowcase ? coverageShowcase.unplaced : card.insurance).map((item, index) => {
-                  const icon = protectionIconFor(`${item.title} ${item.description}`, index);
+                {(coverageShowcase ? coverageShowcase.unplaced : insurance).map((item, index) => {
+                  const icon = protectionIconFor(coverageFile ? item.title : `${item.title} ${item.description}`, index);
                   return <div className="cardpg-insurance-item" key={item.title}>
                     <span data-icon={icon}><CardPageIcon name={icon} /></span>
                     <div>
@@ -879,8 +887,8 @@ export default async function CardPage({
                 <p>
                   Coverage is subject to eligibility, exclusions, limits, payment requirements, and claim rules in the insurance certificate.
                 </p>
-                {card.insuranceSourceUrl ? (
-                  <a href={card.insuranceSourceUrl} target="_blank" rel="noopener noreferrer">
+                {insuranceSourceUrl ? (
+                  <a href={insuranceSourceUrl} target="_blank" rel="noopener noreferrer">
                     Review official insurance details ↗
                   </a>
                 ) : null}

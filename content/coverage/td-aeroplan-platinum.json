@@ -1,0 +1,1006 @@
+{
+  "slug": "td-aeroplan-platinum",
+  "cardId": "td-aeroplan-platinum",
+  "checkedAt": "2026-12-16",
+  "certificate": {
+    "url": "https://www.td.com/content/dam/tdct/document/pdf/12281-3a-ap-platinum-roc-en.pdf",
+    "title": "Benefit Coverages Guide — TD Aeroplan Visa Platinum",
+    "version": "Downloaded December 16, 2026",
+    "insurer": "TD Life Insurance Company and TD Home and Auto Insurance Company",
+    "quebecUrl": null
+  },
+  "coverages": {
+    "emergency-medical": {
+      "status": "not-included",
+      "refs": "Not in this card's Benefit Coverages Guide (contents, p. 1)"
+    },
+    "trip-cancellation": {
+      "status": "not-included",
+      "refs": "Not in this card's Benefit Coverages Guide (contents, p. 1)"
+    },
+    "trip-interruption": {
+      "status": "not-included",
+      "refs": "Not in this card's Benefit Coverages Guide (contents, p. 1)"
+    },
+    "flight-delay": {
+      "status": "included",
+      "summary": "Up to $500 per person for hotel, meals and essentials when your flight is delayed 4 hours or more.",
+      "headlineLimit": 500,
+      "limits": [
+        {
+          "label": "Per person",
+          "value": "$500"
+        },
+        {
+          "label": "Delay needed",
+          "value": "4 hours or more"
+        }
+      ],
+      "waitingPeriod": "4 hours",
+      "whoIsCovered": "Cardholder, spouse and dependent children",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the flight?",
+          "options": [
+            {
+              "label": "All of it on my TD Aeroplan Platinum card, or with Aeroplan points",
+              "result": "ok"
+            },
+            {
+              "label": "At least 75% on my TD Aeroplan Platinum card or Aeroplan points, the rest another way",
+              "result": "ok"
+            },
+            {
+              "label": "Less than 75% on my TD Aeroplan Platinum card",
+              "result": "fail",
+              "why": "At least 75% of the cost must be charged to the card and/or paid with Aeroplan points (p. 10)."
+            },
+            {
+              "label": "Points from another program (e.g. Scene+)",
+              "result": "fail",
+              "why": "At least 75% of the cost must be charged to the card and/or paid with Aeroplan points (p. 10)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "At least 75% of the cost must be charged to the card and/or paid with Aeroplan points (p. 10)."
+            }
+          ]
+        },
+        {
+          "id": "delay",
+          "ask": "How long is the delay?",
+          "options": [
+            {
+              "label": "4 hours or more",
+              "result": "ok"
+            },
+            {
+              "label": "Less than 4 hours",
+              "result": "fail",
+              "why": "The delay must be 4 hours or more (p. 11)."
+            }
+          ]
+        },
+        {
+          "id": "spent",
+          "ask": "What did you spend on?",
+          "options": [
+            {
+              "label": "Hotel, meals, or essentials",
+              "result": "ok"
+            },
+            {
+              "label": "Something else, like a new flight",
+              "result": "check",
+              "why": "Only reasonable hotel, meal and sundry costs are paid back (p. 11)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Delays you knew about before leaving",
+        "Costs the airline paid back",
+        "Replacement flights"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-374-1129"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-416-977-4425"
+          }
+        ],
+        "reportWithin": "File within 90 days of the delay.",
+        "keep": [
+          "Ticket and card statement",
+          "The airline's written confirmation of the delay",
+          "Itemized receipts"
+        ]
+      },
+      "refs": "Flight/Trip Delay Insurance Certificate, pp. 10–13"
+    },
+    "baggage-delay": {
+      "status": "included",
+      "summary": "Up to $1,000 per person per trip, delayed and lost bags combined for essential clothing and toiletries when your checked bag is more than 6 hours late.",
+      "headlineLimit": 1000,
+      "limits": [
+        {
+          "label": "Per person per trip, delayed and lost bags combined",
+          "value": "$1,000"
+        },
+        {
+          "label": "Delay needed",
+          "value": "More than 6 hours"
+        }
+      ],
+      "waitingPeriod": "6 hours",
+      "whoIsCovered": "Cardholder, spouse and dependent children",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the fare?",
+          "options": [
+            {
+              "label": "All of it on my TD Aeroplan Platinum card, or with Aeroplan points",
+              "result": "ok"
+            },
+            {
+              "label": "At least 75% on my TD Aeroplan Platinum card or Aeroplan points, the rest another way",
+              "result": "ok"
+            },
+            {
+              "label": "Less than 75% on my TD Aeroplan Platinum card",
+              "result": "fail",
+              "why": "At least 75% of the cost must be charged to the card and/or paid with Aeroplan points (p. 8)."
+            },
+            {
+              "label": "Points from another program (e.g. Scene+)",
+              "result": "fail",
+              "why": "At least 75% of the cost must be charged to the card and/or paid with Aeroplan points (p. 8)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "At least 75% of the cost must be charged to the card and/or paid with Aeroplan points (p. 8)."
+            }
+          ]
+        },
+        {
+          "id": "late",
+          "ask": "How late is the bag?",
+          "options": [
+            {
+              "label": "More than 6 hours after I landed",
+              "result": "ok"
+            },
+            {
+              "label": "Less than 6 hours",
+              "result": "fail",
+              "why": "The bag must be more than 6 hours late (p. 7)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Items bought after the bag came back",
+        "Carry-on bags",
+        "Cash, tickets and documents"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-374-1129"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-416-977-4425"
+          }
+        ],
+        "reportWithin": "File within 90 days.",
+        "keep": [
+          "Ticket and card statement",
+          "The airline's written statement of the delay",
+          "Itemized receipts"
+        ]
+      },
+      "refs": "Delayed and Lost Baggage Insurance Certificate, pp. 6–10"
+    },
+    "lost-baggage": {
+      "status": "included",
+      "summary": "Up to $1,000 per person per trip, delayed and lost bags combined when the airline or other carrier loses your bags for good or they're stolen in transit.",
+      "headlineLimit": 1000,
+      "limits": [
+        {
+          "label": "Per person per trip, delayed and lost bags combined",
+          "value": "$1,000"
+        }
+      ],
+      "whoIsCovered": "Cardholder, spouse and dependent children",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the fare?",
+          "options": [
+            {
+              "label": "All of it on my TD Aeroplan Platinum card, or with Aeroplan points",
+              "result": "ok"
+            },
+            {
+              "label": "At least 75% on my TD Aeroplan Platinum card or Aeroplan points, the rest another way",
+              "result": "ok"
+            },
+            {
+              "label": "Less than 75% on my TD Aeroplan Platinum card",
+              "result": "fail",
+              "why": "At least 75% of the cost must be charged to the card and/or paid with Aeroplan points (p. 8)."
+            },
+            {
+              "label": "Points from another program (e.g. Scene+)",
+              "result": "fail",
+              "why": "At least 75% of the cost must be charged to the card and/or paid with Aeroplan points (p. 8)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "At least 75% of the cost must be charged to the card and/or paid with Aeroplan points (p. 8)."
+            }
+          ]
+        },
+        {
+          "id": "what",
+          "ask": "What was lost?",
+          "options": [
+            {
+              "label": "Clothing and ordinary personal items",
+              "result": "ok"
+            },
+            {
+              "label": "Something on the excluded list: cash, securities and tickets, eyeglasses, contact lenses and dentures, business items",
+              "result": "check",
+              "why": "Some items are excluded or capped (pp. 6–10)."
+            }
+          ]
+        },
+        {
+          "id": "carrier",
+          "ask": "Have you filed a claim with the carrier?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "Not yet",
+              "result": "check",
+              "why": "This coverage pays after the carrier's own payment. File with the carrier first."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Cash, securities and tickets",
+        "Eyeglasses, contact lenses and dentures",
+        "Business items"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-374-1129"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-416-977-4425"
+          }
+        ],
+        "reportWithin": "File within 90 days.",
+        "keep": [
+          "Ticket and baggage tag",
+          "Card statement",
+          "The carrier's report and payout",
+          "List of items and values"
+        ]
+      },
+      "refs": "Delayed and Lost Baggage Insurance Certificate, pp. 6–10"
+    },
+    "rental-car": {
+      "status": "included",
+      "summary": "Covers theft of and damage to a rental car with an MSRP up to $65,000, rented for 48 days or less, when you pay with the card and decline the agency's collision damage waiver.",
+      "headlineLimit": 65000,
+      "limits": [
+        {
+          "label": "Vehicle value",
+          "value": "MSRP up to $65,000"
+        },
+        {
+          "label": "Longest rental",
+          "value": "48 consecutive days"
+        }
+      ],
+      "whoIsCovered": "The cardmember and drivers allowed under the rental agreement",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the rental?",
+          "options": [
+            {
+              "label": "All of it on my TD Aeroplan Platinum card",
+              "result": "ok"
+            },
+            {
+              "label": "Aeroplan points, with any balance on my TD Aeroplan Platinum card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Scene+)",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Aeroplan points (p. 15)."
+            },
+            {
+              "label": "Partly on my TD Aeroplan Platinum card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Aeroplan points (p. 15)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Aeroplan points (p. 15)."
+            }
+          ]
+        },
+        {
+          "id": "cdw",
+          "ask": "Did you decline the rental agency's collision or loss damage waiver?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No, I bought it",
+              "result": "fail",
+              "why": "You must decline the agency's CDW/LDW (p. 15)."
+            }
+          ]
+        },
+        {
+          "id": "vehicle",
+          "ask": "What kind of vehicle?",
+          "options": [
+            {
+              "label": "A regular car, SUV or minivan",
+              "result": "ok"
+            },
+            {
+              "label": "A pickup, cargo van, motorcycle, RV, exotic car or anything over $65,000 MSRP",
+              "result": "fail",
+              "why": "These vehicles are excluded (p. 17)."
+            }
+          ]
+        },
+        {
+          "id": "days",
+          "ask": "How long is the rental?",
+          "options": [
+            {
+              "label": "48 days or fewer",
+              "result": "ok"
+            },
+            {
+              "label": "More than 48 days",
+              "result": "fail",
+              "why": "Rentals longer than 48 days aren't covered (p. 15)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Trucks, vans, exotic and high-value vehicles",
+        "Rentals over 48 days",
+        "Injury and damage to others",
+        "Driving against the rental contract"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-374-1129"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-416-977-4425"
+          }
+        ],
+        "reportWithin": "Call the administrator within 48 hours of the damage or loss. Send the documents within 90 days.",
+        "keep": [
+          "Rental agreement and final bill",
+          "Card statement",
+          "Damage report and repair estimate",
+          "Police report for theft"
+        ]
+      },
+      "refs": "Auto Rental Collision/Loss Damage Insurance Certificate, pp. 13–19"
+    },
+    "mobile-device": {
+      "status": "included",
+      "summary": "Up to $1,000 if your phone or tablet is lost, stolen or accidentally damaged, when it was paid for with the card.",
+      "headlineLimit": 1000,
+      "limits": [
+        {
+          "label": "Per claim",
+          "value": "$1,000"
+        }
+      ],
+      "whoIsCovered": "The cardmember",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the phone?",
+          "options": [
+            {
+              "label": "All of it on my TD Aeroplan Platinum card",
+              "result": "ok"
+            },
+            {
+              "label": "At least 75% on my TD Aeroplan Platinum card, the rest another way",
+              "result": "ok"
+            },
+            {
+              "label": "Less than 75% on my TD Aeroplan Platinum card",
+              "result": "fail",
+              "why": "At least 75% of the cost must be charged to the card (p. 26)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "At least 75% of the cost must be charged to the card (p. 26)."
+            }
+          ]
+        },
+        {
+          "id": "c0",
+          "ask": "When did you buy the device?",
+          "options": [
+            {
+              "label": "More than 30 days ago and less than 2 years ago",
+              "result": "ok"
+            },
+            {
+              "label": "Less than 30 days ago, or more than 2 years ago",
+              "result": "fail",
+              "why": "Coverage starts 30 days after purchase (or the first wireless bill on the card) and ends 2 years after purchase (p. 26, p. 26)."
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "ask": "Was it new when you bought it?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No, used or refurbished",
+              "result": "fail",
+              "why": "Used and most refurbished devices are excluded (p. 27)."
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "ask": "Have you made a phone claim on a TD card in the last 12 months?",
+          "options": [
+            {
+              "label": "No",
+              "result": "ok"
+            },
+            {
+              "label": "Yes",
+              "result": "fail",
+              "why": "One claim in 12 months and two in 48 months across all your cards (p. 27)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Devices bought for business",
+        "Cosmetic damage",
+        "Mysterious disappearance"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-374-1129"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-416-977-4425"
+          }
+        ],
+        "reportWithin": "File within the certificate's deadline (usually 90 days).",
+        "keep": [
+          "Receipt for the device",
+          "Card statement",
+          "Police report for theft",
+          "Repair estimate"
+        ]
+      },
+      "refs": "Mobile Device Insurance Certificate, pp. 24–29"
+    },
+    "purchase-protection": {
+      "status": "included",
+      "summary": "Covers most new items against theft or accidental damage for 90 days after purchase, up to $60,000 lifetime total (with extended warranty).",
+      "headlineLimit": 60000,
+      "limits": [
+        {
+          "label": "Covered for",
+          "value": "90 days from purchase"
+        },
+        {
+          "label": "Lifetime total (with extended warranty)",
+          "value": "$60,000"
+        }
+      ],
+      "whoIsCovered": "The cardmember, including items given as gifts",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the item?",
+          "options": [
+            {
+              "label": "All of it on my TD Aeroplan Platinum card",
+              "result": "ok"
+            },
+            {
+              "label": "At least 75% on my TD Aeroplan Platinum card, the rest another way",
+              "result": "ok"
+            },
+            {
+              "label": "Less than 75% on my TD Aeroplan Platinum card",
+              "result": "fail",
+              "why": "At least 75% of the cost must be charged to the card (p. 19)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "At least 75% of the cost must be charged to the card (p. 19)."
+            }
+          ]
+        },
+        {
+          "id": "when",
+          "ask": "When did you buy it?",
+          "options": [
+            {
+              "label": "Within the last 90 days",
+              "result": "ok"
+            },
+            {
+              "label": "More than 90 days ago",
+              "result": "fail",
+              "why": "Coverage ends 90 days after purchase (p. 20)."
+            }
+          ]
+        },
+        {
+          "id": "what-happened",
+          "ask": "What happened?",
+          "options": [
+            {
+              "label": "Stolen, or accidentally damaged",
+              "result": "ok"
+            },
+            {
+              "label": "It went missing and I can't explain how",
+              "result": "fail",
+              "why": "Mysterious disappearance is excluded (pp. 19–23)."
+            },
+            {
+              "label": "It wore out or has a defect",
+              "result": "fail",
+              "why": "Wear and tear and defects are excluded (pp. 19–23)."
+            }
+          ]
+        },
+        {
+          "id": "item",
+          "ask": "What kind of item?",
+          "options": [
+            {
+              "label": "A new personal item",
+              "result": "ok"
+            },
+            {
+              "label": "Used, for business, or a vehicle or vehicle part",
+              "result": "fail",
+              "why": "These items are excluded (pp. 19–23)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Used items",
+        "Business items",
+        "Vehicles and their parts",
+        "Mysterious disappearance",
+        "Wear and tear and defects"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-374-1129"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-416-977-4425"
+          }
+        ],
+        "reportWithin": "Call within 90 days of the loss.",
+        "keep": [
+          "Original store receipt",
+          "Card statement",
+          "Police report for theft"
+        ]
+      },
+      "refs": "Purchase Security and Extended Warranty Protection Certificate, pp. 19–23"
+    },
+    "extended-warranty": {
+      "status": "included",
+      "summary": "Adds the original warranty period again, up to 1 extra year to the manufacturer's warranty on most new items paid with the card.",
+      "limits": [
+        {
+          "label": "Extra time",
+          "value": "the original warranty period again, up to 1 extra year"
+        }
+      ],
+      "whoIsCovered": "The cardmember",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the item?",
+          "options": [
+            {
+              "label": "All of it on my TD Aeroplan Platinum card",
+              "result": "ok"
+            },
+            {
+              "label": "At least 75% on my TD Aeroplan Platinum card, the rest another way",
+              "result": "ok"
+            },
+            {
+              "label": "Less than 75% on my TD Aeroplan Platinum card",
+              "result": "fail",
+              "why": "At least 75% of the cost must be charged to the card (p. 19)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "At least 75% of the cost must be charged to the card (p. 19)."
+            }
+          ]
+        },
+        {
+          "id": "warranty",
+          "ask": "Does it have a manufacturer's warranty valid in Canada?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No, or only a store or third-party warranty",
+              "result": "fail",
+              "why": "The plan extends an original manufacturer's warranty (p. 20)."
+            }
+          ]
+        },
+        {
+          "id": "expired",
+          "ask": "Has the original warranty ended?",
+          "options": [
+            {
+              "label": "Yes, within the extension period",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "fail",
+              "why": "Claim with the manufacturer first; the extension starts when it ends (p. 20)."
+            }
+          ]
+        },
+        {
+          "id": "registered",
+          "ask": "If the original warranty is longer than 5 years, did you register it within a year of buying?",
+          "options": [
+            {
+              "label": "Yes, or not needed",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "check",
+              "why": "Warranties over 5 years are only covered if registered within the first year (p. 20)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Used items",
+        "Business items",
+        "Vehicles and their parts",
+        "Dealer and third-party warranties"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-374-1129"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-416-977-4425"
+          }
+        ],
+        "reportWithin": "Call before any repairs.",
+        "keep": [
+          "Original store receipt",
+          "Card statement",
+          "The manufacturer's warranty"
+        ]
+      },
+      "refs": "Purchase Security and Extended Warranty Protection Certificate, pp. 19–23"
+    },
+    "hotel-burglary": {
+      "status": "included",
+      "summary": "Up to $2,500 per burglary for personal items stolen from your hotel or motel room after a forced entry.",
+      "headlineLimit": 2500,
+      "limits": [
+        {
+          "label": "Per burglary",
+          "value": "$2,500"
+        }
+      ],
+      "whoIsCovered": "Cardholder, spouse and dependent children",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the room?",
+          "options": [
+            {
+              "label": "All of it on my TD Aeroplan Platinum card, or with Aeroplan points",
+              "result": "ok"
+            },
+            {
+              "label": "At least 75% on my TD Aeroplan Platinum card or Aeroplan points, the rest another way",
+              "result": "ok"
+            },
+            {
+              "label": "Less than 75% on my TD Aeroplan Platinum card",
+              "result": "fail",
+              "why": "At least 75% of the cost must be charged to the card and/or paid with Aeroplan points (p. 30)."
+            },
+            {
+              "label": "Points from another program (e.g. Scene+)",
+              "result": "fail",
+              "why": "At least 75% of the cost must be charged to the card and/or paid with Aeroplan points (p. 30)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "At least 75% of the cost must be charged to the card and/or paid with Aeroplan points (p. 30)."
+            }
+          ]
+        },
+        {
+          "id": "forced",
+          "ask": "Were there signs of forced entry?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "fail",
+              "why": "There must be evidence of forced entry (p. 30)."
+            }
+          ]
+        },
+        {
+          "id": "police",
+          "ask": "Have you reported it to the police?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "Not yet",
+              "result": "check",
+              "why": "A police report is required (p. 30)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Cash, cards, tickets and documents"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-374-1129"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-416-977-4425"
+          }
+        ],
+        "reportWithin": "File within 90 days.",
+        "keep": [
+          "Police report",
+          "The hotel's written report",
+          "Card statement for the room"
+        ]
+      },
+      "refs": "Hotel/Motel Burglary Insurance Certificate, pp. 29–32"
+    },
+    "travel-accident": {
+      "status": "included",
+      "summary": "Up to $500,000 for accidental death or dismemberment while travelling on a plane, train, bus or ship whose fare was charged to the card.",
+      "headlineLimit": 500000,
+      "limits": [
+        {
+          "label": "Accidental death",
+          "value": "$500,000"
+        }
+      ],
+      "whoIsCovered": "Cardmember, spouse and dependent children",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the ticket?",
+          "options": [
+            {
+              "label": "All of it on my TD Aeroplan Platinum card",
+              "result": "ok"
+            },
+            {
+              "label": "Aeroplan points, with any balance on my TD Aeroplan Platinum card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Scene+)",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Aeroplan points (p. 2)."
+            },
+            {
+              "label": "Partly on my TD Aeroplan Platinum card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Aeroplan points (p. 2)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Aeroplan points (p. 2)."
+            }
+          ]
+        },
+        {
+          "id": "how",
+          "ask": "Where did the accident happen?",
+          "options": [
+            {
+              "label": "On the plane, train, bus or ship",
+              "result": "ok"
+            },
+            {
+              "label": "Somewhere else on the trip",
+              "result": "check",
+              "why": "Coverage is for accidents while riding the common carrier (Common Carrier Travel Accident Insurance Certificate, pp. 1–6)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Illness or disease",
+        "Self-inflicted injury",
+        "War"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-374-1129"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-416-977-4425"
+          }
+        ],
+        "reportWithin": "Notify the insurer within 90 days if possible.",
+        "keep": [
+          "The ticket",
+          "Card statement showing the fare",
+          "Written proof of the loss"
+        ]
+      },
+      "refs": "Common Carrier Travel Accident Insurance Certificate, pp. 1–6"
+    }
+  },
+  "trip": {
+    "medical": null,
+    "cancellation": null,
+    "interruption": null,
+    "familyOnly": true,
+    "otherTravel": {
+      "flight-delay": {
+        "payment": {
+          "card": {
+            "minShare": 0.75
+          },
+          "ownPoints": "covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 10"
+      },
+      "baggage-delay": {
+        "payment": {
+          "card": {
+            "minShare": 0.75
+          },
+          "ownPoints": "covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 8"
+      },
+      "lost-baggage": {
+        "payment": {
+          "card": {
+            "minShare": 0.75
+          },
+          "ownPoints": "covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 8"
+      },
+      "hotel-burglary": {
+        "payment": {
+          "card": {
+            "minShare": 0.75
+          },
+          "ownPoints": "covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 30"
+      },
+      "rental-car": {
+        "payment": {
+          "card": "full",
+          "ownPoints": "covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 15"
+      },
+      "travel-accident": {
+        "payment": {
+          "card": "full",
+          "ownPoints": "covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 2"
+      }
+    },
+    "refs": "Benefit Coverages Guide — TD Aeroplan Visa Platinum, Downloaded December 16, 2026"
+  }
+}

@@ -1,0 +1,543 @@
+{
+  "slug": "mbna-smart-cash-world",
+  "cardId": "mbna-smart-cash-world",
+  "checkedAt": "2026-12-16",
+  "certificate": {
+    "url": "https://www.mbna.ca/content/dam/mbna/document/pdf/credit-cards/mbnaworldmastercardguidetocoverage-en.pdf",
+    "title": "Guide to Coverage — MBNA World Mastercard (Smart Cash World)",
+    "version": "Downloaded December 16, 2026",
+    "insurer": "TD Life Insurance Company / TD Home and Auto Insurance Company (see the guide)",
+    "quebecUrl": null
+  },
+  "coverages": {
+    "emergency-medical": {
+      "status": "not-included",
+      "refs": "Not in this card's Guide to Coverage (table of contents, p. 1)"
+    },
+    "trip-cancellation": {
+      "status": "not-included",
+      "refs": "Not in this card's Guide to Coverage (table of contents, p. 1)"
+    },
+    "trip-interruption": {
+      "status": "included",
+      "summary": "Up to $2,000 per person for the cost of changing your ticket or a one-way economy fare home if an immediate relative dies while you're away. Part of the fare must be charged to the card. It doesn't refund the unused part of your trip.",
+      "headlineLimit": 2000,
+      "limits": [
+        {
+          "label": "Per person",
+          "value": "$2,000"
+        }
+      ],
+      "whoIsCovered": "Cardholder, spouse and dependent children",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the trip?",
+          "options": [
+            {
+              "label": "All or part of it on my MBNA Smart Cash World card",
+              "result": "ok"
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "At least part of the cost must be charged to the card (p. 11)."
+            }
+          ]
+        },
+        {
+          "id": "reason",
+          "ask": "Why was the trip cut short?",
+          "options": [
+            {
+              "label": "An immediate relative died while I was away",
+              "result": "ok"
+            },
+            {
+              "label": "Something else (changed plans, cost, worry about travelling)",
+              "result": "fail",
+              "why": "Only the covered reasons listed in the certificate count (p. 11)."
+            }
+          ]
+        },
+        {
+          "id": "told",
+          "ask": "Have you called the insurer's assistance line?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "Not yet",
+              "result": "check",
+              "why": "Call the Operations Centre within 30 days."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Any reason other than the death of an immediate relative"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-520-8827"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-519-742-9356"
+          }
+        ],
+        "reportWithin": "File the claim within 90 days of the reason arising.",
+        "keep": [
+          "Invoices and receipts for the trip",
+          "Card statement showing the charge",
+          "Proof of the reason (doctor's note, death certificate, notice)",
+          "Unused tickets and vouchers"
+        ]
+      },
+      "refs": "Guide to Coverage — MBNA World Mastercard (Smart Cash World), Unexpected Return Home, p. 11"
+    },
+    "flight-delay": {
+      "status": "not-included",
+      "refs": "Not in this card's Guide to Coverage (table of contents, p. 1)"
+    },
+    "baggage-delay": {
+      "status": "not-included",
+      "refs": "Not in this card's Guide to Coverage (table of contents, p. 1)"
+    },
+    "lost-baggage": {
+      "status": "not-included",
+      "refs": "Not in this card's Guide to Coverage (table of contents, p. 1)"
+    },
+    "rental-car": {
+      "status": "included",
+      "summary": "Covers theft of and damage to a rental car with an MSRP up to $65,000, rented for 31 days or less, when you pay with the card and decline the agency's collision damage waiver.",
+      "headlineLimit": 65000,
+      "limits": [
+        {
+          "label": "Vehicle value",
+          "value": "Under $65,000"
+        },
+        {
+          "label": "Longest rental",
+          "value": "31 consecutive days"
+        }
+      ],
+      "whoIsCovered": "The cardmember and drivers allowed under the rental agreement",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the rental?",
+          "options": [
+            {
+              "label": "All of it on my MBNA Smart Cash World card",
+              "result": "ok"
+            },
+            {
+              "label": "Partly on my MBNA Smart Cash World card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 3)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 3)."
+            }
+          ]
+        },
+        {
+          "id": "cdw",
+          "ask": "Did you decline the rental agency's collision or loss damage waiver?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No, I bought it",
+              "result": "fail",
+              "why": "You must decline the agency's CDW/LDW (p. 4)."
+            }
+          ]
+        },
+        {
+          "id": "vehicle",
+          "ask": "What kind of vehicle?",
+          "options": [
+            {
+              "label": "A regular car, SUV or minivan",
+              "result": "ok"
+            },
+            {
+              "label": "A pickup, cargo van, motorcycle, RV, exotic car or anything over $65,000 MSRP",
+              "result": "fail",
+              "why": "These vehicles are excluded (p. 8)."
+            }
+          ]
+        },
+        {
+          "id": "days",
+          "ask": "How long is the rental?",
+          "options": [
+            {
+              "label": "31 days or fewer",
+              "result": "ok"
+            },
+            {
+              "label": "More than 31 days",
+              "result": "fail",
+              "why": "Rentals longer than 31 days aren't covered (p. 4)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Trucks, vans, exotic and high-value vehicles",
+        "Rentals over 31 days",
+        "Injury and damage to others",
+        "Driving against the rental contract"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-520-8827"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-519-742-9356"
+          }
+        ],
+        "reportWithin": "Call right away. Send the claim within the certificate's deadline.",
+        "keep": [
+          "Rental agreement and final bill",
+          "Card statement",
+          "Damage report and repair estimate",
+          "Police report for theft"
+        ]
+      },
+      "refs": "Guide to Coverage — MBNA World Mastercard (Smart Cash World), Rental Vehicle Benefits, pp. 4–9"
+    },
+    "mobile-device": {
+      "status": "not-included",
+      "refs": "Not in this card's Guide to Coverage (table of contents, p. 1)"
+    },
+    "purchase-protection": {
+      "status": "included",
+      "summary": "Covers most new items against theft or accidental damage for 90 days after purchase, up to $60,000 lifetime total per account.",
+      "headlineLimit": 60000,
+      "limits": [
+        {
+          "label": "Covered for",
+          "value": "90 days from purchase"
+        },
+        {
+          "label": "Lifetime total per account",
+          "value": "$60,000"
+        }
+      ],
+      "whoIsCovered": "The cardmember, including items given as gifts",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the item?",
+          "options": [
+            {
+              "label": "All of it on my MBNA Smart Cash World card",
+              "result": "ok"
+            },
+            {
+              "label": "Partly on my MBNA Smart Cash World card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 11)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 11)."
+            }
+          ]
+        },
+        {
+          "id": "when",
+          "ask": "When did you buy it?",
+          "options": [
+            {
+              "label": "Within the last 90 days",
+              "result": "ok"
+            },
+            {
+              "label": "More than 90 days ago",
+              "result": "fail",
+              "why": "Coverage ends 90 days after purchase (p. 12)."
+            }
+          ]
+        },
+        {
+          "id": "what-happened",
+          "ask": "What happened?",
+          "options": [
+            {
+              "label": "Stolen, or accidentally damaged",
+              "result": "ok"
+            },
+            {
+              "label": "It went missing and I can't explain how",
+              "result": "fail",
+              "why": "Mysterious disappearance is excluded (pp. 11–13)."
+            },
+            {
+              "label": "It wore out or has a defect",
+              "result": "fail",
+              "why": "Wear and tear and defects are excluded (pp. 11–13)."
+            }
+          ]
+        },
+        {
+          "id": "item",
+          "ask": "What kind of item?",
+          "options": [
+            {
+              "label": "A new personal item",
+              "result": "ok"
+            },
+            {
+              "label": "Used, for business, or a vehicle or vehicle part",
+              "result": "fail",
+              "why": "These items are excluded (pp. 11–13)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Used items",
+        "Business items",
+        "Vehicles and their parts",
+        "Mysterious disappearance",
+        "Wear and tear and defects"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-520-8827"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-519-742-9356"
+          }
+        ],
+        "reportWithin": "Call within 90 days of the loss.",
+        "keep": [
+          "Original store receipt",
+          "Card statement",
+          "Police report for theft"
+        ]
+      },
+      "refs": "Guide to Coverage — MBNA World Mastercard (Smart Cash World), Purchase Assurance and Extended Warranty, pp. 11–13"
+    },
+    "extended-warranty": {
+      "status": "included",
+      "summary": "Adds the original warranty period again, up to 1 extra year to the manufacturer's warranty on most new items paid with the card.",
+      "limits": [
+        {
+          "label": "Extra time",
+          "value": "the original warranty period again, up to 1 extra year"
+        }
+      ],
+      "whoIsCovered": "The cardmember",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the item?",
+          "options": [
+            {
+              "label": "All of it on my MBNA Smart Cash World card",
+              "result": "ok"
+            },
+            {
+              "label": "Partly on my MBNA Smart Cash World card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 12)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 12)."
+            }
+          ]
+        },
+        {
+          "id": "warranty",
+          "ask": "Does it have a manufacturer's warranty valid in Canada?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No, or only a store or third-party warranty",
+              "result": "fail",
+              "why": "The plan extends an original manufacturer's warranty (p. 13)."
+            }
+          ]
+        },
+        {
+          "id": "expired",
+          "ask": "Has the original warranty ended?",
+          "options": [
+            {
+              "label": "Yes, within the extension period",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "fail",
+              "why": "Claim with the manufacturer first; the extension starts when it ends (p. 13)."
+            }
+          ]
+        },
+        {
+          "id": "registered",
+          "ask": "If the original warranty is longer than 5 years, did you register the item within a year of buying it?",
+          "options": [
+            {
+              "label": "Yes, or not needed",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "check",
+              "why": "Warranties over 5 years must be registered within one year of purchase (p. 12)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Used items",
+        "Business items",
+        "Vehicles and their parts",
+        "Dealer and third-party warranties"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-520-8827"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-519-742-9356"
+          }
+        ],
+        "reportWithin": "Call before any repairs.",
+        "keep": [
+          "Original store receipt",
+          "Card statement",
+          "The manufacturer's warranty"
+        ]
+      },
+      "refs": "Guide to Coverage — MBNA World Mastercard (Smart Cash World), Extended Warranty, p. 13"
+    },
+    "hotel-burglary": {
+      "status": "not-included",
+      "refs": "Not in this card's Guide to Coverage (table of contents, p. 1)"
+    },
+    "travel-accident": {
+      "status": "included",
+      "summary": "Up to $1,000,000 for accidental death or dismemberment while travelling on a plane, train, bus or ship whose fare was charged to the card.",
+      "headlineLimit": 1000000,
+      "limits": [
+        {
+          "label": "Accidental death",
+          "value": "$1,000,000"
+        }
+      ],
+      "whoIsCovered": "Cardmember, spouse and dependent children",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the ticket?",
+          "options": [
+            {
+              "label": "All or part of it on my MBNA Smart Cash World card",
+              "result": "ok"
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "At least part of the cost must be charged to the card (p. 9)."
+            }
+          ]
+        },
+        {
+          "id": "how",
+          "ask": "Where did the accident happen?",
+          "options": [
+            {
+              "label": "On the plane, train, bus or ship",
+              "result": "ok"
+            },
+            {
+              "label": "Somewhere else on the trip",
+              "result": "check",
+              "why": "Coverage is for accidents while riding the common carrier (Guide to Coverage — MBNA World Mastercard (Smart Cash World), Common Carrier AD&D, p. 9)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Illness or disease",
+        "Self-inflicted injury",
+        "War"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-520-8827"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-519-742-9356"
+          }
+        ],
+        "reportWithin": "Notify the insurer within 90 days if possible.",
+        "keep": [
+          "The ticket",
+          "Card statement showing the fare",
+          "Written proof of the loss"
+        ]
+      },
+      "refs": "Guide to Coverage — MBNA World Mastercard (Smart Cash World), Common Carrier AD&D, p. 9"
+    }
+  },
+  "trip": {
+    "medical": null,
+    "cancellation": null,
+    "interruption": null,
+    "familyOnly": true,
+    "otherTravel": {
+      "rental-car": {
+        "payment": {
+          "card": "full",
+          "ownPoints": "not-covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 3"
+      },
+      "travel-accident": {
+        "payment": {
+          "card": "partial",
+          "ownPoints": "not-covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 9"
+      }
+    },
+    "refs": "MBNA World Mastercard (Smart Cash World)"
+  }
+}

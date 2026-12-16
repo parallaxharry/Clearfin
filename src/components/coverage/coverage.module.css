@@ -1,0 +1,85 @@
+/* Coverage checker. Palette and type follow the rewards calculator and card pages:
+   ink #191b18, muted #6e736c, ClearFin blue #0071e3 / #0066cc, tint #eaf3ff,
+   hairlines #e1e2dc / #ecece7, rose #a13d35 on #fbeeec, gold #7a5516 on #fbf1dc. */
+
+/* Verdict line under the hero */
+.verdictLine { display: inline-flex; align-items: center; gap: 10px; margin: 4px 0 8px; padding: 10px 16px 10px 12px; border: 1px solid #cfe2fb; border-radius: 999px; background: #eaf3ff; color: #0058b0; font-size: 15px; font-weight: 700; }
+.verdictLineNo { border-color: #f1d3ce; background: #fbeeec; color: #a13d35; }
+
+.quebec { padding: 12px 16px; border: 1px solid #ecdcb8; border-radius: 12px; background: #fbf6ea; color: #6b4d17; font-size: 14px; line-height: 1.55; }
+.quebec a { color: inherit; font-weight: 700; }
+
+/* Question flow sits on the calculator's step shell; tighten it for an article column */
+.qShell { padding: 32px 36px !important; }
+.qText { font-size: clamp(24px, 2.6vw, 34px) !important; margin-bottom: 24px !important; text-wrap: balance; }
+.vTitle { font-size: clamp(28px, 3.2vw, 42px) !important; }
+.v_met { color: #0058b0 !important; }
+.v_fail { color: #a13d35 !important; }
+.v_check, .v_incomplete { color: #7a5516 !important; }
+.vReasons { width: 100%; margin: 0 0 16px; padding: 14px 18px 14px 34px; border: 1px solid #ecece7; border-radius: 14px; background: #fafaf8; color: #3f443d; font-size: 15px; line-height: 1.6; text-align: left; }
+.vText { margin: 0 0 12px; color: #4f544d; font-size: 15px; line-height: 1.6; }
+.vFoot { margin: 0 0 24px; color: #6e736c; font-size: 13px; line-height: 1.6; }
+
+/* "Being rechecked" panel */
+.verdict { padding: 18px 20px; border: 1px solid #ecdcb8; border-radius: 16px; background: #fbf6ea; color: #6b4d17; }
+.verdict p { margin: 0 0 8px; }
+.verdict_check { border-color: #ecdcb8; }
+.verdictTitle { font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
+
+/* Claims phones: the same dark help panel the trip planner uses */
+ul.phones { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 8px; }
+ul.phones > li::before { content: none; }
+ul.phones > li { margin: 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 16px; padding: 14px 20px; border-radius: 16px; background: #191b18; }
+ul.phones span { color: rgba(255,255,255,.72); font-size: 14px; }
+ul.phones a { border: 0; color: #57a6ff; font-size: clamp(18px, 2.2vw, 22px); font-weight: 800; letter-spacing: -.02em; text-decoration: none; }
+.source { color: #6e736c; font-size: 13px; line-height: 1.6; }
+.source a { color: #0066cc; font-weight: 600; }
+
+/* Merit-ordered alternatives */
+.alts { margin-top: 36px; }
+.altsNote { color: #6e736c; font-size: 14px; }
+.altGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 14px; }
+.altCard { display: flex; flex-direction: column; gap: 6px; padding: 16px; border: 1px solid #e1e2dc; border-radius: 16px; background: linear-gradient(145deg, #f6faff, #fff 55%); }
+.altImg { width: 100%; height: auto; margin-bottom: 4px; border-radius: 10px; }
+.altName { margin: 0; color: #191b18; font-size: 15px; font-weight: 700; }
+.altFee { margin: 0; color: #6e736c; font-size: 13px; }
+.altSummary { flex: 1; margin: 0; color: #4f544d; font-size: 14px; line-height: 1.55; }
+.altLink { color: #0066cc; font-size: 14px; font-weight: 600; }
+
+.links { columns: 2; column-gap: 24px; }
+
+/* Hub lists: card and situation pickers */
+.hubList { list-style: none; padding: 0 !important; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+.hubList > li { margin: 0 !important; list-style: none; }
+.hubList > li::before { content: none !important; }
+.hubItem { display: block; height: 100%; padding: 16px 18px; border: 1px solid #e1e2dc; border-radius: 16px; background: #fff; color: #191b18; text-decoration: none; transition: border-color .2s, transform .25s var(--ease-out); }
+.hubItem:hover { border-color: #0071e3; transform: translateY(-2px); }
+.hubItem:focus-visible { outline: 3px solid #0071e3; outline-offset: 2px; }
+.hubItem strong { display: block; margin-top: 6px; font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
+.hubItem p { margin: 6px 0 0; color: #4f544d; font-size: 14px; line-height: 1.55; }
+.hubTag { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.hubYes { background: #eaf3ff; color: #0058b0; }
+.hubNo { background: #fbeeec; color: #a13d35; }
+
+
+@media (max-width: 640px) {
+  .links { columns: 1; }
+  .qShell { padding: 24px 18px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hubItem { transition: none; }
+  .hubItem:hover { transform: none; }
+}
+
+/* Inside SeoLayout articles: .seo-page .seo-content restyles every a / ul / li. Win back the tool styles. */
+:global(.seo-page) :global(.seo-content) ul.hubList,
+:global(.seo-page) :global(.seo-content) ul.phones { margin: 16px 0 24px; padding: 0; }
+:global(.seo-page) :global(.seo-content) ul.hubList > li,
+:global(.seo-page) :global(.seo-content) ul.phones > li { margin: 0; font-size: inherit; }
+:global(.seo-page) :global(.seo-content) ul.phones > li { padding: 14px 20px; }
+:global(.seo-page) :global(.seo-content) ul.hubList > li { padding: 0; }
+:global(.seo-page) :global(.seo-content) a.hubItem { border: 1px solid #e1e2dc; color: #191b18; }
+:global(.seo-page) :global(.seo-content) a.hubItem:hover { border-color: #0071e3; }
+:global(.seo-page) :global(.seo-content) a.hubItem strong { color: #191b18; }
+:global(.seo-page) :global(.seo-content) ul.phones a { border: 0; color: #57a6ff; }
+:global(.seo-page) :global(.seo-content) .vReasons li { color: #3f443d; font-size: 15px; }

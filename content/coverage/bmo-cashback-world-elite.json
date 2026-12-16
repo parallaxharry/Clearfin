@@ -1,0 +1,963 @@
+{
+  "slug": "bmo-cashback-world-elite",
+  "cardId": "bmo-cashback-world-elite",
+  "checkedAt": "2026-12-16",
+  "certificate": {
+    "url": "https://www.bmo.com/pdf/CB_WE_CHA_En.pdf",
+    "title": "Certificate of Insurance — BMO CashBack World Elite Mastercard (Information Guide)",
+    "version": "Downloaded December 16, 2026",
+    "insurer": "See the certificate (BMO card insurance, administered by Allianz Global Assistance)",
+    "quebecUrl": null
+  },
+  "coverages": {
+    "emergency-medical": {
+      "status": "included",
+      "summary": "Up to $5,000,000 per person for emergency medical costs during the first 8 days of a trip outside your province if you're 64 or under. Not covered from age 65. You don't need to have paid for the trip with the card.",
+      "headlineLimit": 5000000,
+      "limits": [
+        {
+          "label": "Per person",
+          "value": "$5,000,000"
+        },
+        {
+          "label": "Days covered, age 64 or under",
+          "value": "First 8 days of each trip"
+        },
+        {
+          "label": "Days covered, age 65 or older",
+          "value": "Not covered"
+        }
+      ],
+      "whoIsCovered": "Primary cardholder, spouse and dependent children, with a provincial health plan",
+      "questions": [
+        {
+          "id": "age-day",
+          "ask": "How old were you when you left your province, and how many days into the trip are you (counting the day you left)?",
+          "options": [
+            {
+              "label": "Age 64 or under, within the first 8 days",
+              "result": "ok"
+            },
+            {
+              "label": "Age 64 or under, past day 8",
+              "result": "fail",
+              "why": "Coverage ends after the first 8 days for this age (p. 20 (summary of benefits)). Longer trips need a top-up bought before you leave (1-877-704-0341)."
+            },
+            {
+              "label": "Age 65 or older",
+              "result": "fail",
+              "why": "Travellers 65 and older aren't covered (p. 20 (summary of benefits))."
+            }
+          ]
+        },
+        {
+          "id": "health-plan",
+          "ask": "Do you have a valid provincial or territorial health plan?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "fail",
+              "why": "Coverage requires a government health insurance plan (p. 20 (summary of benefits))."
+            }
+          ]
+        },
+        {
+          "id": "preexisting",
+          "ask": "Was the condition (or a related one) unstable at any time in the 180 days before you left?",
+          "options": [
+            {
+              "label": "No, it's a new illness or injury, or the condition was stable",
+              "result": "ok"
+            },
+            {
+              "label": "Yes",
+              "result": "fail",
+              "why": "Conditions that weren't stable in that period are excluded (p. 29)."
+            },
+            {
+              "label": "Not sure",
+              "result": "check",
+              "why": "The certificate's definition of stable decides this (p. 29). Call the Operations Centre before treatment."
+            }
+          ]
+        },
+        {
+          "id": "called",
+          "ask": "Have you called the assistance line before getting treatment?",
+          "options": [
+            {
+              "label": "Yes, or I'm calling now",
+              "result": "ok"
+            },
+            {
+              "label": "No, I was already treated without calling",
+              "result": "check",
+              "why": "Without calling the Operations Centre early you may get treatment the insurance won't pay for (pp. 25–31). Call as soon as you can."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Pre-existing conditions that weren't stable before the trip",
+        "Non-emergency or elective treatment",
+        "Pregnancy close to the due date",
+        "Injury while impaired by drugs or alcohol",
+        "Risky sports and activities"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-877-704-0341"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-519-741-0782"
+          }
+        ],
+        "reportWithin": "Call the assistance line before treatment. File the claim within 90 days of getting home.",
+        "keep": [
+          "Original itemized medical bills and receipts",
+          "Proof of departure and return dates",
+          "A copy of your provincial health card",
+          "Details of any other insurance"
+        ]
+      },
+      "refs": "Out-of-Province/Country Emergency Medical Insurance, pp. 25–31"
+    },
+    "trip-cancellation": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate of insurance (summary of benefits)"
+    },
+    "trip-interruption": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate of insurance (summary of benefits)"
+    },
+    "flight-delay": {
+      "status": "included",
+      "summary": "Up to $500 per trip, everyone combined for hotel, meals and essentials when your flight is delayed 4 hours or more.",
+      "headlineLimit": 500,
+      "limits": [
+        {
+          "label": "Per trip, everyone combined",
+          "value": "$500"
+        },
+        {
+          "label": "Delay needed",
+          "value": "4 hours or more"
+        }
+      ],
+      "waitingPeriod": "4 hours",
+      "whoIsCovered": "Primary cardholder, spouse and dependent children",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the flight?",
+          "options": [
+            {
+              "label": "All of it on my BMO CashBack World Elite card",
+              "result": "ok"
+            },
+            {
+              "label": "Partly on my BMO CashBack World Elite card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 38)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 38)."
+            }
+          ]
+        },
+        {
+          "id": "delay",
+          "ask": "How long is the delay?",
+          "options": [
+            {
+              "label": "4 hours or more",
+              "result": "ok"
+            },
+            {
+              "label": "Less than 4 hours",
+              "result": "fail",
+              "why": "The delay must be 4 hours or more (p. 21)."
+            }
+          ]
+        },
+        {
+          "id": "spent",
+          "ask": "What did you spend on?",
+          "options": [
+            {
+              "label": "Hotel, meals, or essentials",
+              "result": "ok"
+            },
+            {
+              "label": "Something else, like a new flight",
+              "result": "check",
+              "why": "Only reasonable hotel, meal and sundry costs are paid back (p. 21)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Delays you knew about before leaving",
+        "Costs the airline paid back",
+        "Replacement flights"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-877-704-0341"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-519-741-0782"
+          }
+        ],
+        "reportWithin": "File within 90 days of the delay.",
+        "keep": [
+          "Ticket and card statement",
+          "The airline's written confirmation of the delay",
+          "Itemized receipts"
+        ]
+      },
+      "refs": "Flight Delay Insurance, pp. 38–40"
+    },
+    "baggage-delay": {
+      "status": "included",
+      "summary": "Up to $500 per person for essential clothing and toiletries when your checked bag is more than 6 hours late.",
+      "headlineLimit": 500,
+      "limits": [
+        {
+          "label": "Per person",
+          "value": "$500"
+        },
+        {
+          "label": "Everyone combined, per trip",
+          "value": "$1,000"
+        },
+        {
+          "label": "Delay needed",
+          "value": "More than 6 hours"
+        }
+      ],
+      "waitingPeriod": "6 hours",
+      "whoIsCovered": "Primary cardholder, spouse and dependent children",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the fare?",
+          "options": [
+            {
+              "label": "All of it on my BMO CashBack World Elite card",
+              "result": "ok"
+            },
+            {
+              "label": "Partly on my BMO CashBack World Elite card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 40)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 40)."
+            }
+          ]
+        },
+        {
+          "id": "late",
+          "ask": "How late is the bag?",
+          "options": [
+            {
+              "label": "More than 6 hours after I landed",
+              "result": "ok"
+            },
+            {
+              "label": "Less than 6 hours",
+              "result": "fail",
+              "why": "The bag must be more than 6 hours late (p. 21)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Items bought after the bag came back",
+        "Carry-on bags",
+        "Cash, tickets and documents"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-877-704-0341"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-519-741-0782"
+          }
+        ],
+        "reportWithin": "File within 90 days.",
+        "keep": [
+          "Ticket and card statement",
+          "The airline's written statement of the delay",
+          "Itemized receipts"
+        ]
+      },
+      "refs": "Baggage Insurance, pp. 40–42"
+    },
+    "lost-baggage": {
+      "status": "included",
+      "summary": "Up to $500 per person when the airline or other carrier loses your bags for good or they're stolen in transit.",
+      "headlineLimit": 500,
+      "limits": [
+        {
+          "label": "Per person",
+          "value": "$500"
+        },
+        {
+          "label": "Everyone combined, per trip",
+          "value": "$1,000"
+        }
+      ],
+      "whoIsCovered": "Primary cardholder, spouse and dependent children",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the fare?",
+          "options": [
+            {
+              "label": "All of it on my BMO CashBack World Elite card",
+              "result": "ok"
+            },
+            {
+              "label": "Partly on my BMO CashBack World Elite card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 40)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 40)."
+            }
+          ]
+        },
+        {
+          "id": "what",
+          "ask": "What was lost?",
+          "options": [
+            {
+              "label": "Clothing and ordinary personal items",
+              "result": "ok"
+            },
+            {
+              "label": "Something on the excluded list: cash, tickets and documents, eyeglasses and contact lenses",
+              "result": "check",
+              "why": "Some items are excluded or capped (pp. 40–42)."
+            }
+          ]
+        },
+        {
+          "id": "carrier",
+          "ask": "Have you filed a claim with the carrier?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "Not yet",
+              "result": "check",
+              "why": "This coverage pays after the carrier's own payment. File with the carrier first."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Cash, tickets and documents",
+        "Eyeglasses and contact lenses"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-877-704-0341"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-519-741-0782"
+          }
+        ],
+        "reportWithin": "File within 90 days.",
+        "keep": [
+          "Ticket and baggage tag",
+          "Card statement",
+          "The carrier's report and payout",
+          "List of items and values"
+        ]
+      },
+      "refs": "Baggage Insurance, pp. 40–42"
+    },
+    "rental-car": {
+      "status": "included",
+      "summary": "Covers theft of and damage to a rental car with an MSRP up to $65,000, rented for 48 days or less, when you pay with the card and decline the agency's collision damage waiver.",
+      "headlineLimit": 65000,
+      "limits": [
+        {
+          "label": "Vehicle value",
+          "value": "MSRP up to $65,000"
+        },
+        {
+          "label": "Longest rental",
+          "value": "48 consecutive days"
+        }
+      ],
+      "whoIsCovered": "The cardmember and drivers allowed under the rental agreement",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the rental?",
+          "options": [
+            {
+              "label": "All of it on my BMO CashBack World Elite card",
+              "result": "ok"
+            },
+            {
+              "label": "Partly on my BMO CashBack World Elite card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 32)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 32)."
+            }
+          ]
+        },
+        {
+          "id": "cdw",
+          "ask": "Did you decline the rental agency's collision or loss damage waiver?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No, I bought it",
+              "result": "fail",
+              "why": "You must decline the agency's CDW/LDW (pp. 31–35)."
+            }
+          ]
+        },
+        {
+          "id": "vehicle",
+          "ask": "What kind of vehicle?",
+          "options": [
+            {
+              "label": "A regular car, SUV or minivan",
+              "result": "ok"
+            },
+            {
+              "label": "A pickup, cargo van, motorcycle, RV, exotic car or anything over $65,000 MSRP",
+              "result": "fail",
+              "why": "These vehicles are excluded (p. 21)."
+            }
+          ]
+        },
+        {
+          "id": "days",
+          "ask": "How long is the rental?",
+          "options": [
+            {
+              "label": "48 days or fewer",
+              "result": "ok"
+            },
+            {
+              "label": "More than 48 days",
+              "result": "fail",
+              "why": "Rentals longer than 48 days aren't covered (p. 21)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Trucks, vans, exotic and high-value vehicles",
+        "Rentals over 48 days",
+        "Injury and damage to others",
+        "Driving against the rental contract"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-877-704-0341"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-519-741-0782"
+          }
+        ],
+        "reportWithin": "Call the Operations Centre as soon as possible after the loss.",
+        "keep": [
+          "Rental agreement and final bill",
+          "Card statement",
+          "Damage report and repair estimate",
+          "Police report for theft"
+        ]
+      },
+      "refs": "Car Rental – Collision/Loss Damage Insurance, pp. 31–35"
+    },
+    "mobile-device": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate of insurance (summary of benefits)"
+    },
+    "purchase-protection": {
+      "status": "included",
+      "summary": "Covers most new items against theft or accidental damage for 90 days after purchase, up to $60,000 lifetime total per account (with extended warranty).",
+      "headlineLimit": 60000,
+      "limits": [
+        {
+          "label": "Covered for",
+          "value": "90 days from purchase"
+        },
+        {
+          "label": "Lifetime total per account (with extended warranty)",
+          "value": "$60,000"
+        }
+      ],
+      "whoIsCovered": "The cardmember, including items given as gifts",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the item?",
+          "options": [
+            {
+              "label": "All of it on my BMO CashBack World Elite card",
+              "result": "ok"
+            },
+            {
+              "label": "Partly on my BMO CashBack World Elite card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 21)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 21)."
+            }
+          ]
+        },
+        {
+          "id": "when",
+          "ask": "When did you buy it?",
+          "options": [
+            {
+              "label": "Within the last 90 days",
+              "result": "ok"
+            },
+            {
+              "label": "More than 90 days ago",
+              "result": "fail",
+              "why": "Coverage ends 90 days after purchase (p. 21)."
+            }
+          ]
+        },
+        {
+          "id": "what-happened",
+          "ask": "What happened?",
+          "options": [
+            {
+              "label": "Stolen, or accidentally damaged",
+              "result": "ok"
+            },
+            {
+              "label": "It went missing and I can't explain how",
+              "result": "fail",
+              "why": "Mysterious disappearance is excluded (pp. 44–51)."
+            },
+            {
+              "label": "It wore out or has a defect",
+              "result": "fail",
+              "why": "Wear and tear and defects are excluded (pp. 44–51)."
+            }
+          ]
+        },
+        {
+          "id": "item",
+          "ask": "What kind of item?",
+          "options": [
+            {
+              "label": "A new personal item",
+              "result": "ok"
+            },
+            {
+              "label": "Used, for business, or a vehicle or vehicle part",
+              "result": "fail",
+              "why": "These items are excluded (pp. 44–51)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Used items",
+        "Business items",
+        "Vehicles and their parts",
+        "Mysterious disappearance",
+        "Wear and tear and defects"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-877-704-0341"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-519-741-0782"
+          }
+        ],
+        "reportWithin": "Call within 90 days of the loss.",
+        "keep": [
+          "Original store receipt",
+          "Card statement",
+          "Police report for theft"
+        ]
+      },
+      "refs": "Purchase Security & Extended Warranty Insurance, pp. 44–51"
+    },
+    "extended-warranty": {
+      "status": "included",
+      "summary": "Adds the original warranty period again, up to 1 extra year to the manufacturer's warranty on most new items paid with the card.",
+      "limits": [
+        {
+          "label": "Extra time",
+          "value": "the original warranty period again, up to 1 extra year"
+        }
+      ],
+      "whoIsCovered": "The cardmember",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the item?",
+          "options": [
+            {
+              "label": "All of it on my BMO CashBack World Elite card",
+              "result": "ok"
+            },
+            {
+              "label": "Partly on my BMO CashBack World Elite card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 21)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 21)."
+            }
+          ]
+        },
+        {
+          "id": "warranty",
+          "ask": "Does it have a manufacturer's warranty valid in Canada?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No, or only a store or third-party warranty",
+              "result": "fail",
+              "why": "The plan extends an original manufacturer's warranty (p. 21)."
+            }
+          ]
+        },
+        {
+          "id": "expired",
+          "ask": "Has the original warranty ended?",
+          "options": [
+            {
+              "label": "Yes, within the extension period",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "fail",
+              "why": "Claim with the manufacturer first; the extension starts when it ends (p. 21)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Used items",
+        "Business items",
+        "Vehicles and their parts",
+        "Dealer and third-party warranties"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-877-704-0341"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-519-741-0782"
+          }
+        ],
+        "reportWithin": "Call before any repairs.",
+        "keep": [
+          "Original store receipt",
+          "Card statement",
+          "The manufacturer's warranty"
+        ]
+      },
+      "refs": "Purchase Security & Extended Warranty Insurance, pp. 44–51"
+    },
+    "hotel-burglary": {
+      "status": "included",
+      "summary": "Up to $1,000 per burglary for personal items stolen from your hotel or motel room after a forced entry.",
+      "headlineLimit": 1000,
+      "limits": [
+        {
+          "label": "Per burglary",
+          "value": "$1,000"
+        }
+      ],
+      "whoIsCovered": "Primary cardholder, spouse and dependent children",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the room?",
+          "options": [
+            {
+              "label": "All of it on my BMO CashBack World Elite card",
+              "result": "ok"
+            },
+            {
+              "label": "Partly on my BMO CashBack World Elite card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 43)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 43)."
+            }
+          ]
+        },
+        {
+          "id": "forced",
+          "ask": "Were there signs of forced entry?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "fail",
+              "why": "There must be evidence of forced entry (pp. 42–44)."
+            }
+          ]
+        },
+        {
+          "id": "police",
+          "ask": "Have you reported it to the police?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "Not yet",
+              "result": "check",
+              "why": "A police report is required (pp. 42–44)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Cash, cards, tickets and documents"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-877-704-0341"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-519-741-0782"
+          }
+        ],
+        "reportWithin": "File within 90 days.",
+        "keep": [
+          "Police report",
+          "The hotel's written report",
+          "Card statement for the room"
+        ]
+      },
+      "refs": "Hotel Burglary Insurance, pp. 42–44"
+    },
+    "travel-accident": {
+      "status": "included",
+      "summary": "Up to $500,000 for accidental death or dismemberment while travelling on a plane, train, bus or ship whose fare was charged to the card.",
+      "headlineLimit": 500000,
+      "limits": [
+        {
+          "label": "Accidental death",
+          "value": "$500,000"
+        }
+      ],
+      "whoIsCovered": "Cardmember, spouse and dependent children",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the ticket?",
+          "options": [
+            {
+              "label": "All of it on my BMO CashBack World Elite card",
+              "result": "ok"
+            },
+            {
+              "label": "Partly on my BMO CashBack World Elite card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 35)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 35)."
+            }
+          ]
+        },
+        {
+          "id": "how",
+          "ask": "Where did the accident happen?",
+          "options": [
+            {
+              "label": "On the plane, train, bus or ship",
+              "result": "ok"
+            },
+            {
+              "label": "Somewhere else on the trip",
+              "result": "check",
+              "why": "Coverage is for accidents while riding the common carrier (Common Carrier Insurance, pp. 35–38)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Illness or disease",
+        "Self-inflicted injury",
+        "War"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-877-704-0341"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-519-741-0782"
+          }
+        ],
+        "reportWithin": "Notify the insurer within 90 days if possible.",
+        "keep": [
+          "The ticket",
+          "Card statement showing the fare",
+          "Written proof of the loss"
+        ]
+      },
+      "refs": "Common Carrier Insurance, pp. 35–38"
+    }
+  },
+  "trip": {
+    "medical": {
+      "maxPerPerson": 5000000,
+      "daysByAge": [
+        {
+          "maxAge": 64,
+          "days": 8
+        },
+        {
+          "maxAge": 120,
+          "days": 0
+        }
+      ],
+      "longerTrips": "first-days-only",
+      "payment": {
+        "card": "none",
+        "ownPoints": "covered",
+        "otherPoints": "covered"
+      },
+      "conditions": [
+        "Everyone covered must have a provincial health plan",
+        "Conditions that weren't stable before the trip are excluded"
+      ],
+      "topUpPhone": "1-877-704-0341",
+      "refs": "p. 20 (summary of benefits)"
+    },
+    "cancellation": null,
+    "interruption": null,
+    "familyOnly": true,
+    "otherTravel": {
+      "rental-car": {
+        "payment": {
+          "card": "full",
+          "ownPoints": "not-covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 32"
+      },
+      "travel-accident": {
+        "payment": {
+          "card": "full",
+          "ownPoints": "not-covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 35"
+      },
+      "flight-delay": {
+        "payment": {
+          "card": "full",
+          "ownPoints": "not-covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 38"
+      },
+      "baggage-delay": {
+        "payment": {
+          "card": "full",
+          "ownPoints": "not-covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 40"
+      },
+      "lost-baggage": {
+        "payment": {
+          "card": "full",
+          "ownPoints": "not-covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 40"
+      },
+      "hotel-burglary": {
+        "payment": {
+          "card": "full",
+          "ownPoints": "not-covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 43"
+      }
+    },
+    "refs": "BMO CashBack World Elite Mastercard (Information Guide)"
+  }
+}

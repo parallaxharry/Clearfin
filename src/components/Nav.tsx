@@ -6,7 +6,7 @@ import SearchTrigger from "@/components/SearchTrigger";
 import ClearFinWordmark from "@/components/ClearFinWordmark";
 import HomeLogoLink from "@/components/HomeLogoLink";
 
-function NavIcon({ type }: { type: "card" | "compare" | "calculator" | "learn" }) {
+function NavIcon({ type }: { type: "card" | "compare" | "calculator" | "shield" | "learn" }) {
   if (type === "card") {
     return <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M7 15h4"/></svg>;
   }
@@ -15,6 +15,9 @@ function NavIcon({ type }: { type: "card" | "compare" | "calculator" | "learn" }
   }
   if (type === "calculator") {
     return <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>;
+  }
+  if (type === "shield") {
+    return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19 6v5.5c0 4.3-2.9 7.9-7 9-4.1-1.1-7-4.7-7-9V6l7-2.5Z"/><path d="m9 12 2 2 4-4"/></svg>;
   }
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H12v18H7.5A3.5 3.5 0 0 0 4 23V5.5ZM20 5.5A3.5 3.5 0 0 0 16.5 2H12v18h4.5A3.5 3.5 0 0 1 20 23V5.5Z"/></svg>;
 }
@@ -55,6 +58,12 @@ const CARD_MENU = [
     title: "Student Cards",
     sub: "Build credit while you study",
     icon: <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4.5 9.5 4L12 12.5l-9.5-4 9.5-4Z"/><path d="M6.5 10.5V15c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8v-4.5"/></svg>,
+  },
+  {
+    href: "/coverage",
+    title: "Coverage Checker",
+    sub: "What your card's insurance covers",
+    icon: <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19 6v5.5c0 4.3-2.9 7.9-7 9-4.1-1.1-7-4.7-7-9V6l7-2.5Z"/><path d="m9 12 2 2 4-4"/></svg>,
   },
   {
     href: "/credit-cards",
@@ -134,6 +143,7 @@ export default function Nav() {
         </div>
         <Link href="/compare-credit-cards-canada"><NavIcon type="compare" />Compare</Link>
         <Link href="/credit-card-calculator-canada"><NavIcon type="calculator" />Calculator</Link>
+        <Link href="/coverage"><NavIcon type="shield" />Coverage Checker</Link>
         <Link href="/blog"><NavIcon type="learn" />Blogs</Link>
       </nav>
 
@@ -178,6 +188,7 @@ export default function Nav() {
         )}
         <Link href="/compare-credit-cards-canada" onClick={() => setMenuOpen(false)}><NavIcon type="compare" />Compare</Link>
         <Link href="/credit-card-calculator-canada" onClick={() => setMenuOpen(false)}><NavIcon type="calculator" />Calculator</Link>
+        <Link href="/coverage" onClick={() => setMenuOpen(false)}><NavIcon type="shield" />Coverage Checker</Link>
         <Link href="/blog" onClick={() => setMenuOpen(false)}><NavIcon type="learn" />Blogs</Link>
       </nav>
     </header>

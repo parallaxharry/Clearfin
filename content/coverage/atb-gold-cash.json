@@ -1,0 +1,718 @@
+{
+  "slug": "atb-gold-cash",
+  "cardId": "atb-gold-cash",
+  "checkedAt": "2026-12-16",
+  "certificate": {
+    "url": "https://www.atb.com/siteassets/pdf/personal/credit-cards/atb-gold-cash-rewards-mastercard-benefits-guide.pdf",
+    "title": "Certificate of Insurance — ATB Gold Cash Rewards Mastercard",
+    "version": "Downloaded December 16, 2026",
+    "insurer": "American Bankers Insurance Company of Florida (Assurant)",
+    "quebecUrl": null
+  },
+  "coverages": {
+    "emergency-medical": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate of insurance"
+    },
+    "trip-cancellation": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate of insurance"
+    },
+    "trip-interruption": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate of insurance"
+    },
+    "flight-delay": {
+      "status": "included",
+      "summary": "Up to $500 per trip, everyone combined for hotel, meals and essentials when your flight is delayed 4 hours or more.",
+      "headlineLimit": 500,
+      "limits": [
+        {
+          "label": "Per trip, everyone combined",
+          "value": "$500"
+        },
+        {
+          "label": "Delay needed",
+          "value": "4 hours or more"
+        },
+        {
+          "label": "Per day",
+          "value": "$250"
+        }
+      ],
+      "waitingPeriod": "4 hours",
+      "whoIsCovered": "Cardholder, spouse and dependent children",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the flight?",
+          "options": [
+            {
+              "label": "All of it on my ATB Gold Cash Rewards card",
+              "result": "ok"
+            },
+            {
+              "label": "My Rewards points, with any balance on my ATB Gold Cash Rewards card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with My Rewards points (p. 38)."
+            },
+            {
+              "label": "Partly on my ATB Gold Cash Rewards card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with My Rewards points (p. 38)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with My Rewards points (p. 38)."
+            }
+          ]
+        },
+        {
+          "id": "delay",
+          "ask": "How long is the delay?",
+          "options": [
+            {
+              "label": "4 hours or more",
+              "result": "ok"
+            },
+            {
+              "label": "Less than 4 hours",
+              "result": "fail",
+              "why": "The delay must be 4 hours or more (p. 38)."
+            }
+          ]
+        },
+        {
+          "id": "spent",
+          "ask": "What did you spend on?",
+          "options": [
+            {
+              "label": "Hotel, meals, or essentials",
+              "result": "ok"
+            },
+            {
+              "label": "Something else, like a new flight",
+              "result": "check",
+              "why": "Only reasonable hotel, meal and sundry costs are paid back (p. 38)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Delays you knew about before leaving",
+        "Costs the airline paid back",
+        "Replacement flights"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-305-0888"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-477-0702"
+          }
+        ],
+        "reportWithin": "File within 90 days of the delay.",
+        "keep": [
+          "Ticket and card statement",
+          "The airline's written confirmation of the delay",
+          "Itemized receipts"
+        ]
+      },
+      "refs": "Flight Delay Insurance, p. 38"
+    },
+    "baggage-delay": {
+      "status": "included",
+      "summary": "Up to $500 per trip for essential clothing and toiletries when your checked bag is more than 4 hours late.",
+      "headlineLimit": 500,
+      "limits": [
+        {
+          "label": "Per trip",
+          "value": "$500"
+        },
+        {
+          "label": "Delay needed",
+          "value": "More than 4 hours"
+        }
+      ],
+      "waitingPeriod": "4 hours",
+      "whoIsCovered": "Cardholder, spouse and dependent children",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the fare?",
+          "options": [
+            {
+              "label": "All of it on my ATB Gold Cash Rewards card",
+              "result": "ok"
+            },
+            {
+              "label": "My Rewards points, with any balance on my ATB Gold Cash Rewards card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with My Rewards points (p. 39)."
+            },
+            {
+              "label": "Partly on my ATB Gold Cash Rewards card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with My Rewards points (p. 39)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with My Rewards points (p. 39)."
+            }
+          ]
+        },
+        {
+          "id": "direction",
+          "ask": "Which way were you flying?",
+          "options": [
+            {
+              "label": "To my destination",
+              "result": "ok"
+            },
+            {
+              "label": "Home to my province",
+              "result": "fail",
+              "why": "Bags delayed on the way home aren't covered (p. 39)."
+            }
+          ]
+        },
+        {
+          "id": "late",
+          "ask": "How late is the bag?",
+          "options": [
+            {
+              "label": "More than 4 hours after I landed",
+              "result": "ok"
+            },
+            {
+              "label": "Less than 4 hours",
+              "result": "fail",
+              "why": "The bag must be more than 4 hours late (p. 39)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Bags delayed on the way home",
+        "Carry-on bags",
+        "Cash, tickets and documents"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-305-0888"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-477-0702"
+          }
+        ],
+        "reportWithin": "File within 90 days.",
+        "keep": [
+          "Ticket and card statement",
+          "The airline's written statement of the delay",
+          "Itemized receipts"
+        ]
+      },
+      "refs": "Delayed Luggage Insurance, p. 39"
+    },
+    "lost-baggage": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate of insurance"
+    },
+    "rental-car": {
+      "status": "included",
+      "summary": "Covers theft of and damage to a rental car with an MSRP up to $65,000, rented for 31 days or less, when you pay with the card and decline the agency's collision damage waiver.",
+      "headlineLimit": 65000,
+      "limits": [
+        {
+          "label": "Vehicle value",
+          "value": "Up to $65,000 (MSRP)"
+        },
+        {
+          "label": "Longest rental",
+          "value": "31 consecutive days"
+        }
+      ],
+      "whoIsCovered": "The cardmember and drivers allowed under the rental agreement",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the rental?",
+          "options": [
+            {
+              "label": "All of it on my ATB Gold Cash Rewards card",
+              "result": "ok"
+            },
+            {
+              "label": "My Rewards points, with any balance on my ATB Gold Cash Rewards card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with My Rewards points (p. 30)."
+            },
+            {
+              "label": "Partly on my ATB Gold Cash Rewards card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with My Rewards points (p. 30)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with My Rewards points (p. 30)."
+            }
+          ]
+        },
+        {
+          "id": "cdw",
+          "ask": "Did you decline the rental agency's collision or loss damage waiver?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No, I bought it",
+              "result": "fail",
+              "why": "You must decline the agency's CDW/LDW (p. 30)."
+            }
+          ]
+        },
+        {
+          "id": "vehicle",
+          "ask": "What kind of vehicle?",
+          "options": [
+            {
+              "label": "A regular car, SUV or minivan",
+              "result": "ok"
+            },
+            {
+              "label": "A pickup, cargo van, motorcycle, RV, exotic car or anything over $65,000 MSRP",
+              "result": "fail",
+              "why": "These vehicles are excluded (p. 32)."
+            }
+          ]
+        },
+        {
+          "id": "days",
+          "ask": "How long is the rental?",
+          "options": [
+            {
+              "label": "31 days or fewer",
+              "result": "ok"
+            },
+            {
+              "label": "More than 31 days",
+              "result": "fail",
+              "why": "Rentals longer than 31 days aren't covered (p. 30)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Trucks, vans, exotic and high-value vehicles",
+        "Rentals over 31 days",
+        "Injury and damage to others",
+        "Driving against the rental contract"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-305-0888"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-477-0702"
+          }
+        ],
+        "reportWithin": "Call the insurer within 48 hours of the accident or theft, or the claim may be denied or reduced.",
+        "keep": [
+          "Rental agreement and final bill",
+          "Card statement",
+          "Damage report and repair estimate",
+          "Police report for theft"
+        ]
+      },
+      "refs": "Car Rental Collision Damage Waiver, pp. 30–34"
+    },
+    "mobile-device": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate of insurance"
+    },
+    "purchase-protection": {
+      "status": "included",
+      "summary": "Covers most new items against theft or accidental damage for 90 days after purchase, up to $10,000 per item.",
+      "headlineLimit": 10000,
+      "limits": [
+        {
+          "label": "Covered for",
+          "value": "90 days from purchase"
+        },
+        {
+          "label": "Per item",
+          "value": "$10,000"
+        },
+        {
+          "label": "Lifetime, per account",
+          "value": "$50,000"
+        }
+      ],
+      "whoIsCovered": "The cardmember, including items given as gifts",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the item?",
+          "options": [
+            {
+              "label": "All of it on my ATB Gold Cash Rewards card",
+              "result": "ok"
+            },
+            {
+              "label": "My Rewards points, with any balance on my ATB Gold Cash Rewards card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with My Rewards points (p. 27)."
+            },
+            {
+              "label": "Partly on my ATB Gold Cash Rewards card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with My Rewards points (p. 27)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with My Rewards points (p. 27)."
+            }
+          ]
+        },
+        {
+          "id": "when",
+          "ask": "When did you buy it?",
+          "options": [
+            {
+              "label": "Within the last 90 days",
+              "result": "ok"
+            },
+            {
+              "label": "More than 90 days ago",
+              "result": "fail",
+              "why": "Coverage ends 90 days after purchase (p. 27)."
+            }
+          ]
+        },
+        {
+          "id": "what-happened",
+          "ask": "What happened?",
+          "options": [
+            {
+              "label": "Stolen, or accidentally damaged",
+              "result": "ok"
+            },
+            {
+              "label": "It went missing and I can't explain how",
+              "result": "fail",
+              "why": "Mysterious disappearance is excluded (pp. 27–28)."
+            },
+            {
+              "label": "It wore out or has a defect",
+              "result": "fail",
+              "why": "Wear and tear and defects are excluded (pp. 27–28)."
+            }
+          ]
+        },
+        {
+          "id": "item",
+          "ask": "What kind of item?",
+          "options": [
+            {
+              "label": "A new personal item",
+              "result": "ok"
+            },
+            {
+              "label": "Used, for business, or a vehicle or vehicle part",
+              "result": "fail",
+              "why": "These items are excluded (pp. 27–28)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Used items",
+        "Business items",
+        "Vehicles and their parts",
+        "Mysterious disappearance",
+        "Wear and tear and defects"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-305-0888"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-477-0702"
+          }
+        ],
+        "reportWithin": "Call within 90 days of the loss.",
+        "keep": [
+          "Original store receipt",
+          "Card statement",
+          "Police report for theft"
+        ]
+      },
+      "refs": "Purchase Assurance, pp. 27–28"
+    },
+    "extended-warranty": {
+      "status": "included",
+      "summary": "Adds the original warranty period again, up to 1 extra year to the manufacturer's warranty on most new items paid with the card.",
+      "limits": [
+        {
+          "label": "Extra time",
+          "value": "the original warranty period again, up to 1 extra year"
+        }
+      ],
+      "whoIsCovered": "The cardmember",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the item?",
+          "options": [
+            {
+              "label": "All of it on my ATB Gold Cash Rewards card",
+              "result": "ok"
+            },
+            {
+              "label": "My Rewards points, with any balance on my ATB Gold Cash Rewards card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with My Rewards points (p. 28)."
+            },
+            {
+              "label": "Partly on my ATB Gold Cash Rewards card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with My Rewards points (p. 28)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with My Rewards points (p. 28)."
+            }
+          ]
+        },
+        {
+          "id": "warranty",
+          "ask": "Does it have a manufacturer's warranty valid in Canada?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No, or only a store or third-party warranty",
+              "result": "fail",
+              "why": "The plan extends an original manufacturer's warranty (p. 28)."
+            }
+          ]
+        },
+        {
+          "id": "expired",
+          "ask": "Has the original warranty ended?",
+          "options": [
+            {
+              "label": "Yes, within the extension period",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "fail",
+              "why": "Claim with the manufacturer first; the extension starts when it ends (p. 28)."
+            }
+          ]
+        },
+        {
+          "id": "registered",
+          "ask": "If the original warranty is over 5 years, did you register the item?",
+          "options": [
+            {
+              "label": "Yes, or not needed",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "check",
+              "why": "Items with a warranty over 5 years must be registered with the administrator (1-866-305-0888)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Used items",
+        "Business items",
+        "Vehicles and their parts",
+        "Dealer and third-party warranties"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-305-0888"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-477-0702"
+          }
+        ],
+        "reportWithin": "Call before any repairs.",
+        "keep": [
+          "Original store receipt",
+          "Card statement",
+          "The manufacturer's warranty"
+        ]
+      },
+      "refs": "Extended Warranty, pp. 28–30"
+    },
+    "hotel-burglary": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate of insurance"
+    },
+    "travel-accident": {
+      "status": "included",
+      "summary": "Up to $200,000 for accidental death or dismemberment while travelling on a plane, train, bus or ship whose fare was charged to the card.",
+      "headlineLimit": 200000,
+      "limits": [
+        {
+          "label": "Accidental death",
+          "value": "$200,000"
+        }
+      ],
+      "whoIsCovered": "Cardmember, spouse and dependent children",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the ticket?",
+          "options": [
+            {
+              "label": "All of it on my ATB Gold Cash Rewards card",
+              "result": "ok"
+            },
+            {
+              "label": "My Rewards points, with any balance on my ATB Gold Cash Rewards card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with My Rewards points (p. 37)."
+            },
+            {
+              "label": "Partly on my ATB Gold Cash Rewards card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with My Rewards points (p. 37)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with My Rewards points (p. 37)."
+            }
+          ]
+        },
+        {
+          "id": "how",
+          "ask": "Where did the accident happen?",
+          "options": [
+            {
+              "label": "On the plane, train, bus or ship",
+              "result": "ok"
+            },
+            {
+              "label": "Somewhere else on the trip",
+              "result": "check",
+              "why": "Coverage is for accidents while riding the common carrier (Common Carrier Travel Accident Insurance, p. 37)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Illness or disease",
+        "Self-inflicted injury",
+        "War"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-305-0888"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-477-0702"
+          }
+        ],
+        "reportWithin": "Notify the insurer within 90 days if possible.",
+        "keep": [
+          "The ticket",
+          "Card statement showing the fare",
+          "Written proof of the loss"
+        ]
+      },
+      "refs": "Common Carrier Travel Accident Insurance, p. 37"
+    }
+  },
+  "trip": {
+    "medical": null,
+    "cancellation": null,
+    "interruption": null,
+    "familyOnly": true,
+    "otherTravel": {
+      "rental-car": {
+        "payment": {
+          "card": "full",
+          "ownPoints": "covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 30"
+      },
+      "flight-delay": {
+        "payment": {
+          "card": "full",
+          "ownPoints": "covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 38"
+      },
+      "baggage-delay": {
+        "payment": {
+          "card": "full",
+          "ownPoints": "covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 39"
+      }
+    },
+    "refs": "ATB Gold Cash Rewards Mastercard"
+  }
+}

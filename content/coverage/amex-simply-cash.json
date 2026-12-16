@@ -1,0 +1,392 @@
+{
+  "slug": "amex-simply-cash",
+  "cardId": "amex-simply-cash",
+  "checkedAt": "2026-12-16",
+  "certificate": {
+    "url": "https://www.americanexpress.com/content/dam/amex/en-ca/insurance/pdfs/certificates-of-insurance/SimplyCash-Card-COI-EN.pdf",
+    "title": "Certificates of Insurance — SimplyCash Card from American Express",
+    "version": "Amended and restated July 1, 2025 (50434169 07/25)",
+    "insurer": "Belair Insurance Company Inc.; travel accident by Chubb Life Insurance Company of Canada",
+    "quebecUrl": null
+  },
+  "coverages": {
+    "emergency-medical": {
+      "status": "not-included",
+      "refs": "Not listed in the certificate's table of contents (July 1, 2025)"
+    },
+    "trip-cancellation": {
+      "status": "not-included",
+      "refs": "Not listed in the certificate's table of contents (July 1, 2025)"
+    },
+    "trip-interruption": {
+      "status": "not-included",
+      "refs": "Not listed in the certificate's table of contents (July 1, 2025)"
+    },
+    "flight-delay": {
+      "status": "not-included",
+      "refs": "Not listed in the certificate's table of contents (July 1, 2025)"
+    },
+    "baggage-delay": {
+      "status": "not-included",
+      "refs": "Not listed in the certificate's table of contents (July 1, 2025)"
+    },
+    "hotel-burglary": {
+      "status": "not-included",
+      "refs": "Not listed in the certificate's table of contents (July 1, 2025)"
+    },
+    "lost-baggage": {
+      "status": "not-included",
+      "refs": "Not listed in the certificate's table of contents (July 1, 2025)"
+    },
+    "travel-accident": {
+      "status": "included",
+      "summary": "Up to $100,000 for accidental death or dismemberment while riding on a plane, train, bus or ship whose fare was charged to an American Express card.",
+      "headlineLimit": 500000,
+      "limits": [
+        {
+          "label": "Accidental death",
+          "value": "$100,000"
+        },
+        {
+          "label": "Loss of one hand, foot or eye",
+          "value": "$50,000"
+        },
+        {
+          "label": "Time limit",
+          "value": "The loss must happen within 100 days of the accident"
+        }
+      ],
+      "whoIsCovered": "Basic and supplementary cardmembers, their spouse, and dependent children under 23",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "Was the fare for this trip charged to an American Express card before the accident?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "fail",
+              "why": "A covered trip requires the fare to be charged to an American Express Card before the injury (definition of Covered Trip, p. 2)."
+            },
+            {
+              "label": "I paid with points",
+              "result": "check",
+              "why": "The certificate doesn't say whether points redemptions count. Ask Chubb at 1-877-777-1544."
+            }
+          ]
+        },
+        {
+          "id": "how",
+          "ask": "How were you travelling?",
+          "options": [
+            {
+              "label": "As a passenger on a plane, train, bus or ship with a ticket",
+              "result": "ok"
+            },
+            {
+              "label": "In a rental car",
+              "result": "fail",
+              "why": "Injuries in a rental vehicle are excluded (exclusion 5, p. 4)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Injuries in a rental vehicle",
+        "Working as crew on the conveyance",
+        "Self-inflicted injury",
+        "Drugs or alcohol not taken as prescribed",
+        "War"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Chubb Life (travel accident)",
+            "value": "1-877-777-1544"
+          }
+        ],
+        "reportWithin": "Written notice to Chubb within 30 days of the loss, or as soon as reasonably possible.",
+        "keep": [
+          "The ticket",
+          "The card statement showing the fare",
+          "Written proof of the loss"
+        ]
+      },
+      "refs": "Certificate pp. 2–6 (Travel Accident Insurance)"
+    },
+    "rental-car": {
+      "status": "not-included",
+      "refs": "Not listed in the certificate's table of contents (July 1, 2025)"
+    },
+    "extended-warranty": {
+      "status": "included",
+      "summary": "Adds the length of the manufacturer's warranty again, up to 1 extra year, on new items paid in full with the card. Up to $10,000 per item.",
+      "headlineLimit": 10000,
+      "limits": [
+        {
+          "label": "Extra coverage",
+          "value": "Same length as the original warranty, up to 1 extra year"
+        },
+        {
+          "label": "Per item",
+          "value": "$10,000"
+        },
+        {
+          "label": "Per year (all items)",
+          "value": "$25,000"
+        },
+        {
+          "label": "Eligible warranties",
+          "value": "5 years or less, valid in Canada or the US"
+        }
+      ],
+      "whoIsCovered": "The cardmember only",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "Did you charge the full price to your SimplyCash card?",
+          "options": [
+            {
+              "label": "Yes (or financed with the card through Buy Now Pay Later)",
+              "result": "ok"
+            },
+            {
+              "label": "No, only part of it or none",
+              "result": "fail",
+              "why": "The entire purchase price must be charged to the card (Section 6, p. 8)."
+            }
+          ]
+        },
+        {
+          "id": "warranty",
+          "ask": "How long was the manufacturer's original warranty?",
+          "options": [
+            {
+              "label": "5 years or less",
+              "result": "ok"
+            },
+            {
+              "label": "More than 5 years",
+              "result": "fail",
+              "why": "Products with warranties over five years are excluded (exclusion 2n, p. 10)."
+            },
+            {
+              "label": "It had no manufacturer's warranty",
+              "result": "fail",
+              "why": "The plan extends an original manufacturer's warranty; without one there is nothing to extend (Section 6, p. 8)."
+            }
+          ]
+        },
+        {
+          "id": "timing",
+          "ask": "Where are you in the warranty?",
+          "options": [
+            {
+              "label": "The original warranty has ended, and I'm within the extra period",
+              "result": "ok"
+            },
+            {
+              "label": "Still under the original warranty",
+              "result": "fail",
+              "why": "The plan starts only after the original warranty ends. Claim with the manufacturer first (Section 5, p. 8)."
+            },
+            {
+              "label": "Past the extra period too",
+              "result": "fail",
+              "why": "Coverage lasts only for the extension period (Section 5, p. 8)."
+            }
+          ]
+        },
+        {
+          "id": "new",
+          "ask": "Was it new, for personal use?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "Used, refurbished, or bought for a business",
+              "result": "fail",
+              "why": "Used or refurbished products and business property are excluded (exclusions 2a, 2l, pp. 9–10)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Used, refurbished or demo items",
+        "Jewellery",
+        "Vehicles, e-bikes, drones and their parts",
+        "Warranties longer than 5 years",
+        "Product recalls and inherent defects",
+        "Damage the manufacturer's warranty wouldn't cover"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-800-243-0198"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-475-4822"
+          }
+        ],
+        "reportWithin": "Report within 45 days of the problem. Send documents within 60 days.",
+        "keep": [
+          "The original sales receipt",
+          "The Amex statement showing the purchase",
+          "The original manufacturer's warranty",
+          "A repair estimate, if asked"
+        ]
+      },
+      "refs": "Certificate pp. 7–13 (Buyer's Assurance Protection Plan)"
+    },
+    "purchase-protection": {
+      "status": "included",
+      "summary": "Covers new items against theft or accidental damage for 90 days after purchase, up to $1,000 per incident, when at least part of the price is charged to the card.",
+      "headlineLimit": 1000,
+      "limits": [
+        {
+          "label": "Per incident",
+          "value": "$1,000"
+        },
+        {
+          "label": "Covered for",
+          "value": "90 days from purchase"
+        },
+        {
+          "label": "Paid out",
+          "value": "Repair cost, or the portion of the price charged to the card"
+        }
+      ],
+      "whoIsCovered": "The cardmember, and people who receive gifts bought with the card",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for it?",
+          "options": [
+            {
+              "label": "All or part of it on my SimplyCash card",
+              "result": "ok"
+            },
+            {
+              "label": "None of it on my SimplyCash card",
+              "result": "fail",
+              "why": "At least a portion of the purchase price must be charged to the card (p. 15)."
+            }
+          ]
+        },
+        {
+          "id": "when",
+          "ask": "When did you buy it?",
+          "options": [
+            {
+              "label": "Within the last 90 days",
+              "result": "ok"
+            },
+            {
+              "label": "More than 90 days ago",
+              "result": "fail",
+              "why": "Coverage ends 90 days after purchase (Section 5B, p. 15)."
+            }
+          ]
+        },
+        {
+          "id": "happened",
+          "ask": "What happened?",
+          "options": [
+            {
+              "label": "Stolen or accidentally damaged",
+              "result": "ok"
+            },
+            {
+              "label": "Lost or disappeared",
+              "result": "fail",
+              "why": "Mysterious disappearance and lost items are excluded (exclusion 1c, p. 16)."
+            },
+            {
+              "label": "Stolen from a car",
+              "result": "fail",
+              "why": "Theft of items in or carried by a motor vehicle is excluded (exclusion 1b, p. 16)."
+            },
+            {
+              "label": "Wear and tear or a defect",
+              "result": "fail",
+              "why": "Wear and tear and product defects are excluded (exclusions 1a, 1d, p. 16)."
+            }
+          ]
+        },
+        {
+          "id": "new",
+          "ask": "Was it new when you bought it?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "Used, refurbished or a demo",
+              "result": "fail",
+              "why": "Used, refurbished and demo products are excluded (exclusion 2a, p. 16)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Lost items and mysterious disappearance",
+        "Theft from a vehicle",
+        "Wear and tear, defects, flood and earthquake",
+        "Used or refurbished items",
+        "Cash, gift cards, perishables and consumables",
+        "Vehicles, e-bikes and drones"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-800-243-0198"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-475-4822"
+          }
+        ],
+        "reportWithin": "Report within 48 hours of the theft or damage. Written notice within 45 days where possible; all documents within 90 days.",
+        "keep": [
+          "The original purchase receipt",
+          "The card statement showing the purchase",
+          "A repair estimate and photos (for damage)",
+          "The police report or report number (for theft)",
+          "Your home or tenant insurance details, if any"
+        ]
+      },
+      "refs": "Certificate pp. 14–20 (Purchase Protection Plan)"
+    },
+    "mobile-device": {
+      "status": "not-included",
+      "refs": "Not listed in the certificate's table of contents (July 1, 2025)"
+    }
+  },
+  "trip": {
+    "medical": null,
+    "cancellation": null,
+    "interruption": null,
+    "familyOnly": true,
+    "transferUnclear": true,
+    "otherTravel": {
+      "travel-accident": {
+        "payment": {
+          "card": "full",
+          "ownPoints": "not-covered",
+          "otherPoints": "unclear"
+        },
+        "refs": "p. 2 (Covered Trip: fare charged to an American Express Card; points not mentioned)"
+      }
+    },
+    "refs": "Certificate 50434169 07/25"
+  }
+}

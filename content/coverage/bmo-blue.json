@@ -1,0 +1,289 @@
+{
+  "slug": "bmo-blue",
+  "cardId": "bmo-blue",
+  "checkedAt": "2026-12-16",
+  "certificate": {
+    "url": "https://www.bmo.com/pdf/EW_PP_en.pdf",
+    "title": "BMO Mastercard Extended Warranty and Purchase Protection Certificate of Insurance",
+    "version": "Group policy effective April 1, 2023",
+    "insurer": "CUMIS General Insurance Company",
+    "quebecUrl": null
+  },
+  "coverages": {
+    "emergency-medical": {
+      "status": "not-included",
+      "refs": "Not in this card's insurance (BMO Mastercard Extended Warranty and Purchase Protection certificate only)"
+    },
+    "trip-cancellation": {
+      "status": "not-included",
+      "refs": "Not in this card's insurance (BMO Mastercard Extended Warranty and Purchase Protection certificate only)"
+    },
+    "trip-interruption": {
+      "status": "not-included",
+      "refs": "Not in this card's insurance (BMO Mastercard Extended Warranty and Purchase Protection certificate only)"
+    },
+    "flight-delay": {
+      "status": "not-included",
+      "refs": "Not in this card's insurance (BMO Mastercard Extended Warranty and Purchase Protection certificate only)"
+    },
+    "baggage-delay": {
+      "status": "not-included",
+      "refs": "Not in this card's insurance (BMO Mastercard Extended Warranty and Purchase Protection certificate only)"
+    },
+    "lost-baggage": {
+      "status": "not-included",
+      "refs": "Not in this card's insurance (BMO Mastercard Extended Warranty and Purchase Protection certificate only)"
+    },
+    "rental-car": {
+      "status": "not-included",
+      "refs": "Not in this card's insurance (BMO Mastercard Extended Warranty and Purchase Protection certificate only)"
+    },
+    "mobile-device": {
+      "status": "not-included",
+      "refs": "Not in this card's insurance (BMO Mastercard Extended Warranty and Purchase Protection certificate only)"
+    },
+    "purchase-protection": {
+      "status": "included",
+      "summary": "Covers most new items against theft or accidental damage for 90 days after purchase, up to $60,000 lifetime total per account (with extended warranty).",
+      "headlineLimit": 60000,
+      "limits": [
+        {
+          "label": "Covered for",
+          "value": "90 days from purchase"
+        },
+        {
+          "label": "Lifetime total per account (with extended warranty)",
+          "value": "$60,000"
+        }
+      ],
+      "whoIsCovered": "The cardmember, including items given as gifts",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the item?",
+          "options": [
+            {
+              "label": "All of it on my BMO Blue Rewards card",
+              "result": "ok"
+            },
+            {
+              "label": "BMO Rewards points, with the taxes on my BMO Blue Rewards card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with BMO Rewards points (p. 5 (Purchase Price; points need taxes charged to the account))."
+            },
+            {
+              "label": "Partly on my BMO Blue Rewards card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with BMO Rewards points (p. 5 (Purchase Price; points need taxes charged to the account))."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with BMO Rewards points (p. 5 (Purchase Price; points need taxes charged to the account))."
+            }
+          ]
+        },
+        {
+          "id": "when",
+          "ask": "When did you buy it?",
+          "options": [
+            {
+              "label": "Within the last 90 days",
+              "result": "ok"
+            },
+            {
+              "label": "More than 90 days ago",
+              "result": "fail",
+              "why": "Coverage ends 90 days after purchase (p. 6)."
+            }
+          ]
+        },
+        {
+          "id": "what-happened",
+          "ask": "What happened?",
+          "options": [
+            {
+              "label": "Stolen, or accidentally damaged",
+              "result": "ok"
+            },
+            {
+              "label": "It went missing and I can't explain how",
+              "result": "fail",
+              "why": "Mysterious disappearance is excluded (pp. 7–8)."
+            },
+            {
+              "label": "It wore out or has a defect",
+              "result": "fail",
+              "why": "Wear and tear and defects are excluded (pp. 7–8)."
+            }
+          ]
+        },
+        {
+          "id": "item",
+          "ask": "What kind of item?",
+          "options": [
+            {
+              "label": "A new personal item",
+              "result": "ok"
+            },
+            {
+              "label": "Used, for business, or a vehicle or vehicle part",
+              "result": "fail",
+              "why": "These items are excluded (pp. 7–8)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Used items",
+        "Business items",
+        "Vehicles and their parts",
+        "Mysterious disappearance",
+        "Wear and tear and defects"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-877-704-0341"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-519-741-0782"
+          }
+        ],
+        "reportWithin": "Call within 90 days of the loss.",
+        "keep": [
+          "Original store receipt",
+          "Card statement",
+          "Police report for theft"
+        ]
+      },
+      "refs": "Extended Warranty and Purchase Protection Certificate of Insurance, pp. 2–12"
+    },
+    "extended-warranty": {
+      "status": "included",
+      "summary": "Adds up to 1 extra year to the manufacturer's warranty on most new items paid with the card.",
+      "limits": [
+        {
+          "label": "Extra time",
+          "value": "up to 1 extra year"
+        }
+      ],
+      "whoIsCovered": "The cardmember",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the item?",
+          "options": [
+            {
+              "label": "All of it on my BMO Blue Rewards card",
+              "result": "ok"
+            },
+            {
+              "label": "BMO Rewards points, with the taxes on my BMO Blue Rewards card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with BMO Rewards points (p. 5)."
+            },
+            {
+              "label": "Partly on my BMO Blue Rewards card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with BMO Rewards points (p. 5)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with BMO Rewards points (p. 5)."
+            }
+          ]
+        },
+        {
+          "id": "warranty",
+          "ask": "Does it have a manufacturer's warranty valid in Canada?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No, or only a store or third-party warranty",
+              "result": "fail",
+              "why": "The plan extends an original manufacturer's warranty (p. 7)."
+            }
+          ]
+        },
+        {
+          "id": "expired",
+          "ask": "Has the original warranty ended?",
+          "options": [
+            {
+              "label": "Yes, within the extension period",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "fail",
+              "why": "Claim with the manufacturer first; the extension starts when it ends (p. 7)."
+            }
+          ]
+        },
+        {
+          "id": "registered",
+          "ask": "If the original warranty is longer than 5 years, did you register the item within a year of buying it?",
+          "options": [
+            {
+              "label": "Yes, or not needed",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "check",
+              "why": "Warranties over 5 years must be registered with the Operations Centre within one year of purchase (p. 6)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Used items",
+        "Business items",
+        "Vehicles and their parts",
+        "Dealer and third-party warranties"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-877-704-0341"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-519-741-0782"
+          }
+        ],
+        "reportWithin": "Call before any repairs.",
+        "keep": [
+          "Original store receipt",
+          "Card statement",
+          "The manufacturer's warranty"
+        ]
+      },
+      "refs": "Extended Warranty and Purchase Protection Certificate of Insurance, pp. 2–12"
+    },
+    "hotel-burglary": {
+      "status": "not-included",
+      "refs": "Not in this card's insurance (BMO Mastercard Extended Warranty and Purchase Protection certificate only)"
+    },
+    "travel-accident": {
+      "status": "not-included",
+      "refs": "Not in this card's insurance (BMO Mastercard Extended Warranty and Purchase Protection certificate only)"
+    }
+  }
+}

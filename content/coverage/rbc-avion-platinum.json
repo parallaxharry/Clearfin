@@ -1,0 +1,1075 @@
+{
+  "slug": "rbc-avion-platinum",
+  "cardId": "rbc-avion-platinum",
+  "checkedAt": "2026-12-16",
+  "certificate": {
+    "url": "https://www.rbcroyalbank.com/credit-cards/travel/rbc-visa-platinum-avion/rbc-visa-platinum-avion-certificate-of-insurance.pdf",
+    "title": "Certificate of Insurance — RBC Avion Visa Platinum",
+    "version": "Downloaded December 16, 2026",
+    "insurer": "RBC Insurance Company of Canada; Aviva General Insurance Company",
+    "quebecUrl": null
+  },
+  "coverages": {
+    "emergency-medical": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate of insurance (contents, p. 1)"
+    },
+    "trip-cancellation": {
+      "status": "included",
+      "summary": "Up to $1,000 per person, $5,000 per trip, for non-refundable travel you have to cancel before leaving for a covered reason such as illness or a death in the family. The whole trip on the card or Avion points.",
+      "headlineLimit": 1000,
+      "limits": [
+        {
+          "label": "Per person",
+          "value": "$1,000"
+        },
+        {
+          "label": "Per trip, everyone combined",
+          "value": "$5,000"
+        }
+      ],
+      "whoIsCovered": "Cardholder, spouse, dependent children travelling with them, and additional cardholders",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the trip?",
+          "options": [
+            {
+              "label": "All of it on my RBC Avion Platinum card",
+              "result": "ok"
+            },
+            {
+              "label": "Avion points, with any balance on my RBC Avion Platinum card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Avion points (p. 18)."
+            },
+            {
+              "label": "Partly on my RBC Avion Platinum card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Avion points (p. 18)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Avion points (p. 18)."
+            }
+          ]
+        },
+        {
+          "id": "reason",
+          "ask": "Why are you cancelling?",
+          "options": [
+            {
+              "label": "Sudden illness, injury or death (me, a travelling companion or family)",
+              "result": "ok"
+            },
+            {
+              "label": "Death or hospital stay of a business partner or my host at the destination",
+              "result": "ok"
+            },
+            {
+              "label": "A Canadian government warning against travel to my destination, issued after I booked",
+              "result": "ok"
+            },
+            {
+              "label": "Jury duty, a subpoena, or a job transfer or loss",
+              "result": "ok"
+            },
+            {
+              "label": "Our home became unlivable or quarantine",
+              "result": "ok"
+            },
+            {
+              "label": "Something else (changed plans, cost, worry about travelling)",
+              "result": "fail",
+              "why": "Only the covered reasons listed in the certificate count (pp. 16–24)."
+            }
+          ]
+        },
+        {
+          "id": "preexisting",
+          "ask": "If the reason is a medical condition: was it unstable in the 90 days before you booked?",
+          "options": [
+            {
+              "label": "It isn't a medical reason, or no",
+              "result": "ok"
+            },
+            {
+              "label": "Yes",
+              "result": "fail",
+              "why": "Conditions that weren't stable then are excluded (p. 21)."
+            },
+            {
+              "label": "Not sure",
+              "result": "check",
+              "why": "The certificate's definition of stable decides this (p. 21). Call the assistance line and describe the history."
+            }
+          ]
+        },
+        {
+          "id": "told",
+          "ask": "Have you cancelled with the travel supplier and called the insurer?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "Not yet",
+              "result": "check",
+              "why": "Cancel with the travel supplier and call the assistance line right away, no later than the next business day."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Pre-existing conditions that weren't stable before booking",
+        "Reasons you knew about when you booked",
+        "Any reason not on the covered list",
+        "Pregnancy close to the due date"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-800-533-2778"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-816-2581"
+          }
+        ],
+        "reportWithin": "File the claim within 90 days of the reason arising.",
+        "keep": [
+          "Invoices and receipts for the trip",
+          "Card statement showing the charge",
+          "Proof of the reason (doctor's note, death certificate, notice)",
+          "Unused tickets and vouchers"
+        ]
+      },
+      "refs": "Trip Cancellation & Trip Interruption Insurance, pp. 16–24"
+    },
+    "trip-interruption": {
+      "status": "included",
+      "summary": "Up to $2,500 per person, for the extra fare home and the unused non-refundable part of your trip when a covered reason cuts it short. The whole trip on the card or Avion points.",
+      "headlineLimit": 2500,
+      "limits": [
+        {
+          "label": "Per person",
+          "value": "$2,500"
+        },
+        {
+          "label": "Everyone combined",
+          "value": "No overall maximum stated; each person's limit applies"
+        }
+      ],
+      "whoIsCovered": "Cardholder, spouse, dependent children travelling with them, and additional cardholders",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the trip?",
+          "options": [
+            {
+              "label": "All of it on my RBC Avion Platinum card",
+              "result": "ok"
+            },
+            {
+              "label": "Avion points, with any balance on my RBC Avion Platinum card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Avion points (p. 18)."
+            },
+            {
+              "label": "Partly on my RBC Avion Platinum card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Avion points (p. 18)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Avion points (p. 18)."
+            }
+          ]
+        },
+        {
+          "id": "reason",
+          "ask": "Why was the trip cut short?",
+          "options": [
+            {
+              "label": "Sudden illness, injury or death (me, a travelling companion or family)",
+              "result": "ok"
+            },
+            {
+              "label": "Death or hospital stay of a business partner or my host at the destination",
+              "result": "ok"
+            },
+            {
+              "label": "A Canadian government warning against travel to my destination, issued after I booked",
+              "result": "ok"
+            },
+            {
+              "label": "A delay made me miss a connection",
+              "result": "ok"
+            },
+            {
+              "label": "Something else (changed plans, cost, worry about travelling)",
+              "result": "fail",
+              "why": "Only the covered reasons listed in the certificate count (pp. 16–24)."
+            }
+          ]
+        },
+        {
+          "id": "preexisting",
+          "ask": "If the reason is a medical condition: was it unstable in the 90 days before you booked?",
+          "options": [
+            {
+              "label": "It isn't a medical reason, or no",
+              "result": "ok"
+            },
+            {
+              "label": "Yes",
+              "result": "fail",
+              "why": "Conditions that weren't stable then are excluded (p. 21)."
+            },
+            {
+              "label": "Not sure",
+              "result": "check",
+              "why": "The certificate's definition of stable decides this (p. 21). Call the assistance line and describe the history."
+            }
+          ]
+        },
+        {
+          "id": "told",
+          "ask": "Have you called the insurer's assistance line?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "Not yet",
+              "result": "check",
+              "why": "Call the assistance line before changing your travel plans."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Pre-existing conditions that weren't stable before booking",
+        "Reasons you knew about when you booked",
+        "Any reason not on the covered list",
+        "Pregnancy close to the due date"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-800-533-2778"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-816-2581"
+          }
+        ],
+        "reportWithin": "File the claim within 90 days of the reason arising.",
+        "keep": [
+          "Invoices and receipts for the trip",
+          "Card statement showing the charge",
+          "Proof of the reason (doctor's note, death certificate, notice)",
+          "Unused tickets and vouchers"
+        ]
+      },
+      "refs": "Trip Cancellation & Trip Interruption Insurance, pp. 16–24"
+    },
+    "flight-delay": {
+      "status": "included",
+      "summary": "Up to $250 per person for hotel, meals and essentials when your flight is delayed 4 hours or more.",
+      "headlineLimit": 250,
+      "limits": [
+        {
+          "label": "Per person",
+          "value": "$250"
+        },
+        {
+          "label": "Everyone combined",
+          "value": "$500"
+        },
+        {
+          "label": "Delay needed",
+          "value": "4 hours or more"
+        }
+      ],
+      "waitingPeriod": "4 hours",
+      "whoIsCovered": "Cardholder, spouse, dependent children travelling with them, and additional cardholders",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the flight?",
+          "options": [
+            {
+              "label": "All of it on my RBC Avion Platinum card",
+              "result": "ok"
+            },
+            {
+              "label": "Avion points, with any balance on my RBC Avion Platinum card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Avion points (p. 26)."
+            },
+            {
+              "label": "Partly on my RBC Avion Platinum card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Avion points (p. 26)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Avion points (p. 26)."
+            }
+          ]
+        },
+        {
+          "id": "delay",
+          "ask": "How long is the delay?",
+          "options": [
+            {
+              "label": "4 hours or more",
+              "result": "ok"
+            },
+            {
+              "label": "Less than 4 hours",
+              "result": "fail",
+              "why": "The delay must be 4 hours or more (p. 24)."
+            }
+          ]
+        },
+        {
+          "id": "spent",
+          "ask": "What did you spend on?",
+          "options": [
+            {
+              "label": "Hotel, meals, or essentials",
+              "result": "ok"
+            },
+            {
+              "label": "Something else, like a new flight",
+              "result": "check",
+              "why": "Only reasonable hotel, meal and sundry costs are paid back (p. 24)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Delays you knew about before leaving",
+        "Costs the airline paid back",
+        "Replacement flights"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-800-533-2778"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-816-2581"
+          }
+        ],
+        "reportWithin": "File within 90 days of the delay.",
+        "keep": [
+          "Ticket and card statement",
+          "The airline's written confirmation of the delay",
+          "Itemized receipts"
+        ]
+      },
+      "refs": "Delayed Baggage and Flight Delay Insurance, pp. 24–28"
+    },
+    "baggage-delay": {
+      "status": "included",
+      "summary": "Up to $500 per person for essential clothing and toiletries when your checked bag is more than 4 hours late.",
+      "headlineLimit": 500,
+      "limits": [
+        {
+          "label": "Per person",
+          "value": "$500"
+        },
+        {
+          "label": "Delay needed",
+          "value": "More than 4 hours"
+        }
+      ],
+      "waitingPeriod": "4 hours",
+      "whoIsCovered": "Cardholder, spouse, dependent children travelling with them, and additional cardholders",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the fare?",
+          "options": [
+            {
+              "label": "All of it on my RBC Avion Platinum card",
+              "result": "ok"
+            },
+            {
+              "label": "Avion points, with any balance on my RBC Avion Platinum card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Avion points (p. 25)."
+            },
+            {
+              "label": "Partly on my RBC Avion Platinum card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Avion points (p. 25)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Avion points (p. 25)."
+            }
+          ]
+        },
+        {
+          "id": "late",
+          "ask": "How late is the bag?",
+          "options": [
+            {
+              "label": "More than 4 hours after I landed",
+              "result": "ok"
+            },
+            {
+              "label": "Less than 4 hours",
+              "result": "fail",
+              "why": "The bag must be more than 4 hours late (p. 24)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Items bought after the bag came back",
+        "Carry-on bags",
+        "Cash, tickets and documents"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-800-533-2778"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-816-2581"
+          }
+        ],
+        "reportWithin": "File within 90 days.",
+        "keep": [
+          "Ticket and card statement",
+          "The airline's written statement of the delay",
+          "Itemized receipts"
+        ]
+      },
+      "refs": "Delayed Baggage and Flight Delay Insurance, pp. 24–28"
+    },
+    "lost-baggage": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate of insurance (contents, p. 1)"
+    },
+    "rental-car": {
+      "status": "included",
+      "summary": "Covers theft of and damage to a rental car with an MSRP up to $65,000, rented for 48 days or less, when you pay with the card and decline the agency's collision damage waiver.",
+      "headlineLimit": 65000,
+      "limits": [
+        {
+          "label": "Vehicle value",
+          "value": "MSRP up to $65,000"
+        },
+        {
+          "label": "Longest rental",
+          "value": "48 consecutive days"
+        }
+      ],
+      "whoIsCovered": "The cardmember and drivers allowed under the rental agreement",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the rental?",
+          "options": [
+            {
+              "label": "All of it on my RBC Avion Platinum card",
+              "result": "ok"
+            },
+            {
+              "label": "Avion points, with any balance on my RBC Avion Platinum card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Avion points (p. 12)."
+            },
+            {
+              "label": "Partly on my RBC Avion Platinum card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Avion points (p. 12)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Avion points (p. 12)."
+            }
+          ]
+        },
+        {
+          "id": "cdw",
+          "ask": "Did you decline the rental agency's collision or loss damage waiver?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No, I bought it",
+              "result": "fail",
+              "why": "You must decline the agency's CDW/LDW (p. 9)."
+            }
+          ]
+        },
+        {
+          "id": "vehicle",
+          "ask": "What kind of vehicle?",
+          "options": [
+            {
+              "label": "A regular car, SUV or minivan",
+              "result": "ok"
+            },
+            {
+              "label": "A pickup, cargo van, motorcycle, RV, exotic car or anything over $65,000 MSRP",
+              "result": "fail",
+              "why": "These vehicles are excluded (p. 9)."
+            }
+          ]
+        },
+        {
+          "id": "days",
+          "ask": "How long is the rental?",
+          "options": [
+            {
+              "label": "48 days or fewer",
+              "result": "ok"
+            },
+            {
+              "label": "More than 48 days",
+              "result": "fail",
+              "why": "Rentals longer than 48 days aren't covered (p. 9)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Trucks, vans, exotic and high-value vehicles",
+        "Rentals over 48 days",
+        "Injury and damage to others",
+        "Driving against the rental contract"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-800-533-2778"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-816-2581"
+          }
+        ],
+        "reportWithin": "Report the claim within 48 hours of the damage or loss.",
+        "keep": [
+          "Rental agreement and final bill",
+          "Card statement",
+          "Damage report and repair estimate",
+          "Police report for theft"
+        ]
+      },
+      "refs": "Auto Rental Collision/Loss Damage Waiver Insurance, pp. 9–16"
+    },
+    "mobile-device": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate of insurance (contents, p. 1)"
+    },
+    "purchase-protection": {
+      "status": "included",
+      "summary": "Covers most new items against theft or accidental damage for 90 days after purchase, up to $50,000 per card per calendar year.",
+      "headlineLimit": 50000,
+      "limits": [
+        {
+          "label": "Covered for",
+          "value": "90 days from purchase"
+        },
+        {
+          "label": "Per card per calendar year",
+          "value": "$50,000"
+        }
+      ],
+      "whoIsCovered": "The cardmember, including items given as gifts",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the item?",
+          "options": [
+            {
+              "label": "All of it on my RBC Avion Platinum card",
+              "result": "ok"
+            },
+            {
+              "label": "Avion points, with any balance on my RBC Avion Platinum card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Avion points (p. 31)."
+            },
+            {
+              "label": "Partly on my RBC Avion Platinum card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Avion points (p. 31)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Avion points (p. 31)."
+            }
+          ]
+        },
+        {
+          "id": "when",
+          "ask": "When did you buy it?",
+          "options": [
+            {
+              "label": "Within the last 90 days",
+              "result": "ok"
+            },
+            {
+              "label": "More than 90 days ago",
+              "result": "fail",
+              "why": "Coverage ends 90 days after purchase (p. 31)."
+            }
+          ]
+        },
+        {
+          "id": "what-happened",
+          "ask": "What happened?",
+          "options": [
+            {
+              "label": "Stolen, or accidentally damaged",
+              "result": "ok"
+            },
+            {
+              "label": "It went missing and I can't explain how",
+              "result": "fail",
+              "why": "Mysterious disappearance is excluded (pp. 31–36)."
+            },
+            {
+              "label": "It wore out or has a defect",
+              "result": "fail",
+              "why": "Wear and tear and defects are excluded (pp. 31–36)."
+            }
+          ]
+        },
+        {
+          "id": "item",
+          "ask": "What kind of item?",
+          "options": [
+            {
+              "label": "A new personal item",
+              "result": "ok"
+            },
+            {
+              "label": "Used, for business, or a vehicle or vehicle part",
+              "result": "fail",
+              "why": "These items are excluded (pp. 31–36)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Used items",
+        "Business items",
+        "Vehicles and their parts",
+        "Mysterious disappearance",
+        "Wear and tear and defects"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-800-533-2778"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-816-2581"
+          }
+        ],
+        "reportWithin": "Call within 90 days of the loss.",
+        "keep": [
+          "Original store receipt",
+          "Card statement",
+          "Police report for theft"
+        ]
+      },
+      "refs": "Purchase Security & Extended Warranty Insurance, pp. 31–36"
+    },
+    "extended-warranty": {
+      "status": "included",
+      "summary": "Adds the original warranty period again, up to 1 extra year to the manufacturer's warranty on most new items paid with the card.",
+      "limits": [
+        {
+          "label": "Extra time",
+          "value": "the original warranty period again, up to 1 extra year"
+        }
+      ],
+      "whoIsCovered": "The cardmember",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the item?",
+          "options": [
+            {
+              "label": "All of it on my RBC Avion Platinum card",
+              "result": "ok"
+            },
+            {
+              "label": "Avion points, with any balance on my RBC Avion Platinum card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Avion points (p. 31)."
+            },
+            {
+              "label": "Partly on my RBC Avion Platinum card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Avion points (p. 31)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Avion points (p. 31)."
+            }
+          ]
+        },
+        {
+          "id": "warranty",
+          "ask": "Does it have a manufacturer's warranty valid in Canada?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No, or only a store or third-party warranty",
+              "result": "fail",
+              "why": "The plan extends an original manufacturer's warranty (p. 31)."
+            }
+          ]
+        },
+        {
+          "id": "expired",
+          "ask": "Has the original warranty ended?",
+          "options": [
+            {
+              "label": "Yes, within the extension period",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "fail",
+              "why": "Claim with the manufacturer first; the extension starts when it ends (p. 31)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Used items",
+        "Business items",
+        "Vehicles and their parts",
+        "Dealer and third-party warranties"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-800-533-2778"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-816-2581"
+          }
+        ],
+        "reportWithin": "Call before any repairs.",
+        "keep": [
+          "Original store receipt",
+          "Card statement",
+          "The manufacturer's warranty"
+        ]
+      },
+      "refs": "Purchase Security & Extended Warranty Insurance, pp. 31–36"
+    },
+    "hotel-burglary": {
+      "status": "included",
+      "summary": "Up to $2,500 per burglary for personal items stolen from your hotel or motel room after a forced entry.",
+      "headlineLimit": 2500,
+      "limits": [
+        {
+          "label": "Per burglary",
+          "value": "$2,500"
+        }
+      ],
+      "whoIsCovered": "Cardholder, spouse, dependent children travelling with them, and additional cardholders",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the room?",
+          "options": [
+            {
+              "label": "All of it on my RBC Avion Platinum card",
+              "result": "ok"
+            },
+            {
+              "label": "Avion points, with any balance on my RBC Avion Platinum card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Avion points (p. 29)."
+            },
+            {
+              "label": "Partly on my RBC Avion Platinum card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Avion points (p. 29)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Avion points (p. 29)."
+            }
+          ]
+        },
+        {
+          "id": "forced",
+          "ask": "Were there signs of forced entry?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "fail",
+              "why": "There must be evidence of forced entry (p. 28)."
+            }
+          ]
+        },
+        {
+          "id": "police",
+          "ask": "Have you reported it to the police?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "Not yet",
+              "result": "check",
+              "why": "A police report is required (p. 28)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Cash, cards, tickets and documents"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-800-533-2778"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-816-2581"
+          }
+        ],
+        "reportWithin": "File within 90 days.",
+        "keep": [
+          "Police report",
+          "The hotel's written report",
+          "Card statement for the room"
+        ]
+      },
+      "refs": "Hotel/Motel Burglary Insurance, pp. 28–31"
+    },
+    "travel-accident": {
+      "status": "included",
+      "summary": "Up to $500,000 for accidental death or dismemberment while travelling on a plane, train, bus or ship whose fare was charged to the card.",
+      "headlineLimit": 500000,
+      "limits": [
+        {
+          "label": "Accidental death",
+          "value": "$500,000"
+        }
+      ],
+      "whoIsCovered": "Cardmember, spouse and dependent children",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the ticket?",
+          "options": [
+            {
+              "label": "All of it on my RBC Avion Platinum card",
+              "result": "ok"
+            },
+            {
+              "label": "Avion points, with any balance on my RBC Avion Platinum card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Avion points (p. 5)."
+            },
+            {
+              "label": "Partly on my RBC Avion Platinum card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Avion points (p. 5)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Avion points (p. 5)."
+            }
+          ]
+        },
+        {
+          "id": "how",
+          "ask": "Where did the accident happen?",
+          "options": [
+            {
+              "label": "On the plane, train, bus or ship",
+              "result": "ok"
+            },
+            {
+              "label": "Somewhere else on the trip",
+              "result": "check",
+              "why": "Coverage is for accidents while riding the common carrier (Travel Accident Insurance, pp. 3–9)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Illness or disease",
+        "Self-inflicted injury",
+        "War"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-800-533-2778"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-816-2581"
+          }
+        ],
+        "reportWithin": "Notify the insurer within 90 days if possible.",
+        "keep": [
+          "The ticket",
+          "Card statement showing the fare",
+          "Written proof of the loss"
+        ]
+      },
+      "refs": "Travel Accident Insurance, pp. 3–9"
+    }
+  },
+  "trip": {
+    "medical": null,
+    "cancellation": {
+      "perPerson": 1000,
+      "perTrip": 5000,
+      "payment": {
+        "card": "full",
+        "ownPoints": "covered",
+        "otherPoints": "not-covered"
+      },
+      "refs": "p. 18; p. 17 (maximums)"
+    },
+    "interruption": {
+      "perPerson": 2500,
+      "perTrip": null,
+      "payment": {
+        "card": "full",
+        "ownPoints": "covered",
+        "otherPoints": "not-covered"
+      },
+      "refs": "p. 18; p. 17 (maximums)"
+    },
+    "familyOnly": false,
+    "otherTravel": {
+      "baggage-delay": {
+        "payment": {
+          "card": "full",
+          "ownPoints": "covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 25"
+      },
+      "flight-delay": {
+        "payment": {
+          "card": "full",
+          "ownPoints": "covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 26"
+      },
+      "hotel-burglary": {
+        "payment": {
+          "card": "full",
+          "ownPoints": "covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 29"
+      },
+      "rental-car": {
+        "payment": {
+          "card": "full",
+          "ownPoints": "covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 12"
+      },
+      "travel-accident": {
+        "payment": {
+          "card": "full",
+          "ownPoints": "covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 5"
+      }
+    },
+    "refs": "RBC Avion Visa Platinum"
+  }
+}

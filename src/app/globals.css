@@ -8000,6 +8000,10 @@ body {
   align-items:start;
 }
 .seo-toc-rail { min-width:0; }
+.seo-article-shell.no-toc { grid-template-columns:minmax(0,1fr); max-width:880px; }
+.seo-page .seo-hero-plain { max-width:880px; margin:8px auto 28px; }
+.seo-page .seo-main:has(.seo-hero-plain) .seo-breadcrumb { max-width:880px; margin-left:auto; margin-right:auto; }
+.seo-page .seo-hero-plain h1 { margin:0; color:#1c1f1b; font-family:var(--font-archivo),sans-serif; font-size:clamp(32px,4.2vw,48px); font-weight:600; line-height:1.05; letter-spacing:-.045em; text-wrap:balance; }
 .seo-toc {
   position:sticky;
   top:96px;

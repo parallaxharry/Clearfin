@@ -1,0 +1,246 @@
+{
+  "slug": "cibc-adapta",
+  "cardId": "cibc-adapta",
+  "checkedAt": "2026-12-16",
+  "certificate": {
+    "url": "https://www.cibc.com/content/dam/cibc-public-assets/personal-banking/credit-cards/all-credit-cards/adapta/documents/cibc-adapta-ins-cert-en.pdf",
+    "title": "Certificates of Insurance — CIBC Adapta Mastercard",
+    "version": "Effective July 1, 2025",
+    "insurer": "Belair Insurance Company Inc.",
+    "quebecUrl": null
+  },
+  "coverages": {
+    "emergency-medical": {
+      "status": "not-included",
+      "refs": "Not in this card's certificates of insurance (table of contents, p. 1)"
+    },
+    "trip-cancellation": {
+      "status": "not-included",
+      "refs": "Not in this card's certificates of insurance (table of contents, p. 1)"
+    },
+    "trip-interruption": {
+      "status": "not-included",
+      "refs": "Not in this card's certificates of insurance (table of contents, p. 1)"
+    },
+    "flight-delay": {
+      "status": "not-included",
+      "refs": "Not in this card's certificates of insurance (table of contents, p. 1)"
+    },
+    "baggage-delay": {
+      "status": "not-included",
+      "refs": "Not in this card's certificates of insurance (table of contents, p. 1)"
+    },
+    "lost-baggage": {
+      "status": "not-included",
+      "refs": "Not in this card's certificates of insurance (table of contents, p. 1)"
+    },
+    "rental-car": {
+      "status": "not-included",
+      "refs": "Not in this card's certificates of insurance (table of contents, p. 1)"
+    },
+    "mobile-device": {
+      "status": "not-included",
+      "refs": "Not in this card's certificates of insurance (table of contents, p. 1)"
+    },
+    "purchase-protection": {
+      "status": "included",
+      "summary": "Covers most new items against theft or accidental damage for 90 days after purchase, up to $60,000 total per cardholder (all cibc cards).",
+      "headlineLimit": 60000,
+      "limits": [
+        {
+          "label": "Covered for",
+          "value": "90 days from purchase"
+        },
+        {
+          "label": "Total per cardholder (all CIBC cards)",
+          "value": "$60,000"
+        }
+      ],
+      "whoIsCovered": "The cardmember, including items given as gifts",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the item?",
+          "options": [
+            {
+              "label": "All or part of it on my CIBC Adapta card",
+              "result": "ok"
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "At least part of the cost must be charged to the card (p. 4)."
+            }
+          ]
+        },
+        {
+          "id": "when",
+          "ask": "When did you buy it?",
+          "options": [
+            {
+              "label": "Within the last 90 days",
+              "result": "ok"
+            },
+            {
+              "label": "More than 90 days ago",
+              "result": "fail",
+              "why": "Coverage ends 90 days after purchase (p. 2 (summary))."
+            }
+          ]
+        },
+        {
+          "id": "what-happened",
+          "ask": "What happened?",
+          "options": [
+            {
+              "label": "Stolen, or accidentally damaged",
+              "result": "ok"
+            },
+            {
+              "label": "It went missing and I can't explain how",
+              "result": "fail",
+              "why": "Mysterious disappearance is excluded (pp. 3–8)."
+            },
+            {
+              "label": "It wore out or has a defect",
+              "result": "fail",
+              "why": "Wear and tear and defects are excluded (pp. 3–8)."
+            }
+          ]
+        },
+        {
+          "id": "item",
+          "ask": "What kind of item?",
+          "options": [
+            {
+              "label": "A new personal item",
+              "result": "ok"
+            },
+            {
+              "label": "Used, for business, or a vehicle or vehicle part",
+              "result": "fail",
+              "why": "These items are excluded (pp. 3–8)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Used items",
+        "Business items",
+        "Vehicles and their parts",
+        "Mysterious disappearance",
+        "Wear and tear and defects"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-363-3338"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-403-3338"
+          }
+        ],
+        "reportWithin": "Call within 90 days of the loss.",
+        "keep": [
+          "Original store receipt",
+          "Card statement",
+          "Police report for theft"
+        ]
+      },
+      "refs": "Purchase Security & Extended Warranty Insurance Certificate, pp. 3–8"
+    },
+    "extended-warranty": {
+      "status": "included",
+      "summary": "Adds the original warranty period again, up to 1 extra year to the manufacturer's warranty on most new items paid with the card.",
+      "limits": [
+        {
+          "label": "Extra time",
+          "value": "the original warranty period again, up to 1 extra year"
+        }
+      ],
+      "whoIsCovered": "The cardmember",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the item?",
+          "options": [
+            {
+              "label": "All or part of it on my CIBC Adapta card",
+              "result": "ok"
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "At least part of the cost must be charged to the card (p. 4)."
+            }
+          ]
+        },
+        {
+          "id": "warranty",
+          "ask": "Does it have a manufacturer's warranty valid in Canada?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No, or only a store or third-party warranty",
+              "result": "fail",
+              "why": "The plan extends an original manufacturer's warranty (p. 2 (summary))."
+            }
+          ]
+        },
+        {
+          "id": "expired",
+          "ask": "Has the original warranty ended?",
+          "options": [
+            {
+              "label": "Yes, within the extension period",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "fail",
+              "why": "Claim with the manufacturer first; the extension starts when it ends (p. 2 (summary))."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Used items",
+        "Business items",
+        "Vehicles and their parts",
+        "Dealer and third-party warranties"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-363-3338"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-403-3338"
+          }
+        ],
+        "reportWithin": "Call before any repairs.",
+        "keep": [
+          "Original store receipt",
+          "Card statement",
+          "The manufacturer's warranty"
+        ]
+      },
+      "refs": "Purchase Security & Extended Warranty Insurance Certificate, pp. 3–8"
+    },
+    "hotel-burglary": {
+      "status": "not-included",
+      "refs": "Not in this card's certificates of insurance (table of contents, p. 1)"
+    },
+    "travel-accident": {
+      "status": "not-included",
+      "refs": "Not in this card's certificates of insurance (table of contents, p. 1)"
+    }
+  }
+}

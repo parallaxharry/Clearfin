@@ -1,0 +1,1522 @@
+{
+  "slug": "amex-gold",
+  "cardId": "amex-gold",
+  "checkedAt": "2026-12-16",
+  "coverages": {
+    "emergency-medical": {
+      "status": "included",
+      "summary": "Up to $5,000,000 per person per trip for emergency medical costs during the first 15 days of a trip outside your province, for travellers 64 or under. You don't need to have paid for the trip with the card.",
+      "headlineLimit": 5000000,
+      "limits": [
+        {
+          "label": "Per person, per trip",
+          "value": "$5,000,000"
+        },
+        {
+          "label": "Days covered",
+          "value": "First 15 consecutive days of each trip, including the departure day"
+        },
+        {
+          "label": "Age",
+          "value": "64 or under on the departure date"
+        },
+        {
+          "label": "Paramedical (physio, chiro, etc.)",
+          "value": "$250 per profession"
+        },
+        {
+          "label": "Emergency dental (accident)",
+          "value": "Covered on the trip; up to $1,000 for follow-up within 90 days"
+        },
+        {
+          "label": "Meals & hotel if your return is delayed",
+          "value": "$150 a day, up to $1,500"
+        }
+      ],
+      "whoIsCovered": "Cardmember, spouse and dependent children, age 64 or under, with a valid government health plan, whether travelling together or not",
+      "questions": [
+        {
+          "id": "age",
+          "ask": "How old were you on the day you left your province?",
+          "options": [
+            {
+              "label": "64 or under",
+              "result": "ok"
+            },
+            {
+              "label": "65 or over",
+              "result": "fail",
+              "why": "Insured persons must be age 64 or under on the departure date (definition of you/insured person, p. 5)."
+            }
+          ]
+        },
+        {
+          "id": "day",
+          "ask": "How many days into the trip are you, counting the day you left?",
+          "options": [
+            {
+              "label": "15 days or fewer",
+              "result": "ok"
+            },
+            {
+              "label": "16 days or more",
+              "result": "fail",
+              "why": "Coverage is for the first 15 consecutive days of a trip and ends once you've been away more than 15 days (p. 6). Longer trips need a paid top-up bought before you leave (1-866-587-1029)."
+            }
+          ]
+        },
+        {
+          "id": "health-plan",
+          "ask": "Do you have a valid provincial or territorial health plan?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "fail",
+              "why": "Coverage is only available while you are covered by a government health insurance plan (p. 2, p. 5)."
+            }
+          ]
+        },
+        {
+          "id": "stable",
+          "ask": "Is this related to a medical condition that changed in the 90 days before you left (new diagnosis, medication change, new or worse symptoms, waiting on tests)?",
+          "options": [
+            {
+              "label": "No, it's a new illness or injury, or a stable condition",
+              "result": "ok"
+            },
+            {
+              "label": "Yes",
+              "result": "fail",
+              "why": "Conditions that weren't stable in the 90 days before departure are excluded (Section 9, exclusion 1, p. 10)."
+            },
+            {
+              "label": "Not sure",
+              "result": "check",
+              "why": "The certificate's definition of stable (p. 5) decides this. Call Global Excel and describe your history before getting treatment."
+            }
+          ]
+        },
+        {
+          "id": "called",
+          "ask": "Have you called Global Excel before getting treatment?",
+          "options": [
+            {
+              "label": "Yes, or I'm calling now",
+              "result": "ok"
+            },
+            {
+              "label": "No, I was already treated without calling",
+              "result": "check",
+              "why": "If you don't call Global Excel before treatment, you pay 20% of eligible expenses up to $25,000 (Section 3, p. 3). Call as soon as you can."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Conditions not stable in the 90 days before departure",
+        "Trips taken knowing you'll need treatment, or against a doctor's advice",
+        "Pregnancy or delivery within 9 weeks of the due date",
+        "Routine or non-emergency care, elective or cosmetic treatment",
+        "Risky activities such as mountain climbing, skydiving, bungee jumping, or skiing outside marked trails",
+        "Losses linked to a Government of Canada 'avoid non-essential travel' or 'avoid all travel' advisory issued before you left",
+        "Accidents while impaired by drugs or alcohol"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-800-243-0198"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-475-4822"
+          }
+        ],
+        "reportWithin": "Call Global Excel before treatment. File the claim within 90 days of getting home.",
+        "keep": [
+          "Boarding passes or other proof of departure and return dates",
+          "Original itemized bills, invoices and receipts",
+          "Proof of what your provincial health plan and any other insurer paid",
+          "Diagnosis from the treating doctor or hospital",
+          "Provincial forms if you live in Quebec, British Columbia or Newfoundland"
+        ]
+      },
+      "refs": "Certificate pp. 2–15 (Out of Province/Country Emergency Medical Insurance)"
+    },
+    "trip-cancellation": {
+      "status": "included",
+      "summary": "Up to $1,500 per person, $3,000 for everyone combined, for the non-refundable part of a trip you have to cancel before leaving for a covered reason such as illness, a death in the family or a new government travel advisory. Only the part paid on the Gold card or with Membership Rewards points counts.",
+      "headlineLimit": 1500,
+      "limits": [
+        {
+          "label": "Per person, per trip",
+          "value": "$1,500"
+        },
+        {
+          "label": "Everyone combined, per trip",
+          "value": "$3,000"
+        },
+        {
+          "label": "What's paid back",
+          "value": "The non-refundable, non-transferable part of prepaid travel, or the rebooking fee if lower, minus any travel credit offered"
+        }
+      ],
+      "whoIsCovered": "Cardmember, spouse and dependent children (under 21, or under 25 if full-time students), whether travelling together or not. Travelling companions aren't covered.",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the trip?",
+          "options": [
+            {
+              "label": "All or part of it on my Gold card",
+              "result": "ok"
+            },
+            {
+              "label": "Membership Rewards points, with any taxes on my Gold card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "Travel bought with points from any program other than Membership Rewards isn't covered (exclusion 8, p. 27)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "Only travel charged to the Gold card or paid with Membership Rewards points is considered; other payment sources aren't (p. 16)."
+            }
+          ]
+        },
+        {
+          "id": "reason",
+          "ask": "Why are you cancelling?",
+          "options": [
+            {
+              "label": "Illness, injury or hospital stay (me, family, or a travelling companion)",
+              "result": "ok"
+            },
+            {
+              "label": "A death (family, friend, travelling companion, or host)",
+              "result": "ok"
+            },
+            {
+              "label": "A Government of Canada 'avoid travel' advisory issued after I booked",
+              "result": "ok"
+            },
+            {
+              "label": "Layoff, a job transfer that moves our home, or a cancelled business meeting",
+              "result": "ok"
+            },
+            {
+              "label": "Jury duty, a subpoena, or a call-up as reservist, police, fire or medical staff",
+              "result": "ok"
+            },
+            {
+              "label": "Carrier cancelled or delayed by mechanical failure, weather or a grounding",
+              "result": "ok"
+            },
+            {
+              "label": "Something else (changed plans, cost, worry about travelling)",
+              "result": "fail",
+              "why": "Only the reasons listed in Section 8 (pp. 22–25) are covered."
+            }
+          ]
+        },
+        {
+          "id": "knew",
+          "ask": "When you booked, did you already know about the reason you're cancelling?",
+          "options": [
+            {
+              "label": "No",
+              "result": "ok"
+            },
+            {
+              "label": "Yes",
+              "result": "fail",
+              "why": "There's no cover when you knew, on the date you booked, of a reason that might stop you travelling (exclusion 5, p. 27)."
+            }
+          ]
+        },
+        {
+          "id": "stable",
+          "ask": "If the reason is a medical condition, had it changed in the 90 days before you booked (new diagnosis, medication change, new or worse symptoms, waiting on tests)?",
+          "options": [
+            {
+              "label": "It isn't a medical reason, or the condition was stable",
+              "result": "ok"
+            },
+            {
+              "label": "Yes, it had changed",
+              "result": "fail",
+              "why": "Conditions that weren't stable in the 90 days before the effective date (cancellation) or departure (interruption) are excluded (exclusion 1, p. 27)."
+            },
+            {
+              "label": "Not sure",
+              "result": "check",
+              "why": "The certificate's definition of stable (p. 19) decides this. Call Global Excel and describe the history."
+            }
+          ]
+        },
+        {
+          "id": "told",
+          "ask": "Have you cancelled with the travel supplier and told Global Excel?",
+          "options": [
+            {
+              "label": "Yes, by the next business day after the reason came up",
+              "result": "ok"
+            },
+            {
+              "label": "Not yet",
+              "result": "check",
+              "why": "You must cancel with the supplier and tell Global Excel no later than the business day after the reason arises (p. 26). Do it now."
+            },
+            {
+              "label": "I waited longer",
+              "result": "check",
+              "why": "Payment is limited to what was non-refundable at the time of the reason or the next business day (p. 26). Extra penalties from waiting may not be paid."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Medical conditions not stable in the 90 days before booking (cancellation) or departure (interruption)",
+        "Reasons you already knew about when you booked",
+        "Travel bought with points from a program other than Membership Rewards",
+        "Pregnancy within 9 weeks of the due date",
+        "Risky activities such as skydiving, bungee jumping, mountain climbing or skiing outside marked trails",
+        "Losses linked to a Government of Canada 'avoid travel' advisory issued before you left",
+        "Simply changing your mind"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Global Excel, Canada & US (toll-free)",
+            "value": "1-800-243-0198"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-475-4822"
+          }
+        ],
+        "reportWithin": "Cancel with the travel supplier and tell Global Excel no later than the next business day after the reason arises. File the claim within 90 days of getting home.",
+        "keep": [
+          "Card statement or invoice showing what you paid",
+          "The supplier's booking terms and its refund or credit answer",
+          "A doctor's note with diagnosis and dates (for medical reasons)",
+          "Written proof of the reason (death certificate, layoff letter, carrier notice)",
+          "Unused tickets and vouchers, and receipts for new tickets and extra costs"
+        ]
+      },
+      "refs": "Certificate pp. 16–31 (Trip Cancellation & Trip Interruption Insurance)"
+    },
+    "trip-interruption": {
+      "status": "included",
+      "summary": "Up to $1,500 per person, $6,000 for everyone combined, for unused non-refundable travel and the extra economy fare home when a covered reason cuts your trip short. Plus up to $100 a day ($1,000 total) for meals, hotel, calls and taxis. Any part of the trip paid on the Gold card or with Membership Rewards points qualifies.",
+      "headlineLimit": 1500,
+      "limits": [
+        {
+          "label": "Per person, per trip",
+          "value": "$1,500"
+        },
+        {
+          "label": "Everyone combined, per trip",
+          "value": "$6,000"
+        },
+        {
+          "label": "Meals, hotel, calls and taxis",
+          "value": "$100 a day per person, up to $1,000 combined"
+        }
+      ],
+      "whoIsCovered": "Cardmember, spouse and dependent children (under 21, or under 25 if full-time students), whether travelling together or not. Travelling companions aren't covered.",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the trip?",
+          "options": [
+            {
+              "label": "All or part of it on my Gold card",
+              "result": "ok"
+            },
+            {
+              "label": "Membership Rewards points, with any taxes on my Gold card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "Travel bought with points from any program other than Membership Rewards isn't covered (exclusion 8, p. 27)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "At least part of the prepaid travel must be charged to the Gold card or paid with Membership Rewards points (p. 16, Section 5 p. 20)."
+            }
+          ]
+        },
+        {
+          "id": "reason",
+          "ask": "Why was the trip cut short or delayed?",
+          "options": [
+            {
+              "label": "Illness, injury or hospital stay (me, family, a travelling companion, or my host)",
+              "result": "ok"
+            },
+            {
+              "label": "A death (family, friend, travelling companion, or host)",
+              "result": "ok"
+            },
+            {
+              "label": "A Government of Canada 'avoid travel' advisory issued after I left",
+              "result": "ok"
+            },
+            {
+              "label": "My flight, train or bus was cancelled or delayed (mechanical failure, weather, grounding) and I missed a connection",
+              "result": "ok"
+            },
+            {
+              "label": "My home became unlivable, or I was quarantined",
+              "result": "ok"
+            },
+            {
+              "label": "Something else (changed plans, didn't like the trip)",
+              "result": "fail",
+              "why": "Only the reasons listed in Section 8 (pp. 22–25) are covered."
+            }
+          ]
+        },
+        {
+          "id": "stable",
+          "ask": "If the reason is a medical condition, had it changed in the 90 days before you left (new diagnosis, medication change, new or worse symptoms, waiting on tests)?",
+          "options": [
+            {
+              "label": "It isn't a medical reason, or the condition was stable",
+              "result": "ok"
+            },
+            {
+              "label": "Yes, it had changed",
+              "result": "fail",
+              "why": "Conditions that weren't stable in the 90 days before the effective date (cancellation) or departure (interruption) are excluded (exclusion 1, p. 27)."
+            },
+            {
+              "label": "Not sure",
+              "result": "check",
+              "why": "The certificate's definition of stable (p. 19) decides this. Call Global Excel and describe the history."
+            }
+          ]
+        },
+        {
+          "id": "called",
+          "ask": "Have you called Global Excel?",
+          "options": [
+            {
+              "label": "Yes, or I'm calling now",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "check",
+              "why": "Call Global Excel (1-800-243-0198) before buying new tickets; they'll tell you what's needed for the claim (pp. 26, 29)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Medical conditions not stable in the 90 days before booking (cancellation) or departure (interruption)",
+        "Reasons you already knew about when you booked",
+        "Travel bought with points from a program other than Membership Rewards",
+        "Pregnancy within 9 weeks of the due date",
+        "Risky activities such as skydiving, bungee jumping, mountain climbing or skiing outside marked trails",
+        "Losses linked to a Government of Canada 'avoid travel' advisory issued before you left",
+        "Simply changing your mind"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Global Excel, Canada & US (toll-free)",
+            "value": "1-800-243-0198"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-475-4822"
+          }
+        ],
+        "reportWithin": "Call Global Excel as soon as the reason arises. File the claim within 90 days of getting home.",
+        "keep": [
+          "Card statement or invoice showing what you paid",
+          "The supplier's booking terms and its refund or credit answer",
+          "A doctor's note with diagnosis and dates (for medical reasons)",
+          "Written proof of the reason (death certificate, layoff letter, carrier notice)",
+          "Unused tickets and vouchers, and receipts for new tickets and extra costs"
+        ]
+      },
+      "refs": "Certificate pp. 16–31 (Trip Cancellation & Trip Interruption Insurance)"
+    },
+    "flight-delay": {
+      "status": "included",
+      "summary": "Up to $500 per delay for meals, hotel, local taxi or rideshare and small essentials when your flight is delayed 4 hours or more, you're bumped, or you miss a connection.",
+      "headlineLimit": 500,
+      "limits": [
+        {
+          "label": "Per incident",
+          "value": "$500, shared with missed connection and delayed baggage"
+        },
+        {
+          "label": "Delay needed",
+          "value": "4 hours or more with no other flight offered within 4 hours"
+        }
+      ],
+      "waitingPeriod": "4 hours",
+      "whoIsCovered": "Cardmember, spouse and dependent children (under 21, or under 25 if full-time students), whether travelling together or not",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the flight?",
+          "options": [
+            {
+              "label": "All of it, including taxes, on my Gold card",
+              "result": "ok"
+            },
+            {
+              "label": "Membership Rewards points, with any taxes on my Gold card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "There is no coverage when the ticket or stay is bought with points from any program other than Membership Rewards (p. 33, p. 35)."
+            },
+            {
+              "label": "Partly on my Gold card, partly another way",
+              "result": "fail",
+              "why": "The full fare, including taxes, must be charged to the Gold card, or paid with Membership Rewards points with any taxes charged to the Gold card (definition of full fare, p. 33)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full fare, including taxes, must be charged to the Gold card, or paid with Membership Rewards points with any taxes charged to the Gold card (definition of full fare, p. 33)."
+            }
+          ]
+        },
+        {
+          "id": "delay",
+          "ask": "How long is the delay?",
+          "options": [
+            {
+              "label": "4 hours or more, with no alternative flight offered within 4 hours",
+              "result": "ok"
+            },
+            {
+              "label": "Denied boarding (overbooked), no alternative within 4 hours",
+              "result": "ok"
+            },
+            {
+              "label": "Missed my connection, no alternative within 4 hours",
+              "result": "ok"
+            },
+            {
+              "label": "Under 4 hours, or the airline rebooked me within 4 hours",
+              "result": "fail",
+              "why": "Coverage starts after a 4-hour delay with no alternative transportation offered within 4 hours (Coverage A and B, p. 34)."
+            }
+          ]
+        },
+        {
+          "id": "spend",
+          "ask": "What did you spend money on?",
+          "options": [
+            {
+              "label": "Meals, a hotel, local taxi or rideshare, small essentials",
+              "result": "ok"
+            },
+            {
+              "label": "A new flight, rental car, limo or intercity bus",
+              "result": "fail",
+              "why": "Alternate travel arrangements other than local taxi and rideshare are excluded (exclusion 1, p. 35)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "New flights, rental cars, limos or intercity buses you book yourself",
+        "Tickets bought with points from a program other than Membership Rewards",
+        "War, terrorism or illegal activity"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-800-243-0198"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-475-4822"
+          }
+        ],
+        "reportWithin": "As soon as reasonably possible. Written notice within 90 days where possible; documents within 90 days.",
+        "keep": [
+          "Itemized original receipts",
+          "Itinerary and the card statement showing the fare (or the Membership Rewards redemption)",
+          "Alternate boarding pass or the airline's delay report",
+          "A copy of the airline ticket"
+        ]
+      },
+      "refs": "Certificate pp. 32–39 (Flight and Baggage Delay, Coverage A and B)"
+    },
+    "baggage-delay": {
+      "status": "included",
+      "summary": "Up to $500 for essential clothing and toiletries when your checked bag is more than 6 hours late on the way to your destination.",
+      "headlineLimit": 500,
+      "limits": [
+        {
+          "label": "Per incident",
+          "value": "$500, shared with flight delay and missed connection"
+        },
+        {
+          "label": "Delay needed",
+          "value": "Bag not delivered within 6 hours of arrival"
+        },
+        {
+          "label": "Buying window",
+          "value": "Within 4 days of arrival and before the bag comes back"
+        }
+      ],
+      "waitingPeriod": "6 hours",
+      "whoIsCovered": "Cardmember, spouse and dependent children (under 21, or under 25 if full-time students), whether travelling together or not",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the flight?",
+          "options": [
+            {
+              "label": "All of it, including taxes, on my Gold card",
+              "result": "ok"
+            },
+            {
+              "label": "Membership Rewards points, with any taxes on my Gold card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "There is no coverage when the ticket or stay is bought with points from any program other than Membership Rewards (p. 33, p. 35)."
+            },
+            {
+              "label": "Partly on my Gold card, partly another way",
+              "result": "fail",
+              "why": "The full fare, including taxes, must be charged to the Gold card, or paid with Membership Rewards points with any taxes charged to the Gold card (definition of full fare, p. 33)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full fare, including taxes, must be charged to the Gold card, or paid with Membership Rewards points with any taxes charged to the Gold card (definition of full fare, p. 33)."
+            }
+          ]
+        },
+        {
+          "id": "direction",
+          "ask": "Which flight was it?",
+          "options": [
+            {
+              "label": "On the way to my destination",
+              "result": "ok"
+            },
+            {
+              "label": "My flight home",
+              "result": "fail",
+              "why": "Delayed baggage on a flight returning to your place of residence is excluded (exclusion 2, p. 35)."
+            }
+          ]
+        },
+        {
+          "id": "hours",
+          "ask": "How late is the bag?",
+          "options": [
+            {
+              "label": "6 hours or more after I landed",
+              "result": "ok"
+            },
+            {
+              "label": "Less than 6 hours",
+              "result": "fail",
+              "why": "Coverage applies when checked baggage isn't delivered within 6 hours of arrival (Coverage C, p. 35)."
+            }
+          ]
+        },
+        {
+          "id": "when",
+          "ask": "When did you buy the items?",
+          "options": [
+            {
+              "label": "Within 4 days of landing, before the bag arrived",
+              "result": "ok"
+            },
+            {
+              "label": "After the bag arrived, or more than 4 days after landing",
+              "result": "fail",
+              "why": "Purchases must be made within 4 days of arrival and before the bag is returned (Coverage C, p. 35)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Delays on your flight home",
+        "Tickets bought with points from a program other than Membership Rewards",
+        "Items beyond essential clothing and small sundries"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-800-243-0198"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-475-4822"
+          }
+        ],
+        "reportWithin": "As soon as reasonably possible. Written notice within 90 days where possible; documents within 90 days.",
+        "keep": [
+          "Itemized original receipts for what you bought",
+          "Itinerary and the card statement showing the fare",
+          "The airline's confirmation of the delay, its reason and length, and any compensation",
+          "Proof of the date and time the bag was delivered",
+          "A copy of the airline ticket"
+        ]
+      },
+      "refs": "Certificate pp. 32–39 (Flight and Baggage Delay, Coverage C)"
+    },
+    "lost-baggage": {
+      "status": "included",
+      "summary": "Up to $500 per incident for bags and personal items lost or damaged while checked in or carried on a flight, for everyone covered combined.",
+      "headlineLimit": 500,
+      "limits": [
+        {
+          "label": "Per incident (all travellers combined)",
+          "value": "$500"
+        },
+        {
+          "label": "Jewellery",
+          "value": "$300 within the $500"
+        },
+        {
+          "label": "Golf clubs and bag",
+          "value": "$250 within the $500"
+        }
+      ],
+      "whoIsCovered": "Cardmember, spouse and dependent children (under 21, or under 25 if full-time students), whether travelling together or not",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the flight?",
+          "options": [
+            {
+              "label": "All of it, including taxes, on my Gold card",
+              "result": "ok"
+            },
+            {
+              "label": "Membership Rewards points, with any taxes on my Gold card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "There is no coverage when the ticket or stay is bought with points from any program other than Membership Rewards (p. 33, p. 35)."
+            },
+            {
+              "label": "Partly on my Gold card, partly another way",
+              "result": "fail",
+              "why": "The full fare, including taxes, must be charged to the Gold card, or paid with Membership Rewards points with any taxes charged to the Gold card (definition of full fare, p. 33)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full fare, including taxes, must be charged to the Gold card, or paid with Membership Rewards points with any taxes charged to the Gold card (definition of full fare, p. 33)."
+            }
+          ]
+        },
+        {
+          "id": "where",
+          "ask": "Where were the bags when it happened?",
+          "options": [
+            {
+              "label": "Checked in with the airline, or carried on the plane",
+              "result": "ok"
+            },
+            {
+              "label": "Somewhere else (hotel, car, train, airport before check-in)",
+              "result": "fail",
+              "why": "Coverage runs only while bags are in the airline's custody or carried on board (Section 5, p. 41)."
+            }
+          ]
+        },
+        {
+          "id": "what",
+          "ask": "What was lost or damaged?",
+          "options": [
+            {
+              "label": "Clothing, toiletries, luggage or other personal items",
+              "result": "ok"
+            },
+            {
+              "label": "Jewellery",
+              "result": "check",
+              "why": "Jewellery is capped at $300 of the $500 limit (p. 42)."
+            },
+            {
+              "label": "A phone, laptop, camera or other electronics",
+              "result": "fail",
+              "why": "Electronics, cameras and cell phones are excluded (exclusion 1, p. 42)."
+            },
+            {
+              "label": "Cash, tickets or documents",
+              "result": "fail",
+              "why": "Cash, gift cards, tickets and documents are excluded (exclusion 2, p. 42)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Phones, laptops, cameras and other electronics",
+        "Eyeglasses, contact lenses and sunglasses",
+        "Cash, gift cards, tickets and documents",
+        "Business items and perishables",
+        "Items confiscated by customs or officials"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-800-243-0198"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-475-4822"
+          }
+        ],
+        "reportWithin": "As soon as reasonably possible. Written notice within 90 days where possible.",
+        "keep": [
+          "The lost or damaged baggage report filed with the airline, listing the contents",
+          "Itinerary and the card statement showing the fare",
+          "A copy of the airline ticket",
+          "Any settlement from the airline or your home insurer",
+          "Repair estimate, or receipts for replacements"
+        ]
+      },
+      "refs": "Certificate pp. 40–45 (Lost or Stolen Baggage Insurance)"
+    },
+    "hotel-burglary": {
+      "status": "included",
+      "summary": "Up to $500 per burglary for personal items stolen or damaged in a break-in at your hotel or vacation rental, when the stay was paid with the card.",
+      "headlineLimit": 500,
+      "limits": [
+        {
+          "label": "Per burglary",
+          "value": "$500"
+        }
+      ],
+      "whoIsCovered": "Cardmember, spouse and dependent children (under 21, or under 25 if full-time students), whether travelling together or not",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the stay?",
+          "options": [
+            {
+              "label": "All of it, including taxes, on my Gold card",
+              "result": "ok"
+            },
+            {
+              "label": "Membership Rewards points, with any taxes on my Gold card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "There is no coverage when the ticket or stay is bought with points from any program other than Membership Rewards (p. 33, p. 35)."
+            },
+            {
+              "label": "Partly on my Gold card, partly another way",
+              "result": "fail",
+              "why": "The full fare, including taxes, must be charged to the Gold card, or paid with Membership Rewards points with any taxes charged to the Gold card (definition of full fare, p. 33)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full fare, including taxes, must be charged to the Gold card, or paid with Membership Rewards points with any taxes charged to the Gold card (definition of full fare, p. 33)."
+            }
+          ]
+        },
+        {
+          "id": "forced",
+          "ask": "Were there visible signs of forced entry?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "fail",
+              "why": "Burglary means unlawful entry with visible signs of force (definition, p. 33)."
+            }
+          ]
+        },
+        {
+          "id": "what",
+          "ask": "What was taken or damaged?",
+          "options": [
+            {
+              "label": "Personal items such as clothing, bags or electronics",
+              "result": "ok"
+            },
+            {
+              "label": "Cash, gift cards, tickets or documents",
+              "result": "fail",
+              "why": "Cash, gift cards, tickets and documents are excluded (exclusion 9, p. 35)."
+            },
+            {
+              "label": "Art, antiques, china or glass",
+              "result": "fail",
+              "why": "Fragile items, art and antiques are excluded (exclusion 8, p. 35)."
+            }
+          ]
+        },
+        {
+          "id": "police",
+          "ask": "Have you reported it to the police?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "Not yet",
+              "result": "check",
+              "why": "You must notify the police promptly. A police report and a letter from the accommodation are required (p. 39)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Cash, gift cards, tickets and documents",
+        "Art, antiques, china and fragile items",
+        "Burglary of your own rental property",
+        "Not taking reasonable care to lock up"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-800-243-0198"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-475-4822"
+          }
+        ],
+        "reportWithin": "Notify the police right away. Documents within 90 days of the loss.",
+        "keep": [
+          "The accommodation's invoice",
+          "The card statement showing the stay was paid with the card",
+          "The police report confirming forced entry and the accommodation's burglary report",
+          "Receipts for repairs or replacements"
+        ]
+      },
+      "refs": "Certificate pp. 32–39 (Hotel Burglary, Coverage D)"
+    },
+    "rental-car": {
+      "status": "included",
+      "summary": "Covers theft of and damage to a rental car up to its actual cash value, with no deductible, for cars, SUVs and minivans with an MSRP under $85,000 rented for 48 days or less.",
+      "limits": [
+        {
+          "label": "Maximum",
+          "value": "Actual cash value of the car, plus loss-of-use charges"
+        },
+        {
+          "label": "Deductible",
+          "value": "None"
+        },
+        {
+          "label": "Vehicle value",
+          "value": "MSRP under $85,000 before taxes"
+        },
+        {
+          "label": "Rental length",
+          "value": "48 consecutive days or less"
+        }
+      ],
+      "whoIsCovered": "The cardmember who rents the car, and other drivers they allow who are licensed and permitted under the rental agreement",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the rental?",
+          "options": [
+            {
+              "label": "All of it, including taxes, on my Gold card",
+              "result": "ok"
+            },
+            {
+              "label": "Membership Rewards points, with any taxes and remaining cost on my Gold card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program",
+              "result": "fail",
+              "why": "Rentals paid with points from a program other than Membership Rewards are not covered (condition 2, p. 55)."
+            },
+            {
+              "label": "Partly or fully another way",
+              "result": "fail",
+              "why": "The whole rental, including taxes, must be charged to the Gold card (condition 1, p. 54)."
+            }
+          ]
+        },
+        {
+          "id": "cdw",
+          "ask": "Did you decline the rental company's collision damage waiver (CDW/LDW)?",
+          "options": [
+            {
+              "label": "Yes, I declined it",
+              "result": "ok"
+            },
+            {
+              "label": "No, I accepted it",
+              "result": "fail",
+              "why": "The cardmember must decline the rental agency's CDW on the rental contract (condition 5, p. 55)."
+            },
+            {
+              "label": "Declining it wasn't allowed",
+              "result": "check",
+              "why": "If you couldn't decline the CDW, the insurer pays only up to the deductible of the CDW you bought (condition 5, p. 55)."
+            }
+          ]
+        },
+        {
+          "id": "signer",
+          "ask": "Who signed the rental agreement?",
+          "options": [
+            {
+              "label": "The Gold Rewards cardmember",
+              "result": "ok"
+            },
+            {
+              "label": "Someone else",
+              "result": "fail",
+              "why": "Only the cardmember can rent the car and decline the CDW; anyone else doing so voids coverage (condition 5, p. 55)."
+            }
+          ]
+        },
+        {
+          "id": "vehicle",
+          "ask": "What did you rent?",
+          "options": [
+            {
+              "label": "A car, SUV or minivan with an MSRP under $85,000",
+              "result": "ok"
+            },
+            {
+              "label": "Over $85,000 MSRP, or a pickup, cargo van, motorcycle, RV, limo or exotic car",
+              "result": "fail",
+              "why": "These vehicles are excluded (excluded vehicles, p. 57)."
+            }
+          ]
+        },
+        {
+          "id": "length",
+          "ask": "How long is the rental?",
+          "options": [
+            {
+              "label": "48 days or fewer",
+              "result": "ok"
+            },
+            {
+              "label": "More than 48 consecutive days",
+              "result": "fail",
+              "why": "Rentals over 48 consecutive days have no coverage, not even for the first 48 days (condition 8, p. 55)."
+            }
+          ]
+        },
+        {
+          "id": "company",
+          "ask": "Who did you rent from?",
+          "options": [
+            {
+              "label": "A rental company or car-sharing club",
+              "result": "ok"
+            },
+            {
+              "label": "A peer-to-peer app or a car dealership",
+              "result": "fail",
+              "why": "Peer-to-peer carsharing companies and car dealerships are not rental agencies under the certificate (definition, p. 53)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Third-party liability and injuries (check your own auto insurance)",
+        "Pickups, cargo vans, motorcycles, RVs, limos and cars over $85,000 MSRP",
+        "Rentals longer than 48 consecutive days",
+        "Driving while impaired, racing, or breaking the rental agreement",
+        "Lost keys and remotes",
+        "Wear and tear or mechanical breakdown"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-800-243-0198"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-475-4822"
+          }
+        ],
+        "reportWithin": "Report within 48 hours of the theft or damage. Send documents within 45 days.",
+        "keep": [
+          "Both sides of the rental agreement",
+          "The receipt showing the rental was paid with the card",
+          "The accident or damage report, if any",
+          "The itemized repair bill and receipt for paid repairs",
+          "The police report, if there was one",
+          "Don't sign a blank or estimated charge slip for the damage"
+        ]
+      },
+      "refs": "Certificate pp. 51–60 (Car Rental Theft and Damage Insurance)"
+    },
+    "mobile-device": {
+      "status": "not-included",
+      "refs": "Not listed in the certificate's table of contents (July 1, 2025)"
+    },
+    "purchase-protection": {
+      "status": "included",
+      "summary": "Covers new items against theft or accidental damage for 90 days after purchase, up to $1,000 per incident, when at least part of the price is charged to the card.",
+      "headlineLimit": 1000,
+      "limits": [
+        {
+          "label": "Per incident",
+          "value": "$1,000"
+        },
+        {
+          "label": "Covered for",
+          "value": "90 days from purchase"
+        },
+        {
+          "label": "Paid out",
+          "value": "Repair cost, or the portion of the price charged to the card"
+        }
+      ],
+      "whoIsCovered": "The cardmember, and people who receive gifts bought with the card",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for it?",
+          "options": [
+            {
+              "label": "All or part of it on my Gold card",
+              "result": "ok"
+            },
+            {
+              "label": "None of it on my Gold card",
+              "result": "fail",
+              "why": "At least a portion of the purchase price must be charged to the card (p. 69)."
+            }
+          ]
+        },
+        {
+          "id": "when",
+          "ask": "When did you buy it?",
+          "options": [
+            {
+              "label": "Within the last 90 days",
+              "result": "ok"
+            },
+            {
+              "label": "More than 90 days ago",
+              "result": "fail",
+              "why": "Coverage ends 90 days after purchase (Section 5B, p. 69)."
+            }
+          ]
+        },
+        {
+          "id": "happened",
+          "ask": "What happened?",
+          "options": [
+            {
+              "label": "Stolen or accidentally damaged",
+              "result": "ok"
+            },
+            {
+              "label": "Lost or disappeared",
+              "result": "fail",
+              "why": "Mysterious disappearance and lost items are excluded (exclusion 1c, p. 70)."
+            },
+            {
+              "label": "Stolen from a car",
+              "result": "fail",
+              "why": "Theft of items in or carried by a motor vehicle is excluded (exclusion 1b, p. 70)."
+            },
+            {
+              "label": "Wear and tear or a defect",
+              "result": "fail",
+              "why": "Wear and tear and product defects are excluded (exclusions 1a, 1d, p. 70)."
+            }
+          ]
+        },
+        {
+          "id": "new",
+          "ask": "Was it new when you bought it?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "Used, refurbished or a demo",
+              "result": "fail",
+              "why": "Used, refurbished and demo products are excluded (exclusion 2a, p. 70)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Lost items and mysterious disappearance",
+        "Theft from a vehicle",
+        "Wear and tear, defects, flood and earthquake",
+        "Used or refurbished items",
+        "Cash, gift cards, perishables and consumables",
+        "Vehicles, e-bikes and drones"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-800-243-0198"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-475-4822"
+          }
+        ],
+        "reportWithin": "Report within 48 hours of the theft or damage. Written notice within 45 days where possible; all documents within 90 days.",
+        "keep": [
+          "The original purchase receipt",
+          "The card statement showing the purchase",
+          "A repair estimate and photos (for damage)",
+          "The police report or report number (for theft)",
+          "Your home or tenant insurance details, if any"
+        ]
+      },
+      "refs": "Certificate pp. 68–74 (Purchase Protection Plan)"
+    },
+    "extended-warranty": {
+      "status": "included",
+      "summary": "Adds the length of the manufacturer's warranty again, up to 1 extra year, on new items paid in full with the card. Up to $10,000 per item.",
+      "headlineLimit": 10000,
+      "limits": [
+        {
+          "label": "Extra coverage",
+          "value": "Same length as the original warranty, up to 1 extra year"
+        },
+        {
+          "label": "Per item",
+          "value": "$10,000"
+        },
+        {
+          "label": "Per year (all items)",
+          "value": "$25,000"
+        },
+        {
+          "label": "Eligible warranties",
+          "value": "5 years or less, valid in Canada or the US"
+        }
+      ],
+      "whoIsCovered": "The cardmember only",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "Did you charge the full price to your Gold card?",
+          "options": [
+            {
+              "label": "Yes (or financed with the card through Buy Now Pay Later)",
+              "result": "ok"
+            },
+            {
+              "label": "No, only part of it or none",
+              "result": "fail",
+              "why": "The entire purchase price must be charged to the card (Section 6, p. 62)."
+            }
+          ]
+        },
+        {
+          "id": "warranty",
+          "ask": "How long was the manufacturer's original warranty?",
+          "options": [
+            {
+              "label": "5 years or less",
+              "result": "ok"
+            },
+            {
+              "label": "More than 5 years",
+              "result": "fail",
+              "why": "Products with warranties over five years are excluded (exclusion 2n, p. 64)."
+            },
+            {
+              "label": "It had no manufacturer's warranty",
+              "result": "fail",
+              "why": "The plan extends an original manufacturer's warranty; without one there is nothing to extend (Section 6, p. 62)."
+            }
+          ]
+        },
+        {
+          "id": "timing",
+          "ask": "Where are you in the warranty?",
+          "options": [
+            {
+              "label": "The original warranty has ended, and I'm within the extra period",
+              "result": "ok"
+            },
+            {
+              "label": "Still under the original warranty",
+              "result": "fail",
+              "why": "The plan starts only after the original warranty ends. Claim with the manufacturer first (Section 5, p. 62)."
+            },
+            {
+              "label": "Past the extra period too",
+              "result": "fail",
+              "why": "Coverage lasts only for the extension period (Section 5, p. 62)."
+            }
+          ]
+        },
+        {
+          "id": "new",
+          "ask": "Was it new, for personal use?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "Used, refurbished, or bought for a business",
+              "result": "fail",
+              "why": "Used or refurbished products and business property are excluded (exclusions 2a, 2l, pp. 63–64)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Used, refurbished or demo items",
+        "Jewellery",
+        "Vehicles, e-bikes, drones and their parts",
+        "Warranties longer than 5 years",
+        "Product recalls and inherent defects",
+        "Damage the manufacturer's warranty wouldn't cover"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-800-243-0198"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-475-4822"
+          }
+        ],
+        "reportWithin": "Report within 45 days of the problem. Send documents within 60 days.",
+        "keep": [
+          "The original sales receipt",
+          "The Amex statement showing the purchase",
+          "The original manufacturer's warranty",
+          "A repair estimate, if asked"
+        ]
+      },
+      "refs": "Certificate pp. 61–67 (Buyer's Assurance Protection Plan)"
+    },
+    "travel-accident": {
+      "status": "included",
+      "summary": "Up to $500,000 for accidental death or dismemberment while riding on a plane, train, bus or ship whose fare was charged to an American Express card.",
+      "headlineLimit": 500000,
+      "limits": [
+        {
+          "label": "Accidental death",
+          "value": "$500,000"
+        },
+        {
+          "label": "Loss of one hand, foot or eye",
+          "value": "$250,000"
+        },
+        {
+          "label": "Time limit",
+          "value": "The loss must happen within 100 days of the accident"
+        }
+      ],
+      "whoIsCovered": "Basic and supplementary cardmembers, their spouse, and dependent children under 23",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "Was the fare for this trip charged to an American Express card before the accident?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "fail",
+              "why": "A covered trip requires the fare to be charged to an American Express Card before the injury (definition of Covered Trip, p. 46)."
+            },
+            {
+              "label": "I paid with points",
+              "result": "check",
+              "why": "The certificate doesn't say whether points redemptions count. Ask Chubb at 1-877-777-1544."
+            }
+          ]
+        },
+        {
+          "id": "how",
+          "ask": "How were you travelling?",
+          "options": [
+            {
+              "label": "As a passenger on a plane, train, bus or ship with a ticket",
+              "result": "ok"
+            },
+            {
+              "label": "In a rental car",
+              "result": "fail",
+              "why": "Injuries in a rental vehicle are excluded (exclusion 5, p. 48)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Injuries in a rental vehicle",
+        "Working as crew on the conveyance",
+        "Self-inflicted injury",
+        "Drugs or alcohol not taken as prescribed",
+        "War"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Chubb Life (travel accident)",
+            "value": "1-877-777-1544"
+          }
+        ],
+        "reportWithin": "Written notice to Chubb within 30 days of the loss, or as soon as reasonably possible.",
+        "keep": [
+          "The ticket",
+          "The card statement showing the fare",
+          "Written proof of the loss"
+        ]
+      },
+      "refs": "Certificate pp. 46–50 (Travel Accident Insurance)"
+    }
+  },
+  "trip": {
+    "medical": {
+      "maxPerPerson": 5000000,
+      "daysByAge": [
+        {
+          "maxAge": 64,
+          "days": 15
+        }
+      ],
+      "longerTrips": "first-days-only",
+      "payment": {
+        "card": "none",
+        "ownPoints": "covered",
+        "otherPoints": "covered"
+      },
+      "conditions": [
+        "Everyone covered must have a valid government health insurance plan",
+        "Covers the cardmember, spouse and dependent children, whether travelling together or not"
+      ],
+      "topUpPhone": "1-866-587-1029",
+      "refs": "pp. 4–6 (definitions of period of insurance and insured person; Section 5)"
+    },
+    "cancellation": {
+      "perPerson": 1500,
+      "perTrip": 3000,
+      "payment": {
+        "card": "partial",
+        "ownPoints": "covered",
+        "otherPoints": "not-covered"
+      },
+      "cardPortionOnly": true,
+      "refs": "p. 16 (payment note), p. 25 (Section 9 maximums)"
+    },
+    "interruption": {
+      "perPerson": 1500,
+      "perTrip": 6000,
+      "payment": {
+        "card": "partial",
+        "ownPoints": "covered",
+        "otherPoints": "not-covered"
+      },
+      "refs": "pp. 16–17 (payment note), p. 25 (Section 9 maximums)"
+    },
+    "familyOnly": true,
+    "transferUnclear": true,
+    "otherTravel": {
+      "flight-delay": {
+        "payment": {
+          "card": "full",
+          "ownPoints": "covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "pp. 33–35 (full fare definition; points note)"
+      },
+      "baggage-delay": {
+        "payment": {
+          "card": "full",
+          "ownPoints": "covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "pp. 33–35"
+      },
+      "hotel-burglary": {
+        "payment": {
+          "card": "full",
+          "ownPoints": "covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "pp. 33–35"
+      },
+      "lost-baggage": {
+        "payment": {
+          "card": "full",
+          "ownPoints": "covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 41"
+      },
+      "rental-car": {
+        "payment": {
+          "card": "full",
+          "ownPoints": "covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "pp. 54–55 (Section B, conditions 1–2)"
+      },
+      "travel-accident": {
+        "payment": {
+          "card": "full",
+          "ownPoints": "unclear",
+          "otherPoints": "unclear"
+        },
+        "refs": "p. 46 (Covered Trip: fare charged to an American Express Card; points not mentioned)"
+      }
+    },
+    "refs": "Certificate 50434153 07/25"
+  },
+  "certificate": {
+    "url": "https://www.americanexpress.com/content/dam/amex/en-ca/insurance/pdfs/certificates-of-insurance/Gold-Rewards-Card-COI-EN.pdf",
+    "title": "Certificates of Insurance — The American Express Gold Rewards Card",
+    "version": "Amended and restated July 1, 2025 (50434153 07/25)",
+    "insurer": "Belair Insurance Company Inc.; travel accident by Chubb Life Insurance Company of Canada",
+    "quebecUrl": null
+  }
+}

@@ -14,6 +14,12 @@ interface SeoLayoutProps {
   eyebrow?: string;
   heroImage?: string | null;
   heroImageAlt?: string;
+  /** Show the "On this page" rail. Default true. */
+  toc?: boolean;
+  /** Plain title instead of the hero panel (no kicker, subtitle or image). Default false. */
+  plainHeader?: boolean;
+  /** Show the dark "See which card fits your spending" box at the bottom. Default true. */
+  bottomCta?: boolean;
   children: React.ReactNode;
 }
 
@@ -26,6 +32,9 @@ export default function SeoLayout({
   eyebrow = "ClearFin editorial guide",
   heroImage,
   heroImageAlt,
+  toc = true,
+  plainHeader = false,
+  bottomCta = true,
   children,
 }: SeoLayoutProps) {
   const heroIsCardArt = heroImage?.startsWith("/cards/");
@@ -56,6 +65,11 @@ export default function SeoLayout({
         </nav>
 
         {/* ── Hero ── */}
+        {plainHeader ? (
+          <header className="seo-hero-plain">
+            <h1>{title}</h1>
+          </header>
+        ) : (
         <header className={`seo-hero${heroImage ? " has-image" : ""}`}>
           <div className="seo-hero-copy">
             <p className="seo-kicker">{eyebrow}</p>
@@ -114,16 +128,20 @@ export default function SeoLayout({
             </figure>
           ) : null}
         </header>
+        )}
 
         {/* ── Article body with shared on-page navigation ── */}
-        <div className="seo-article-shell">
-          <aside className="seo-toc-rail">
-            <SeoTableOfContents />
-          </aside>
+        <div className={`seo-article-shell${toc ? "" : " no-toc"}`}>
+          {toc ? (
+            <aside className="seo-toc-rail">
+              <SeoTableOfContents />
+            </aside>
+          ) : null}
           <article className="seo-content">{children}</article>
         </div>
 
         {/* ── Bottom CTA ── */}
+        {bottomCta ? (
         <section className="seo-cta">
           <span className="seo-cta-kicker">Free · No sign-up required</span>
           <h2>See which card fits your spending</h2>
@@ -139,6 +157,7 @@ export default function SeoLayout({
             <span>About 30 seconds</span>
           </div>
         </section>
+        ) : null}
       </main>
 
       {/* ── Footer (shared site-wide) ── */}

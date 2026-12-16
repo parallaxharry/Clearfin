@@ -1,0 +1,271 @@
+{
+  "slug": "scotia-momentum",
+  "cardId": "scotia-momentum",
+  "checkedAt": "2026-12-16",
+  "certificate": {
+    "url": "https://www.manulife.com/content/dam/manulife-com/ca/personal/marketing-and-campaigns/marketing-materials/insurance/credit-card-insurance/scotia_momentum_visa_card_certificate.pdf",
+    "title": "Certificate of Purchase Security & Extended Warranty Insurance — Scotia Momentum Visa",
+    "version": "Effective July 1, 2021",
+    "insurer": "First North American Insurance Company (Manulife)",
+    "quebecUrl": null
+  },
+  "coverages": {
+    "emergency-medical": {
+      "status": "not-included",
+      "refs": "This card's certificate covers only purchase security and extended warranty (July 1, 2021)"
+    },
+    "trip-cancellation": {
+      "status": "not-included",
+      "refs": "This card's certificate covers only purchase security and extended warranty (July 1, 2021)"
+    },
+    "trip-interruption": {
+      "status": "not-included",
+      "refs": "This card's certificate covers only purchase security and extended warranty (July 1, 2021)"
+    },
+    "flight-delay": {
+      "status": "not-included",
+      "refs": "This card's certificate covers only purchase security and extended warranty (July 1, 2021)"
+    },
+    "baggage-delay": {
+      "status": "not-included",
+      "refs": "This card's certificate covers only purchase security and extended warranty (July 1, 2021)"
+    },
+    "lost-baggage": {
+      "status": "not-included",
+      "refs": "This card's certificate covers only purchase security and extended warranty (July 1, 2021)"
+    },
+    "rental-car": {
+      "status": "not-included",
+      "refs": "This card's certificate covers only purchase security and extended warranty (July 1, 2021)"
+    },
+    "mobile-device": {
+      "status": "not-included",
+      "refs": "This card's certificate covers only purchase security and extended warranty (July 1, 2021)"
+    },
+    "purchase-protection": {
+      "status": "included",
+      "summary": "Covers most new items against theft or accidental damage for 90 days after purchase, up to $10,000 per incident.",
+      "headlineLimit": 10000,
+      "limits": [
+        {
+          "label": "Covered for",
+          "value": "90 days from purchase"
+        },
+        {
+          "label": "Per incident",
+          "value": "$10,000"
+        }
+      ],
+      "whoIsCovered": "The cardmember, including items given as gifts",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the item?",
+          "options": [
+            {
+              "label": "All of it on my Momentum Visa",
+              "result": "ok"
+            },
+            {
+              "label": "Partly on my Momentum Visa, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 2)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 2)."
+            }
+          ]
+        },
+        {
+          "id": "when",
+          "ask": "When did you buy it?",
+          "options": [
+            {
+              "label": "Within the last 90 days",
+              "result": "ok"
+            },
+            {
+              "label": "More than 90 days ago",
+              "result": "fail",
+              "why": "Coverage ends 90 days after purchase (p. 2)."
+            }
+          ]
+        },
+        {
+          "id": "what-happened",
+          "ask": "What happened?",
+          "options": [
+            {
+              "label": "Stolen, or accidentally damaged",
+              "result": "ok"
+            },
+            {
+              "label": "It went missing and I can't explain how",
+              "result": "fail",
+              "why": "Mysterious disappearance is excluded (pp. 2–4)."
+            },
+            {
+              "label": "It wore out or has a defect",
+              "result": "fail",
+              "why": "Wear and tear and defects are excluded (pp. 2–4)."
+            }
+          ]
+        },
+        {
+          "id": "item",
+          "ask": "What kind of item?",
+          "options": [
+            {
+              "label": "A new personal item",
+              "result": "ok"
+            },
+            {
+              "label": "Used, for business, or a vehicle or vehicle part",
+              "result": "fail",
+              "why": "These items are excluded (pp. 2–4)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Used items",
+        "Business items",
+        "Vehicles and their parts",
+        "Mysterious disappearance",
+        "Wear and tear and defects"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-800-263-0997"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-416-977-1552"
+          }
+        ],
+        "reportWithin": "Call within 90 days of the loss.",
+        "keep": [
+          "Original store receipt",
+          "Card statement",
+          "Police report for theft"
+        ]
+      },
+      "refs": "Certificate pp. 1–4 (Purchase Security)"
+    },
+    "extended-warranty": {
+      "status": "included",
+      "summary": "Adds the original warranty period again, up to 1 year to the manufacturer's warranty on most new items paid with the card.",
+      "limits": [
+        {
+          "label": "Extra time",
+          "value": "the original warranty period again, up to 1 year"
+        }
+      ],
+      "whoIsCovered": "The cardmember",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the item?",
+          "options": [
+            {
+              "label": "All of it on my Momentum Visa",
+              "result": "ok"
+            },
+            {
+              "label": "Partly on my Momentum Visa, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 3)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 3)."
+            }
+          ]
+        },
+        {
+          "id": "warranty",
+          "ask": "Does it have a manufacturer's warranty valid in Canada?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No, or only a store or third-party warranty",
+              "result": "fail",
+              "why": "The plan extends an original manufacturer's warranty (p. 3)."
+            }
+          ]
+        },
+        {
+          "id": "expired",
+          "ask": "Has the original warranty ended?",
+          "options": [
+            {
+              "label": "Yes, within the extension period",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "fail",
+              "why": "Claim with the manufacturer first; the extension starts when it ends (p. 3)."
+            }
+          ]
+        },
+        {
+          "id": "registered",
+          "ask": "If the original warranty is 5 years or more, did you register it within a year of buying?",
+          "options": [
+            {
+              "label": "Yes, or not needed",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "check",
+              "why": "Warranties of 5 years or more are only covered if registered within the first year (p. 3)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Used items",
+        "Business items",
+        "Vehicles and their parts",
+        "Dealer and third-party warranties"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-800-263-0997"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-416-977-1552"
+          }
+        ],
+        "reportWithin": "Call before any repairs.",
+        "keep": [
+          "Original store receipt",
+          "Card statement",
+          "The manufacturer's warranty"
+        ]
+      },
+      "refs": "Certificate pp. 3–4 (Extended Warranty)"
+    },
+    "hotel-burglary": {
+      "status": "not-included",
+      "refs": "This card's certificate covers only purchase security and extended warranty (July 1, 2021)"
+    },
+    "travel-accident": {
+      "status": "not-included",
+      "refs": "This card's certificate covers only purchase security and extended warranty (July 1, 2021)"
+    }
+  }
+}
