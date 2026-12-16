@@ -4,6 +4,17 @@ type ReviewAnswer = {
   lead: string;
   question: string;
   answer: string;
+  details?: {
+    rewardLabel: string;
+    rewards: string[];
+    redemptions: string[];
+    terms: string;
+    summary: string;
+    earning: string;
+    audience: string;
+    pros: string[];
+    cons: string[];
+  };
   application?: { question: string; answer: string; href: string; label: string };
   source: string;
   related: string;
@@ -13,6 +24,35 @@ type ReviewAnswer = {
 const td = "https://www.td.com/ca/en/personal-banking/products/credit-cards/";
 
 export const reviewAnswers: Partial<Record<string, ReviewAnswer>> = {
+  "mbna-amazon": {
+    title: "Amazon.ca Rewards Mastercard Review Canada | Prime vs Non-Prime",
+    description: "Is the Amazon credit card worth it in Canada? Compare MBNA rewards on $300 a month with and without Prime, the 5% welcome offer and $20 gift card payouts.",
+    lead: "MBNA’s Amazon.ca Rewards Mastercard has no annual fee. After the welcome offer, eligible Amazon.ca purchases earn 2.5% back with an eligible Prime membership or 1.5% without one. You receive Amazon.ca gift cards.",
+    question: "Is the Amazon credit card worth it without Prime?",
+    answer: "At $300 a month on Amazon.ca, you earn $54 in reward value over a regular year without Prime. A card that pays 2% on the same purchases would earn $72. If you already have eligible Prime, the Amazon card earns $90, putting it $18 ahead. If you join Prime just for the higher rate, the extra rewards cover only $36 of membership costs per year. These examples exclude the welcome offer and assume you pay in full.",
+    source: "https://www.mbna.ca/en/credit-cards/retail-store/amazon-rewards-mastercard",
+    related: "/blog/best-credit-card-for-amazon-canada",
+    linkText: "Compare other credit cards for Amazon.ca purchases",
+    details: {
+      rewardLabel: "Amazon.ca gift cards",
+      rewards: [
+        "For the first six months after account opening, the welcome offer pays 5% on up to $3,000 combined in eligible Amazon.ca, Canadian Whole Foods Market, grocery and restaurant purchases. This replaces the regular rate.",
+        "After the offer, eligible Amazon.ca and Canadian Whole Foods Market purchases earn 2.5% with eligible Prime or 1.5% without it. The Prime status of the linked Amazon.ca account matters.",
+        "Eligible foreign currency purchases earn 2.5% with eligible Prime or 1% without it. The foreign transaction fee still applies.",
+        "Other eligible purchases earn 1%. Ordinary grocery stores and restaurants return to this rate after the offer.",
+      ],
+      redemptions: [
+        "At the end of each statement period, every 2,000 points automatically converts to a $20 gift card on your linked Amazon.ca account. You cannot take the rewards as a statement credit.",
+        "Starting from zero, $90 of reward value means $80 in gift cards and 1,000 points left. At $54, you receive $40 in gift cards and keep 1,400 points. This assumes the account stays open and in good standing with no returns or other purchases.",
+      ],
+      terms: "https://www.mbna.ca/content/dam/mbna/document/pdf/credit-cards/amazon-rewards-terms-and-conditions-en.pdf",
+      summary: "What changes in year one? At $300 a month in eligible Amazon.ca orders, the first six months earn $90 at 5%. The next six earn $45 with eligible Prime or $27 without it. That’s $135 or $117 in total reward value before any Prime subscription cost.",
+      earning: "The $3,000 welcome spending limit is shared across eligible categories. Spending the full amount within six months earns $150 in total reward value on those purchases. Eligible grocery and restaurant spending can use up the limit before your next Amazon order.",
+      audience: "Regular Amazon.ca shoppers who use gift cards and already have Prime get the most out of the higher rate. If you would join solely for rewards, multiply the annual membership cost including tax by 100 to find your break-even spending at the extra one percentage point.",
+      pros: ["No annual card fee", "Prime is optional", "Automatic redemption for regular Amazon.ca shoppers"],
+      cons: ["Rewards are tied to Amazon.ca", "Small balances wait until the next 2,000-point threshold", "The welcome grocery and dining rates are temporary"],
+    },
+  },
   "pc-world-elite": {
     title: "PC World Elite Mastercard Review | PC Insiders Compared",
     description: "Compare PC World Elite and PC Insiders grocery rewards, eligibility and annual fees. See when the extra points and PC Express Pass cover $120.",
