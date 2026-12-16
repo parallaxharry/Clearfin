@@ -519,15 +519,44 @@ export default async function CardPage({
           </div>
         </header>
         {existingOnly && review ? (
-          <article className="cardpg-block">
-            <h2 className="cardpg-h2">{review.question}</h2>
-            <p className="cardpg-intro">{review.answer}</p>
-            <p className="cardpg-disclosure">
-              <a href={review.source}>TD’s account information for existing cardholders</a>
-              {" · "}
-              <a href="https://www.td.com/content/dam/tdct/document/pdf/personal-banking/12128-599186-cha-25-a1-en.pdf#page=19">TD cardholder agreement (PDF)</a>
-            </p>
-          </article>
+          <div className="cardpg-body">
+            <div className="cardpg-content">
+              <section className="cardpg-block">
+                <h2 className="cardpg-h2">{review.question}</h2>
+                <p className="cardpg-intro">{review.answer}</p>
+                <p>To check a recent change, compare <a href="https://www.td.com/ca/en/personal-banking/products/todays-rates-and-prime">TD’s published prime rate</a> with the rate in effect during your statement period. Use the Canadian TD Prime Rate for this comparison.</p>
+              </section>
+              <section className="cardpg-block">
+                <h2 className="cardpg-h2">What does a change in TD Prime cost?</h2>
+                <p className="cardpg-intro">If TD Prime rises by 0.25 percentage points and your margin stays the same, your annual rate rises by the same amount. On a $3,000 average daily balance, that adds about $0.62 in interest over 30 days.</p>
+                <table style={{ width: "100%", textAlign: "left", borderSpacing: "6px 12px" }}>
+                  <thead><tr><th scope="col">Average daily balance</th><th scope="col">Extra interest over 30 days</th></tr></thead>
+                  <tbody>
+                    {[1000, 3000, 5000].map(balance => (
+                      <tr key={balance}>
+                        <th scope="row">{money(balance)}</th>
+                        <td>${(balance * 0.0025 * 30 / 365).toFixed(2)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <p>These estimates assume the change applies for all 30 days in a 365-day year and the balance accrues interest throughout. A decrease of the same size saves the same amount under those assumptions.</p>
+                <p><Link href={review.related}>{review.linkText}</Link></p>
+              </section>
+              <section className="cardpg-block">
+                <h2 className="cardpg-h2">Do purchases and cash advances cost the same?</h2>
+                <p className="cardpg-intro">TD lists the same variable rate for both, but interest can start at different times. Pay the full new balance by the due date to avoid interest on eligible new purchases. Cash advances accrue interest from the transaction date and may also carry a fee.</p>
+                <h2 className="cardpg-h2">Which TD Emerald benefits are included?</h2>
+                <p>Eligible purchases have purchase security and extended warranty protection, subject to policy limits and exclusions. TD offers travel medical and trip cancellation or interruption insurance separately for purchase.</p>
+                <p><a href={review.source}>Check TD’s Emerald benefits and account information</a> · <a href="https://www.td.com/content/dam/tdct/document/pdf/personal-banking/12128-599186-cha-25-a1-en.pdf#page=19">Read the TD cardholder agreement (PDF)</a></p>
+              </section>
+              <section className="cardpg-block">
+                <h2 className="cardpg-h2">Looking for a lower borrowing cost?</h2>
+                <p>If you plan to move an existing balance, compare the transfer fee and interest through your expected payoff date. Include the regular rate on any amount left when the promotion ends.</p>
+                <p><Link href="/blog/best-balance-transfer-credit-cards-canada">Compare Canadian balance transfer offers</Link></p>
+              </section>
+            </div>
+          </div>
         ) : (
           <>
 
