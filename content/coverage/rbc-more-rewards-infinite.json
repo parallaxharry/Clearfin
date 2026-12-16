@@ -1,0 +1,356 @@
+{
+  "slug": "rbc-more-rewards-infinite",
+  "cardId": "rbc-more-rewards-infinite",
+  "checkedAt": "2026-12-16",
+  "certificate": {
+    "url": "https://www.rbcroyalbank.com/credit-cards/rewards/more-rewards-rbc-visa-infinite/more-rewards-rbc-visa-infinite-certificate-of-insurance.pdf",
+    "title": "Certificate of Insurance — More Rewards RBC Visa Infinite",
+    "version": "Downloaded December 16, 2026",
+    "insurer": "RBC Insurance Company of Canada; Aviva General Insurance Company",
+    "quebecUrl": null
+  },
+  "coverages": {
+    "emergency-medical": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate of insurance (contents, p. 1)"
+    },
+    "trip-cancellation": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate of insurance (contents, p. 1)"
+    },
+    "trip-interruption": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate of insurance (contents, p. 1)"
+    },
+    "flight-delay": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate of insurance (contents, p. 1)"
+    },
+    "baggage-delay": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate of insurance (contents, p. 1)"
+    },
+    "lost-baggage": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate of insurance (contents, p. 1)"
+    },
+    "rental-car": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate of insurance (contents, p. 1)"
+    },
+    "mobile-device": {
+      "status": "included",
+      "summary": "Up to $1,000 if your phone or tablet is lost, stolen or accidentally damaged, when it was paid for with the card.",
+      "headlineLimit": 1000,
+      "limits": [
+        {
+          "label": "Per claim",
+          "value": "$1,000"
+        }
+      ],
+      "whoIsCovered": "The cardmember",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the phone?",
+          "options": [
+            {
+              "label": "All of it on my More Rewards RBC Infinite card",
+              "result": "ok"
+            },
+            {
+              "label": "Partly on my More Rewards RBC Infinite card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 9)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 9)."
+            }
+          ]
+        },
+        {
+          "id": "c0",
+          "ask": "When did you buy the device?",
+          "options": [
+            {
+              "label": "Within the last 2 years",
+              "result": "ok"
+            },
+            {
+              "label": "More than 2 years ago",
+              "result": "fail",
+              "why": "Coverage lasts 2 years from purchase (p. 6)."
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "ask": "Did you get the insurer's approval before any repair or replacement?",
+          "options": [
+            {
+              "label": "Yes, or not yet repaired",
+              "result": "ok"
+            },
+            {
+              "label": "No, I already repaired or replaced it",
+              "result": "fail",
+              "why": "You must get approval first or the claim is ineligible (p. 6)."
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "ask": "How many phone claims have you made on this card in the last 12 months?",
+          "options": [
+            {
+              "label": "Fewer than 1",
+              "result": "ok"
+            },
+            {
+              "label": "1 or more",
+              "result": "fail",
+              "why": "Limited to 1 claim(s) in 12 months and 2 in 48 months (p. 6)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Devices bought for business",
+        "Cosmetic damage",
+        "Mysterious disappearance"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-800-533-2778"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-816-2581"
+          }
+        ],
+        "reportWithin": "File within the certificate's deadline (usually 90 days).",
+        "keep": [
+          "Receipt for the device",
+          "Card statement",
+          "Police report for theft",
+          "Repair estimate"
+        ]
+      },
+      "refs": "Mobile Device Insurance, pp. 6–11"
+    },
+    "purchase-protection": {
+      "status": "included",
+      "summary": "Covers most new items against theft or accidental damage for 90 days after purchase, up to $50,000 per card per calendar year.",
+      "headlineLimit": 50000,
+      "limits": [
+        {
+          "label": "Covered for",
+          "value": "90 days from purchase"
+        },
+        {
+          "label": "Per card per calendar year",
+          "value": "$50,000"
+        }
+      ],
+      "whoIsCovered": "The cardmember, including items given as gifts",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the item?",
+          "options": [
+            {
+              "label": "All of it on my More Rewards RBC Infinite card",
+              "result": "ok"
+            },
+            {
+              "label": "Partly on my More Rewards RBC Infinite card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 2)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 2)."
+            }
+          ]
+        },
+        {
+          "id": "when",
+          "ask": "When did you buy it?",
+          "options": [
+            {
+              "label": "Within the last 90 days",
+              "result": "ok"
+            },
+            {
+              "label": "More than 90 days ago",
+              "result": "fail",
+              "why": "Coverage ends 90 days after purchase (p. 2)."
+            }
+          ]
+        },
+        {
+          "id": "what-happened",
+          "ask": "What happened?",
+          "options": [
+            {
+              "label": "Stolen, or accidentally damaged",
+              "result": "ok"
+            },
+            {
+              "label": "It went missing and I can't explain how",
+              "result": "fail",
+              "why": "Mysterious disappearance is excluded (pp. 2–6)."
+            },
+            {
+              "label": "It wore out or has a defect",
+              "result": "fail",
+              "why": "Wear and tear and defects are excluded (pp. 2–6)."
+            }
+          ]
+        },
+        {
+          "id": "item",
+          "ask": "What kind of item?",
+          "options": [
+            {
+              "label": "A new personal item",
+              "result": "ok"
+            },
+            {
+              "label": "Used, for business, or a vehicle or vehicle part",
+              "result": "fail",
+              "why": "These items are excluded (pp. 2–6)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Used items",
+        "Business items",
+        "Vehicles and their parts",
+        "Mysterious disappearance",
+        "Wear and tear and defects"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-800-533-2778"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-816-2581"
+          }
+        ],
+        "reportWithin": "Call within 90 days of the loss.",
+        "keep": [
+          "Original store receipt",
+          "Card statement",
+          "Police report for theft"
+        ]
+      },
+      "refs": "Purchase Security & Extended Warranty Insurance, pp. 2–6"
+    },
+    "extended-warranty": {
+      "status": "included",
+      "summary": "Adds the original warranty period again, up to 1 extra year to the manufacturer's warranty on most new items paid with the card.",
+      "limits": [
+        {
+          "label": "Extra time",
+          "value": "the original warranty period again, up to 1 extra year"
+        }
+      ],
+      "whoIsCovered": "The cardmember",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the item?",
+          "options": [
+            {
+              "label": "All of it on my More Rewards RBC Infinite card",
+              "result": "ok"
+            },
+            {
+              "label": "Partly on my More Rewards RBC Infinite card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 2)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 2)."
+            }
+          ]
+        },
+        {
+          "id": "warranty",
+          "ask": "Does it have a manufacturer's warranty valid in Canada?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No, or only a store or third-party warranty",
+              "result": "fail",
+              "why": "The plan extends an original manufacturer's warranty (p. 2)."
+            }
+          ]
+        },
+        {
+          "id": "expired",
+          "ask": "Has the original warranty ended?",
+          "options": [
+            {
+              "label": "Yes, within the extension period",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "fail",
+              "why": "Claim with the manufacturer first; the extension starts when it ends (p. 2)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Used items",
+        "Business items",
+        "Vehicles and their parts",
+        "Dealer and third-party warranties"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-800-533-2778"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-816-2581"
+          }
+        ],
+        "reportWithin": "Call before any repairs.",
+        "keep": [
+          "Original store receipt",
+          "Card statement",
+          "The manufacturer's warranty"
+        ]
+      },
+      "refs": "Purchase Security & Extended Warranty Insurance, pp. 2–6"
+    },
+    "hotel-burglary": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate of insurance (contents, p. 1)"
+    },
+    "travel-accident": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate of insurance (contents, p. 1)"
+    }
+  }
+}
