@@ -16,6 +16,8 @@ interface SeoLayoutProps {
   heroImageAlt?: string;
   /** Show the "On this page" rail. Default true. */
   toc?: boolean;
+  /** Plain title instead of the hero panel (no kicker, subtitle or image). Default false. */
+  plainHeader?: boolean;
   children: React.ReactNode;
 }
 
@@ -29,6 +31,7 @@ export default function SeoLayout({
   heroImage,
   heroImageAlt,
   toc = true,
+  plainHeader = false,
   children,
 }: SeoLayoutProps) {
   const heroIsCardArt = heroImage?.startsWith("/cards/");
@@ -59,6 +62,11 @@ export default function SeoLayout({
         </nav>
 
         {/* ── Hero ── */}
+        {plainHeader ? (
+          <header className="seo-hero-plain">
+            <h1>{title}</h1>
+          </header>
+        ) : (
         <header className={`seo-hero${heroImage ? " has-image" : ""}`}>
           <div className="seo-hero-copy">
             <p className="seo-kicker">{eyebrow}</p>
@@ -117,6 +125,7 @@ export default function SeoLayout({
             </figure>
           ) : null}
         </header>
+        )}
 
         {/* ── Article body with shared on-page navigation ── */}
         <div className={`seo-article-shell${toc ? "" : " no-toc"}`}>

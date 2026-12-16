@@ -27,6 +27,7 @@ export default async function CoverageIndex() {
       subtitle="Pick your card and what happened. Answer a few questions to see whether the certificate's conditions appear to be met, who to call and what to keep."
       breadcrumb={[{ label: "Home", href: "/" }, { label: "Coverage checker", href: "/coverage" }]}
       toc={false}
+      plainHeader
       lastUpdated={new Date().toLocaleDateString("en-CA", { day: "numeric", month: "long", year: "numeric" })}
     >
       <CoverageStart
