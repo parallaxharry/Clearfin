@@ -141,7 +141,14 @@ export interface MedicalTrip {
   topUpPhone?: string;
   refs: string;
 }
-export interface TripLimit { perPerson: number; perTrip: number; payment: PaymentTerms; refs: string }
+export interface TripLimit {
+  perPerson: number;
+  perTrip: number;
+  payment: PaymentTerms;
+  /** Only the part charged to the card (or own points) is paid back, so a partly-paid trip can't be priced. */
+  cardPortionOnly?: boolean;
+  refs: string;
+}
 export const TRAVEL_SITUATIONS = ["flight-delay", "baggage-delay", "lost-baggage", "hotel-burglary", "rental-car", "travel-accident"] as const;
 export type TravelSituation = (typeof TRAVEL_SITUATIONS)[number];
 export interface TripBlock {
@@ -206,6 +213,7 @@ function planLimit(limit: TripLimit | null, input: TripInput): LimitResult {
   if (cost <= 0) return { status: "needs-cost", amountCovered: 0, shortBy: 0 };
   const pay = checkPayment(limit.payment, input.paidWith);
   if (pay === "not-met") return { status: "payment-not-met", amountCovered: 0, shortBy: cost };
+  if (limit.cardPortionOnly && input.paidWith === "partly") return { status: "check", amountCovered: 0, shortBy: 0 };
   const travellers = Math.max(1, Math.floor(input.travellers || 1));
   const amountCovered = Math.min(cost, limit.perPerson * travellers, limit.perTrip);
   const shortBy = cost - amountCovered;

@@ -80,6 +80,8 @@ function checkTrip(trip: unknown, errors: string[]) {
     }
     for (const k of ["perPerson", "perTrip"]) if (!isPositive(lim[k])) errors.push(`trip.${part}.${k} must be a positive number`);
     checkPayment(lim.payment, `trip.${part}.payment`, errors);
+    if (lim.cardPortionOnly !== undefined && typeof lim.cardPortionOnly !== "boolean")
+      errors.push(`trip.${part}.cardPortionOnly must be true or false`);
     if (!isText(lim.refs)) errors.push(`trip.${part}.refs is required`);
   }
   if (!isObj(trip.otherTravel)) errors.push("trip.otherTravel must be an object");

@@ -61,7 +61,10 @@ function limitText(r: LimitResult, cost: number, travellers: number) {
   switch (r.status) {
     case "covered": return `Up to ${money(r.amountCovered)}: the whole prepaid cost for ${travellers === 1 ? "one traveller" : `${travellers} travellers`}.`;
     case "partly": return `Up to ${money(r.amountCovered)} of ${money(cost)}. The other ${money(r.shortBy)} isn't covered.`;
-    case "check": return `Up to ${money(r.amountCovered)} if the payment terms are met. Check how the certificate treats the way you paid.`;
+    case "check":
+      return r.amountCovered > 0
+        ? `Up to ${money(r.amountCovered)} if the payment terms are met. Check how the certificate treats the way you paid.`
+        : "Only the part you charged to this card (or paid with its own points) counts, up to the certificate's limits. Check the amount with the insurer.";
     case "needs-cost": return "Add the prepaid, non-refundable trip cost to see the amount.";
     case "payment-not-met": return "The way you paid doesn't meet this coverage's payment terms.";
     default: return "This card's certificate doesn't include it.";

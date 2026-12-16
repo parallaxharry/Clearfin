@@ -221,3 +221,19 @@ test("recommendTrip: max 3", () => {
   const cards = ["a", "b", "c", "d"].map((s) => pc(s, 0));
   assert.equal(m.recommendTrip(cards, "x", input()).cards.length, 3);
 });
+
+// cardPortionOnly: only the part charged to the card is paid back (Amex Gold cancellation, p. 16)
+test("planTrip: cardPortionOnly + paid partly → check, nothing promised", () => {
+  const t = { ...cobaltLike(), cancellation: { ...limit(terms("partial", "covered", "not-covered")), cardPortionOnly: true } };
+  assert.deepEqual(plain(m.planTrip(t, input({ paidWith: "partly" })).cancellation), { status: "check", amountCovered: 0, shortBy: 0 });
+});
+test("planTrip: cardPortionOnly + paid fully on card → normal limits", () => {
+  const t = { ...cobaltLike(), cancellation: { ...limit(terms("partial", "covered", "not-covered")), cardPortionOnly: true } };
+  assert.deepEqual(plain(m.planTrip(t, input()).cancellation), { status: "covered", amountCovered: 3000, shortBy: 0 });
+});
+test("validate: cardPortionOnly must be boolean when present", () => {
+  const f = (x) => ({ ...cobaltLike(), cancellation: { ...limit(), cardPortionOnly: x } });
+  const errs = (trip) => v.validateCoverageFile({ slug: "x", cardId: "x", checkedAt: "2026-01-01", certificate: { url: "https://a.b/c.pdf", title: "t", version: "v", insurer: "i", quebecUrl: null }, coverages: {}, trip }, "x.json", new Date("2026-12-16")).filter((e) => e.includes("cardPortionOnly"));
+  assert.deepEqual(plain(errs(f(true))), []);
+  assert.equal(errs(f("yes")).length, 1);
+});
