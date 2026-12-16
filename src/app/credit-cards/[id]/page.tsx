@@ -234,6 +234,9 @@ export default async function CardPage({
   const card = await getCard(id);
   if (!card) notFound();
   const review = reviewAnswers[card.id];
+  const details = review?.details;
+  const rewards = details?.rewards ?? card.rewards;
+  const redemptions = details?.redemptions ?? card.redemptions;
   const existingOnly = card.id === "td-emerald";
   // Hand-written showcase (benefitShowcase.ts) when one exists, else the automatic one.
   const earnCaps = displayCaps(card.earnCaps?.reward_caps); // normalised; empty entries dropped
@@ -298,7 +301,7 @@ export default async function CardPage({
       sub: card.firstYearFree ? "First year free" : undefined,
     },
   ];
-  const rewardProgram = rewardLabel(card);
+  const rewardProgram = details?.rewardLabel ?? rewardLabel(card);
   if (rewardProgram) heroStats.push({ label: "Reward type", value: rewardProgram });
   else if (isCreditBuilder) heroStats.push({ label: "Card type", value: "Credit builder" });
   else heroStats.push({ label: "Card type", value: /low interest|low rate/i.test(`${card.badge} ${card.description}`) ? "Low interest" : "Credit card" });
@@ -375,19 +378,19 @@ export default async function CardPage({
   if (card.additionalCardFee !== null) economics.push({ label: "Additional card", value: card.additionalCardFee === 0 ? "$0" : money(card.additionalCardFee) });
   if (card.minIncomeHousehold !== null) economics.push({ label: "Household income", value: money(card.minIncomeHousehold), note: "Alternative minimum" });
 
-  const verdictPros = card.pros.length > 0 ? card.pros : [
+  const verdictPros = details?.pros ?? (card.pros.length > 0 ? card.pros : [
     card.annualFee === 0 ? "No annual fee to offset" : `Strongest rewards may help offset the ${feeMoney(card.annualFee)} annual fee`,
     strongestRateValue > 0 ? `Up to ${(strongestRateValue * 100).toFixed(strongestRateValue < .01 ? 2 : 1)}% in its strongest spending category` : "Can support credit-building goals when used responsibly",
     ...(card.benefits[0]?.title ? [card.benefits[0].title] : []),
-  ];
-  const verdictCons = card.cons.length > 0 ? card.cons : [
+  ]);
+  const verdictCons = details?.cons ?? (card.cons.length > 0 ? card.cons : [
     card.annualFee > 0 ? `${feeMoney(card.annualFee)} annual fee` : "Lower rewards outside its strongest categories may apply",
     card.fxFee !== null && card.fxFee > 0 ? `${card.fxFee}% foreign transaction fee` : "Rates, offers, and approval criteria can change",
-  ];
+  ]);
 
   const quickLinks = [
     { href: "#welcome-offer", label: "Welcome offer" },
-    { href: "#earning", label: card.rewards.length > 0 || strongestRateValue > 0 ? "How you earn" : "Rewards" },
+    { href: "#earning", label: rewards.length > 0 || strongestRateValue > 0 ? "How you earn" : "Rewards" },
     { href: "#benefits", label: "Benefits" },
     { href: "#insurance", label: "Insurance" },
     { href: "#redemptions", label: "Redemptions" },
@@ -647,11 +650,11 @@ export default async function CardPage({
             <div className="cardpg-split-rule" aria-hidden="true" />
 
             {/* ── How you earn ── */}
-            {card.rewards.length > 0 ? (
+            {rewards.length > 0 ? (
               <article className="cardpg-block" id="earning">
                 <h2 className="cardpg-h2">How you earn</h2>
                 <ul className="cardpg-rewards">
-                  {card.rewards.map((r, index) => (
+                  {rewards.map((r, index) => (
                     <li className="cardpg-reward" key={r}>
                       <span className="cardpg-reward-icon" data-icon={earningIconFor(r, index)}><CardPageIcon name={earningIconFor(r, index)} /></span>
                       <span className="cardpg-reward-copy">{r}</span>
@@ -830,11 +833,11 @@ export default async function CardPage({
           <article className="cardpg-block" id="redemptions">
             <div className="cardpg-section-head">
               <div><span>Using your rewards</span><h2 className="cardpg-h2">Redemption options</h2></div>
-              <p>Redemption values and availability may vary by option and can change.</p>
+              <p>{details ? <a href={details.terms}>Read the issuer’s rewards terms (PDF)</a> : "Redemption values and availability may vary by option and can change."}</p>
             </div>
-            {card.redemptions.length > 0 ? (
+            {redemptions.length > 0 ? (
               <div className="cardpg-redemptions">
-                {card.redemptions.map((redemption, index) => {
+                {redemptions.map((redemption, index) => {
                   const icon = redemptionIconFor(redemption, index);
                   return <div key={redemption}><span data-icon={icon}><CardPageIcon name={icon} /></span><p>{redemption}</p></div>;
                 })}
@@ -879,13 +882,13 @@ export default async function CardPage({
             </div>
             <div className="cardpg-review-lede">
               <strong>{card.badge || card.name}</strong>
-              <p>{card.editorialSummary || card.description || `${card.name} is a ${card.issuer} card with ${card.annualFee > 0 ? `a ${feeMoney(card.annualFee)} annual fee` : "no annual fee"}.`}</p>
+              <p>{details?.summary || card.editorialSummary || card.description || `${card.name} is a ${card.issuer} card with ${card.annualFee > 0 ? `a ${feeMoney(card.annualFee)} annual fee` : "no annual fee"}.`}</p>
             </div>
             <div className="cardpg-review-grid">
               <article>
                 <span data-icon={REVIEW_ICONS[0]}><CardPageIcon name={REVIEW_ICONS[0]} /></span>
                 <div><h3>How the rewards work</h3><p>
-                  {strongestRateValue > 0
+                  {details ? details.earning : strongestRateValue > 0
                     ? `${rankedCategories.filter((category) => category.rate === strongestRateValue).map((category) => category.label).join(", ")} receive the strongest estimated return at ${(strongestRateValue * 100).toFixed(strongestRateValue < .01 ? 2 : 1)}%. ${baseRate > 0 ? `Purchases outside the accelerated categories earn an estimated ${(baseRate * 100).toFixed(baseRate < .01 ? 2 : 1)}%.` : "Purchases outside rewarded categories may not earn additional value."}`
                     : "This card does not currently list a rewards return in ClearFin's catalogue. Its value is primarily tied to credit access and account management rather than points or cash back."}
                 </p></div>
@@ -903,7 +906,7 @@ export default async function CardPage({
               <article>
                 <span data-icon={REVIEW_ICONS[2]}><CardPageIcon name={REVIEW_ICONS[2]} /></span>
                 <div><h3>Who it may suit</h3><p>
-                  {strongestRateValue > 0
+                  {details ? details.audience : strongestRateValue > 0
                     ? `This card is most relevant for someone who spends consistently on ${rankedCategories.slice(0, 2).map((category) => category.label.toLowerCase()).join(" and ")}${card.annualFee === 0 ? " and prefers to avoid a yearly fee" : " and can use enough of the included value to justify the yearly cost"}.`
                     : "It may suit someone prioritizing access to credit or rebuilding history, provided the issuer's approval terms and any security-deposit requirements fit their situation."}
                 </p></div>
