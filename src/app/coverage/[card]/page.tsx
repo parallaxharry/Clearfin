@@ -76,7 +76,7 @@ export default async function CoverageCardHub({ params }: { params: Promise<Para
       {file.trip ? (
         <>
           <h2>Planning a trip? Check how much of it the {card.name} covers</h2>
-          <TripPlanner cards={plannerCards} initialSlug={file.slug} compact />
+          <TripPlanner cards={plannerCards} initialSlug={file.slug} />
           <p><Link href="/coverage/trip-planner">Compare with other cards in the trip planner →</Link></p>
         </>
       ) : null}

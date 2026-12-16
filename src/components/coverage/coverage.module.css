@@ -1,87 +1,90 @@
-.verdictLine { font-size: 1.05rem; font-weight: 600; padding: 14px 18px; border-radius: 12px; background: #ecfdf3; color: #065f46; border: 1px solid #a7f3d0; }
-.verdictLineNo { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
-.quebec { padding: 12px 16px; border-radius: 10px; background: #fff7ed; border: 1px solid #fed7aa; color: #7c2d12; }
+/* Coverage checker. Palette and type follow the rewards calculator and card pages:
+   ink #191b18, muted #6e736c, ClearFin blue #0071e3 / #0066cc, tint #eaf3ff,
+   hairlines #e1e2dc / #ecece7, rose #a13d35 on #fbeeec, gold #7a5516 on #fbf1dc. */
 
-.flow { margin: 8px 0 28px; padding: 22px; border: 1px solid #e2e8f0; border-radius: 16px; background: #fff; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06); }
-.progress { display: flex; gap: 6px; list-style: none; padding: 0; margin: 0 0 18px; }
-.progress li { flex: 1; height: 5px; border-radius: 3px; background: #e2e8f0; }
-.progress li.progressDone { background: #1a6ff5; }
-.progress li.progressNow { background: #93c5fd; }
-.question { border: 0; padding: 0; margin: 0; }
-.question legend { font-size: 1.15rem; font-weight: 650; line-height: 1.4; margin-bottom: 14px; color: #0f172a; }
-.qCount { display: block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #64748b; margin-bottom: 4px; }
-.options { display: grid; gap: 10px; }
-.option { text-align: left; padding: 14px 16px; border-radius: 12px; border: 1px solid #cbd5e1; background: #f8fafc; font: inherit; font-size: 1rem; color: #0f172a; cursor: pointer; min-height: 48px; }
-.option:hover, .option:focus-visible { border-color: #1a6ff5; background: #eff6ff; outline: none; }
-.optionChosen { border-color: #1a6ff5; background: #eff6ff; }
-.nav { display: flex; gap: 16px; margin-top: 14px; }
-.back { background: none; border: 0; padding: 6px 0; font: inherit; color: #1a6ff5; cursor: pointer; }
+/* Verdict line under the hero */
+.verdictLine { display: inline-flex; align-items: center; gap: 10px; margin: 4px 0 8px; padding: 10px 16px 10px 12px; border: 1px solid #cfe2fb; border-radius: 999px; background: #eaf3ff; color: #0058b0; font-size: 15px; font-weight: 700; }
+.verdictLineNo { border-color: #f1d3ce; background: #fbeeec; color: #a13d35; }
 
-.verdict { padding: 18px 20px; border-radius: 14px; border: 1px solid; }
+.quebec { padding: 12px 16px; border: 1px solid #ecdcb8; border-radius: 12px; background: #fbf6ea; color: #6b4d17; font-size: 14px; line-height: 1.55; }
+.quebec a { color: inherit; font-weight: 700; }
+
+/* Question flow sits on the calculator's step shell; tighten it for an article column */
+.qShell { padding: 32px 36px !important; }
+.qText { font-size: clamp(24px, 2.6vw, 34px) !important; margin-bottom: 24px !important; text-wrap: balance; }
+.vTitle { font-size: clamp(28px, 3.2vw, 42px) !important; }
+.v_met { color: #0058b0 !important; }
+.v_fail { color: #a13d35 !important; }
+.v_check, .v_incomplete { color: #7a5516 !important; }
+.vReasons { width: 100%; margin: 0 0 16px; padding: 14px 18px 14px 34px; border: 1px solid #ecece7; border-radius: 14px; background: #fafaf8; color: #3f443d; font-size: 15px; line-height: 1.6; text-align: left; }
+.vText { margin: 0 0 12px; color: #4f544d; font-size: 15px; line-height: 1.6; }
+.vFoot { margin: 0 0 24px; color: #6e736c; font-size: 13px; line-height: 1.6; }
+
+/* "Being rechecked" panel */
+.verdict { padding: 18px 20px; border: 1px solid #ecdcb8; border-radius: 16px; background: #fbf6ea; color: #6b4d17; }
 .verdict p { margin: 0 0 8px; }
-.verdict ul { margin: 0 0 10px; }
-.verdictTitle { font-size: 1.25rem; font-weight: 700; }
-.verdict_met { background: #ecfdf3; border-color: #a7f3d0; color: #064e3b; }
-.verdict_fail { background: #fef2f2; border-color: #fecaca; color: #7f1d1d; }
-.verdict_check, .verdict_incomplete { background: #fffbeb; border-color: #fde68a; color: #78350f; }
-.footer { font-size: 0.9rem; opacity: 0.9; }
+.verdict_check { border-color: #ecdcb8; }
+.verdictTitle { font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
 
-.phones { list-style: none; padding: 0; display: grid; gap: 8px; }
-.phones li { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; padding: 12px 14px; border-radius: 10px; background: #f1f5f9; }
-.phones span { color: #475569; }
-.phones a { font-size: 1.15rem; font-weight: 700; color: #0f172a; }
-.source { font-size: 0.92rem; color: #475569; }
+/* Claims phones: the same dark help panel the trip planner uses */
+ul.phones { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 8px; }
+ul.phones > li::before { content: none; }
+ul.phones > li { margin: 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 16px; padding: 14px 20px; border-radius: 16px; background: #191b18; }
+ul.phones span { color: rgba(255,255,255,.72); font-size: 14px; }
+ul.phones a { border: 0; color: #57a6ff; font-size: clamp(18px, 2.2vw, 22px); font-weight: 800; letter-spacing: -.02em; text-decoration: none; }
+.source { color: #6e736c; font-size: 13px; line-height: 1.6; }
+.source a { color: #0066cc; font-weight: 600; }
 
-.alts { margin-top: 32px; }
-.altsNote { font-size: 0.9rem; color: #64748b; }
-.altGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-top: 14px; }
-.altCard { display: flex; flex-direction: column; gap: 6px; padding: 16px; border: 1px solid #e2e8f0; border-radius: 14px; background: #fff; }
-.altImg { width: 100%; height: auto; border-radius: 10px; }
-.altName { font-weight: 700; margin: 6px 0 0; }
-.altFee { color: #475569; margin: 0; font-size: 0.92rem; }
-.altSummary { font-size: 0.92rem; margin: 0; flex: 1; }
-.altLink { font-size: 0.92rem; }
+/* Merit-ordered alternatives */
+.alts { margin-top: 36px; }
+.altsNote { color: #6e736c; font-size: 14px; }
+.altGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 14px; }
+.altCard { display: flex; flex-direction: column; gap: 6px; padding: 16px; border: 1px solid #e1e2dc; border-radius: 16px; background: linear-gradient(145deg, #f6faff, #fff 55%); }
+.altImg { width: 100%; height: auto; margin-bottom: 4px; border-radius: 10px; }
+.altName { margin: 0; color: #191b18; font-size: 15px; font-weight: 700; }
+.altFee { margin: 0; color: #6e736c; font-size: 13px; }
+.altSummary { flex: 1; margin: 0; color: #4f544d; font-size: 14px; line-height: 1.55; }
+.altLink { color: #0066cc; font-size: 14px; font-weight: 600; }
 
 .links { columns: 2; column-gap: 24px; }
-@media (max-width: 640px) { .links { columns: 1; } .flow { padding: 16px; } }
 
-.hubList { list-style: none; padding: 0; display: grid; gap: 10px; }
-.hubItem { display: block; padding: 14px 16px; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; text-decoration: none; color: inherit; }
-.hubItem:hover { border-color: #1a6ff5; }
-.hubTag { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-right: 8px; }
-.hubYes { background: #dcfce7; color: #166534; }
-.hubNo { background: #fee2e2; color: #991b1b; }
+/* Hub lists: card and situation pickers */
+.hubList { list-style: none; padding: 0 !important; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+.hubList > li { margin: 0 !important; list-style: none; }
+.hubList > li::before { content: none !important; }
+.hubItem { display: block; height: 100%; padding: 16px 18px; border: 1px solid #e1e2dc; border-radius: 16px; background: #fff; color: #191b18; text-decoration: none; transition: border-color .2s, transform .25s var(--ease-out); }
+.hubItem:hover { border-color: #0071e3; transform: translateY(-2px); }
+.hubItem:focus-visible { outline: 3px solid #0071e3; outline-offset: 2px; }
+.hubItem strong { display: block; margin-top: 6px; font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
+.hubItem p { margin: 6px 0 0; color: #4f544d; font-size: 14px; line-height: 1.55; }
+.hubTag { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.hubYes { background: #eaf3ff; color: #0058b0; }
+.hubNo { background: #fbeeec; color: #a13d35; }
 
-/* Trip planner */
-.planForm { display: grid; gap: 16px; }
-.field { display: grid; gap: 6px; border: 0; padding: 0; margin: 0; min-width: 0; }
-.field > span, .field legend { font-weight: 600; font-size: 0.95rem; color: #0f172a; padding: 0; margin-bottom: 6px; }
-.field select, .field input[type="number"] { font: inherit; font-size: 1rem; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 10px; background: #f8fafc; color: #0f172a; min-height: 48px; width: 100%; }
-.field select:focus, .field input:focus { outline: 2px solid #1a6ff5; outline-offset: 1px; }
-.fieldRow { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.radios { display: flex; flex-wrap: wrap; gap: 8px; }
-.radio { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 10px; background: #f8fafc; cursor: pointer; font-size: 0.95rem; }
-.radioOn { border-color: #1a6ff5; background: #eff6ff; }
-.radio input { accent-color: #1a6ff5; }
-.planResult { margin-top: 22px; padding-top: 20px; border-top: 1px solid #e2e8f0; }
-.planHeadline { font-size: 1.3rem; font-weight: 700; margin: 0 0 10px; color: #0f172a; }
-.bar { height: 12px; border-radius: 6px; background: #fee2e2; overflow: hidden; margin-bottom: 14px; }
-.bar span { display: block; height: 100%; background: #16a34a; border-radius: 6px 0 0 6px; }
-.planNote { padding: 10px 14px; border-radius: 10px; background: #fffbeb; border: 1px solid #fde68a; color: #78350f; font-size: 0.95rem; }
-.planRows { list-style: none; padding: 0; display: grid; gap: 10px; margin: 14px 0; }
-.planRows > li { padding: 14px 16px; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; }
-.planRows p { margin: 6px 0 0; }
-.planConds { margin: 8px 0 0; font-size: 0.9rem; color: #475569; }
-.planSub { font-weight: 600; margin: 18px 0 8px; }
-.planOther { list-style: none; padding: 0; display: grid; gap: 6px; }
-.planOther li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 10px; background: #f8fafc; }
-.tOk { background: #dcfce7; color: #166534; }
-.tPart { background: #fef9c3; color: #854d0e; }
-.tCheck { background: #fef3c7; color: #92400e; }
-.tNo { background: #fee2e2; color: #991b1b; }
-@media (max-width: 640px) { .fieldRow { grid-template-columns: 1fr; } .radio { width: 100%; } }
-.planCta { padding: 14px 18px; border-radius: 12px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; font-weight: 600; }
-.planResult ul.planRows, .planResult ul.planOther, .planResult ul.phones { padding-left: 0; margin-left: 0; }
-.planResult ul.planRows > li, .planResult ul.planOther > li, .planResult ul.phones > li { list-style: none; margin-left: 0; }
-.planResult ul.planRows > li::before, .planResult ul.planOther > li::before { content: none; }
-.planResult p.planHeadline { font-size: 1.35rem; font-weight: 700; color: #0f172a; line-height: 1.3; }
+/* Trip planner call-out on the index */
+.planCta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 22px; border: 1px solid #dbe6f3; border-radius: 18px; background: linear-gradient(145deg, #f0f6ff 0%, #fff 60%); color: #152c49; font-size: 16px; font-weight: 600; }
+.planCta a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 11px; background: #0071e3; color: #fff; font-weight: 700; text-decoration: none; box-shadow: 0 10px 26px rgba(0,102,204,.16); }
+.planCta a:hover { background: #0066cc; }
+
+@media (max-width: 640px) {
+  .links { columns: 1; }
+  .qShell { padding: 24px 18px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hubItem { transition: none; }
+  .hubItem:hover { transform: none; }
+}
+
+/* Inside SeoLayout articles: .seo-page .seo-content restyles every a / ul / li. Win back the tool styles. */
+:global(.seo-page) :global(.seo-content) ul.hubList,
+:global(.seo-page) :global(.seo-content) ul.phones { margin: 16px 0 24px; padding: 0; }
+:global(.seo-page) :global(.seo-content) ul.hubList > li,
+:global(.seo-page) :global(.seo-content) ul.phones > li { margin: 0; font-size: inherit; }
+:global(.seo-page) :global(.seo-content) ul.phones > li { padding: 14px 20px; }
+:global(.seo-page) :global(.seo-content) ul.hubList > li { padding: 0; }
+:global(.seo-page) :global(.seo-content) a.hubItem { border: 1px solid #e1e2dc; color: #191b18; }
+:global(.seo-page) :global(.seo-content) a.hubItem:hover { border-color: #0071e3; }
+:global(.seo-page) :global(.seo-content) a.hubItem strong { color: #191b18; }
+:global(.seo-page) :global(.seo-content) ul.phones a { border: 0; color: #57a6ff; }
+:global(.seo-page) :global(.seo-content) .planCta a { border: 0; color: #fff; }
+:global(.seo-page) :global(.seo-content) .vReasons li { color: #3f443d; font-size: 15px; }
