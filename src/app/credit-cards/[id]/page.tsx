@@ -239,6 +239,7 @@ export default async function CardPage({
   const redemptions = details?.redemptions ?? card.redemptions;
   const existingOnly = card.id === "td-emerald";
   // Hand-written showcase (benefitShowcase.ts) when one exists, else the automatic one.
+  const isPrivilege = card.id === "td-aeroplan-privilege";
   const isCostco = card.id === "cibc-costco";
   const capNote = details?.limits ?? card.earnCaps?.notes;
   const earnCaps = details?.limits ? [] : displayCaps(card.earnCaps?.reward_caps); // normalised; empty entries dropped
@@ -253,7 +254,8 @@ export default async function CardPage({
   const isCobaltCard = currentStatic?.id === "cobalt";
   const isCreditBuilder = /secured|guaranteed|credit builder|credit-building|rebuild/i.test(`${card.name} ${card.description}`);
 
-  const wb = card.welcomeBonus;
+  // The catalogue's partner offer differs from TD's public application.
+  const wb = isPrivilege ? null : card.welcomeBonus;
   // Some cards encode "no offer" as a headline like "No traditional welcome bonus".
   // Treat those as having no welcome so we don't render awkward "earn no bonus" copy.
   const wbHeadline = wb?.headline ?? "";
@@ -307,7 +309,9 @@ export default async function CardPage({
   if (rewardProgram) heroStats.push({ label: "Reward type", value: rewardProgram });
   else if (isCreditBuilder) heroStats.push({ label: "Card type", value: "Credit builder" });
   else heroStats.push({ label: "Card type", value: /low interest|low rate/i.test(`${card.badge} ${card.description}`) ? "Low interest" : "Credit card" });
-  if (hasWelcome)
+  if (isPrivilege)
+    heroStats.push({ label: "Welcome offer", value: "Varies by channel", sub: "Check before applying" });
+  else if (hasWelcome)
     heroStats.push({
       label: "Welcome offer",
       value: welcomePts
@@ -322,6 +326,7 @@ export default async function CardPage({
   });
   if (card.insurance.length > 0)
     heroStats.push({ label: "Insurance", value: `${card.insurance.length} coverages`, sub: "Certificate terms apply" });
+  else if (isPrivilege) heroStats.push({ label: "Insurance", value: "Travel medical", sub: "Age and trip limits apply" });
   else if (isCostco) heroStats.push({ label: "Insurance", value: "Device & purchase", sub: "Certificate terms apply" });
   else heroStats.push({ label: "Insurance", value: "Not listed", sub: "Confirm with the issuer" });
 
@@ -591,6 +596,15 @@ export default async function CardPage({
         {/* ── Body: single-column content ── */}
         <div className="cardpg-body">
           <div className="cardpg-content">
+            {isPrivilege && (
+              <article className="cardpg-block">
+                <h2 className="cardpg-h2">Which flights qualify for Maple Leaf Lounge access?</h2>
+                <p>In December 2026, primary and additional Privilege cardholders can use eligible Maple Leaf Lounges and Air Canada Cafés in Canada and the U.S. before a same-day departure marketed or operated by Air Canada, Rouge, Air Canada Express or a Star Alliance carrier. Link your Aeroplan number and check your terminal. Signature Suites are excluded.</p>
+                <h3>What changes in January 2027?</h3>
+                <p>TD says worldwide Maple Leaf Lounge access for the cardholder and a guest starts January 12, subject to eligibility. From January 25, TD expects primary annual fees of $699 for Privilege and $159 for Infinite. That raises the gap to $540. Existing cardholders pay the new fee when it next comes due on or after January 25.</p>
+                <p>See TD’s notices for <a href="https://www.td.com/ca/en/personal-banking/products/credit-cards/aeroplan/aeroplan-visa-infinite-privilege-card-faq">Infinite Privilege</a> and <a href="https://www.td.com/ca/en/personal-banking/products/credit-cards/aeroplan/aeroplan-visa-infinite-card-faq">Infinite</a>.</p>
+              </article>
+            )}
             {card.id === "td-platinum-travel" && (
               <section className="cardpg-block">
                 <h2 className="cardpg-h2">Which TD travel credit card fits your trips?</h2>
@@ -617,7 +631,13 @@ export default async function CardPage({
                 <span data-icon="gift"><CardPageIcon name="gift" /></span>
                 <h2 className="cardpg-h2">Welcome bonus</h2>
               </div>
-              {hasWelcome ? (
+              {isPrivilege ? (
+                <div className="cardpg-data-note">
+                  <strong>TD direct offer checked December 16, 2026</strong>
+                  <p>TD advertised up to 100,000 Aeroplan points for eligible new accounts. The first purchase earns 20,000 points and $12,000 spent within 180 days earns another 30,000. The remaining 50,000 are a one-time anniversary bonus requiring $24,000 in spending within 12 months and the account to reach its first anniversary.</p>
+                  <p>Partner offers may differ. Compare the <a href={review?.source}>TD direct terms</a> with the offer on your application before submitting.</p>
+                </div>
+              ) : hasWelcome ? (
                 <>
                 <div className="cardpg-welcome-compact">
                   <strong>{welcomePrimary}</strong>
@@ -794,7 +814,7 @@ export default async function CardPage({
                 <span>Protection included</span>
                 <h2 className="cardpg-h2">Insurance at a glance</h2>
               </div>
-              <p>{card.insurance.length > 0 ? `${card.insurance.length} coverage${card.insurance.length === 1 ? "" : "s"} listed. Key terms are summarized below; full certificate terms apply.` : isCostco ? "CIBC lists mobile device insurance, purchase security and extended warranty coverage." : "No included coverage is verified in ClearFin's current catalogue."}</p>
+              <p>{card.insurance.length > 0 ? `${card.insurance.length} coverage${card.insurance.length === 1 ? "" : "s"} listed. Key terms are summarized below; full certificate terms apply.` : isPrivilege ? "TD lists travel medical, trip cancellation and trip interruption insurance." : isCostco ? "CIBC lists mobile device insurance, purchase security and extended warranty coverage." : "No included coverage is verified in ClearFin's current catalogue."}</p>
             </div>
             {card.insurance.length > 0 ? (
               <>
@@ -826,10 +846,10 @@ export default async function CardPage({
                 ) : null}
               </div>
               </>
-            ) : isCostco ? (
+            ) : isCostco || isPrivilege ? (
               <div className="cardpg-data-note">
                 <p>Check payment requirements, exclusions and claim deadlines in the insurance certificate before relying on coverage.</p>
-                <a href={review?.source}>Review CIBC’s insurance information ↗</a>
+                <a href={review?.source}>Review {isPrivilege ? "TD’s" : "CIBC’s"} insurance information ↗</a>
               </div>
             ) : (
               <div className="cardpg-data-note">
@@ -843,7 +863,7 @@ export default async function CardPage({
           <article className="cardpg-block" id="redemptions">
             <div className="cardpg-section-head">
               <div><span>Using your rewards</span><h2 className="cardpg-h2">Redemption options</h2></div>
-              <p>{details ? <a href={details.terms}>Read the issuer’s rewards terms (PDF)</a> : "Redemption values and availability may vary by option and can change."}</p>
+              <p>{isPrivilege ? <a href={review?.source}>Review TD’s Aeroplan terms</a> : details ? <a href={details.terms}>Read the issuer’s rewards terms (PDF)</a> : "Redemption values and availability may vary by option and can change."}</p>
             </div>
             {redemptions.length > 0 ? (
               <div className="cardpg-redemptions">
@@ -908,6 +928,8 @@ export default async function CardPage({
                 <div><h3>What the annual cost means</h3><p>
                   {card.annualFee === 0
                     ? "There is no annual fee to recover, which can make the card easier to keep for credit-history length or occasional use. Interest and other transaction fees can still apply."
+                    : isPrivilege
+                      ? "If you value each lounge visit at $30, eight visits save $240. That leaves $220 of the December fee difference, or $300 under the announced January fees, for other extra benefits to cover. This example excludes welcome offers and fee rebates."
                     : annualBreakEven
                       ? `Using the strongest estimated category return alone, roughly ${money(annualBreakEven)} in annual spending at that rate would equal the ${feeMoney(card.annualFee)} fee before considering the value of insurance, partner benefits, or a welcome offer.`
                       : `The ${feeMoney(card.annualFee)} annual fee should be justified primarily by benefits you will actually use.`}
@@ -963,7 +985,7 @@ export default async function CardPage({
           links on this page.{" "}
           <Link href="/disclosures">How we make money</Link>.
           {card.sourceUrl ? card.reviewedAt
-            ? <> Card facts were checked against the <a href={card.sourceUrl} target="_blank" rel="noopener noreferrer">issuer&apos;s official source</a>.{card.researchNote ? ` ${card.researchNote}` : ""}</>
+            ? <> Card facts were checked against the <a href={card.sourceUrl} target="_blank" rel="noopener noreferrer">issuer&apos;s official source</a>.{!isPrivilege && card.researchNote ? ` ${card.researchNote}` : ""}</>
             : <> Confirm current terms on the <a href={card.sourceUrl} target="_blank" rel="noopener noreferrer">issuer&apos;s official page</a>.</>
           : null}
         </p>
