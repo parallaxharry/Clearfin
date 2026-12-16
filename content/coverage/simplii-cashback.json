@@ -1,0 +1,261 @@
+{
+  "slug": "simplii-cashback",
+  "cardId": "simplii-cashback",
+  "checkedAt": "2026-12-16",
+  "certificate": {
+    "url": "https://www.simplii.com/content/dam/simplii-public-assets/documents/pdf/credit-cards/SF-0021018v1INT.pdf",
+    "title": "Certificate of Insurance — Simplii Financial Cash Back Visa Card",
+    "version": "Effective July 1, 2025",
+    "insurer": "Belair Insurance Company Inc.",
+    "quebecUrl": null
+  },
+  "coverages": {
+    "emergency-medical": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate (purchase security and extended protection only)"
+    },
+    "trip-cancellation": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate (purchase security and extended protection only)"
+    },
+    "trip-interruption": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate (purchase security and extended protection only)"
+    },
+    "flight-delay": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate (purchase security and extended protection only)"
+    },
+    "baggage-delay": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate (purchase security and extended protection only)"
+    },
+    "lost-baggage": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate (purchase security and extended protection only)"
+    },
+    "rental-car": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate (purchase security and extended protection only)"
+    },
+    "mobile-device": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate (purchase security and extended protection only)"
+    },
+    "purchase-protection": {
+      "status": "included",
+      "summary": "Covers most new items against theft or accidental damage for 90 days after purchase, up to $60,000 lifetime total per cardholder (with extended protection). Only the part of the price charged to the card is paid back (p. 3).",
+      "headlineLimit": 60000,
+      "limits": [
+        {
+          "label": "Covered for",
+          "value": "90 days from purchase"
+        },
+        {
+          "label": "Lifetime total per cardholder (with extended protection)",
+          "value": "$60,000"
+        }
+      ],
+      "whoIsCovered": "The cardmember, including items given as gifts",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the item?",
+          "options": [
+            {
+              "label": "All or part of it on my Simplii Cash Back card",
+              "result": "ok"
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "At least part of the cost must be charged to the card (p. 4)."
+            }
+          ]
+        },
+        {
+          "id": "when",
+          "ask": "When did you buy it?",
+          "options": [
+            {
+              "label": "Within the last 90 days",
+              "result": "ok"
+            },
+            {
+              "label": "More than 90 days ago",
+              "result": "fail",
+              "why": "Coverage ends 90 days after purchase (p. 4)."
+            }
+          ]
+        },
+        {
+          "id": "what-happened",
+          "ask": "What happened?",
+          "options": [
+            {
+              "label": "Stolen, or accidentally damaged",
+              "result": "ok"
+            },
+            {
+              "label": "It went missing and I can't explain how",
+              "result": "fail",
+              "why": "Mysterious disappearance is excluded (p. 5)."
+            },
+            {
+              "label": "It wore out or has a defect",
+              "result": "fail",
+              "why": "Wear and tear and defects are excluded (p. 5)."
+            }
+          ]
+        },
+        {
+          "id": "item",
+          "ask": "What kind of item?",
+          "options": [
+            {
+              "label": "A new personal item",
+              "result": "ok"
+            },
+            {
+              "label": "Used, for business, or a vehicle or vehicle part",
+              "result": "fail",
+              "why": "These items are excluded (p. 5)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Used items",
+        "Business items",
+        "Vehicles and their parts",
+        "Mysterious disappearance",
+        "Wear and tear and defects"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-363-3338"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-403-3338"
+          }
+        ],
+        "reportWithin": "Call within 45 days of the loss (p. 6), and send the loss report within 90 days.",
+        "keep": [
+          "Original store receipt",
+          "Card statement",
+          "Police report for theft"
+        ]
+      },
+      "refs": "Certificate of Insurance, pp. 3–8"
+    },
+    "extended-warranty": {
+      "status": "included",
+      "summary": "Adds the original warranty period again, up to 1 extra year to the manufacturer's warranty on most new items paid with the card. Only the part of the price charged to the card is paid back (p. 3).",
+      "limits": [
+        {
+          "label": "Extra time",
+          "value": "the original warranty period again, up to 1 extra year"
+        }
+      ],
+      "whoIsCovered": "The cardmember",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the item?",
+          "options": [
+            {
+              "label": "All or part of it on my Simplii Cash Back card",
+              "result": "ok"
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "At least part of the cost must be charged to the card (p. 4)."
+            }
+          ]
+        },
+        {
+          "id": "warranty",
+          "ask": "Does it have a manufacturer's warranty valid in Canada?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No, or only a store or third-party warranty",
+              "result": "fail",
+              "why": "The plan extends an original manufacturer's warranty (p. 4)."
+            }
+          ]
+        },
+        {
+          "id": "expired",
+          "ask": "Has the original warranty ended?",
+          "options": [
+            {
+              "label": "Yes, within the extension period",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "fail",
+              "why": "Claim with the manufacturer first; the extension starts when it ends (p. 4)."
+            }
+          ]
+        },
+        {
+          "id": "registered",
+          "ask": "If the original warranty is over 5 years, did you register the item within its first year?",
+          "options": [
+            {
+              "label": "Yes, or not needed",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "check",
+              "why": "Warranties over five years are covered only if registered within the first year (p. 4)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Used items",
+        "Business items",
+        "Vehicles and their parts",
+        "Dealer and third-party warranties"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-363-3338"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-403-3338"
+          }
+        ],
+        "reportWithin": "Call within 45 days of the loss (p. 6), and send the loss report within 90 days.",
+        "keep": [
+          "Original store receipt",
+          "Card statement",
+          "The manufacturer's warranty"
+        ]
+      },
+      "refs": "Certificate of Insurance, pp. 3–8"
+    },
+    "hotel-burglary": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate (purchase security and extended protection only)"
+    },
+    "travel-accident": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate (purchase security and extended protection only)"
+    }
+  }
+}
