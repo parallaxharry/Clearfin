@@ -239,7 +239,9 @@ export default async function CardPage({
   const redemptions = details?.redemptions ?? card.redemptions;
   const existingOnly = card.id === "td-emerald";
   // Hand-written showcase (benefitShowcase.ts) when one exists, else the automatic one.
-  const earnCaps = displayCaps(card.earnCaps?.reward_caps); // normalised; empty entries dropped
+  const isCostco = card.id === "cibc-costco";
+  const capNote = details?.limits ?? card.earnCaps?.notes;
+  const earnCaps = details?.limits ? [] : displayCaps(card.earnCaps?.reward_caps); // normalised; empty entries dropped
   const pagePhotos = new Set<string>(); // shared so no photo repeats between Benefits and Insurance
   const benefitShowcase =
     getBenefitShowcase(card.id, card.benefits) ??
@@ -320,6 +322,7 @@ export default async function CardPage({
   });
   if (card.insurance.length > 0)
     heroStats.push({ label: "Insurance", value: `${card.insurance.length} coverages`, sub: "Certificate terms apply" });
+  else if (isCostco) heroStats.push({ label: "Insurance", value: "Device & purchase", sub: "Certificate terms apply" });
   else heroStats.push({ label: "Insurance", value: "Not listed", sub: "Confirm with the issuer" });
 
   // Credit score gauge: built from the minimum (the approval threshold).
@@ -406,7 +409,9 @@ export default async function CardPage({
   const annualBreakEven = card.annualFee > 0 && strongestRateValue > 0
     ? Math.ceil(card.annualFee / strongestRateValue / 50) * 50
     : null;
-  const alternatives = CARDS
+  const alternatives = isCostco
+    ? CARDS.filter(candidate => ["rogers-world-elite", "rogers-red"].includes(candidate.id))
+    : CARDS
     .filter((candidate) => candidate.id !== currentStatic?.id)
     .map((candidate) => ({
       ...candidate,
@@ -661,9 +666,9 @@ export default async function CardPage({
                     </li>
                   ))}
                 </ul>
-                {card.earnCaps?.notes || earnCaps.length > 0 ? (
+                {capNote || earnCaps.length > 0 ? (
                 <div className="cardpg-earncaps">
-                  {card.earnCaps?.notes ? <p className="cardpg-capnote"><strong>Reward limits:</strong> {card.earnCaps.notes}</p> : null}
+                  {capNote ? <p className="cardpg-capnote"><strong>Reward limits:</strong> {capNote}</p> : null}
                   {earnCaps.length > 0 ? (
                     <div className="cardpg-caps">{earnCaps.map((cap, index) => <p key={`${cap.title}-${index}`}><strong>{cap.title}</strong><span>{cap.text}</span></p>)}</div>
                   ) : null}
@@ -686,9 +691,9 @@ export default async function CardPage({
                     </div>
                   ))}
                 </div>
-                {card.earnCaps?.notes || earnCaps.length > 0 ? (
+                {capNote || earnCaps.length > 0 ? (
                 <div className="cardpg-earncaps">
-                  {card.earnCaps?.notes ? <p className="cardpg-capnote"><strong>Reward limits:</strong> {card.earnCaps.notes}</p> : null}
+                  {capNote ? <p className="cardpg-capnote"><strong>Reward limits:</strong> {capNote}</p> : null}
                   {earnCaps.length > 0 ? (
                     <div className="cardpg-caps">{earnCaps.map((cap, index) => <p key={`${cap.title}-${index}`}><strong>{cap.title}</strong><span>{cap.text}</span></p>)}</div>
                   ) : null}
@@ -789,7 +794,7 @@ export default async function CardPage({
                 <span>Protection included</span>
                 <h2 className="cardpg-h2">Insurance at a glance</h2>
               </div>
-              <p>{card.insurance.length > 0 ? `${card.insurance.length} coverage${card.insurance.length === 1 ? "" : "s"} listed. Key terms are summarized below; full certificate terms apply.` : "No included coverage is verified in ClearFin's current catalogue."}</p>
+              <p>{card.insurance.length > 0 ? `${card.insurance.length} coverage${card.insurance.length === 1 ? "" : "s"} listed. Key terms are summarized below; full certificate terms apply.` : isCostco ? "CIBC lists mobile device insurance, purchase security and extended warranty coverage." : "No included coverage is verified in ClearFin's current catalogue."}</p>
             </div>
             {card.insurance.length > 0 ? (
               <>
@@ -821,6 +826,11 @@ export default async function CardPage({
                 ) : null}
               </div>
               </>
+            ) : isCostco ? (
+              <div className="cardpg-data-note">
+                <p>Check payment requirements, exclusions and claim deadlines in the insurance certificate before relying on coverage.</p>
+                <a href={review?.source}>Review CIBC’s insurance information ↗</a>
+              </div>
             ) : (
               <div className="cardpg-data-note">
                 <strong>Insurance is not currently listed for this product.</strong>
@@ -925,6 +935,7 @@ export default async function CardPage({
               <div><span>Other cards to examine</span><h2 className="cardpg-h2">Compare your alternatives</h2></div>
               <Link href="/credit-cards">Browse all {CARDS.length} cards →</Link>
             </div>
+            {isCostco && <p>With a qualifying service, the Rogers Red World Elite Mastercard earns 2% on eligible Canadian-dollar purchases. <a href="https://www.rogersbank.com/en/rogers_red_worldelite_mastercard_details/">Check Rogers Bank eligibility and rates</a>.</p>}
             <div className="cardpg-alternatives">
               {alternatives.map((alternative) => {
                 const alternativeBest = Math.max(...Object.values(alternative.rates));
@@ -935,9 +946,9 @@ export default async function CardPage({
                       <Image src={alternative.img} alt="" width={78} height={49} />
                       <h3>{alternative.name}</h3>
                     </div>
-                    <p>{alternative.badge}</p>
+                    <p>{isCostco ? alternative.id === "rogers-world-elite" ? "Compare the 1.5% base rate on eligible Canadian-dollar purchases with CIBC’s 1% in warehouses." : "Check whether your Rogers service qualifies for the higher earn rate." : alternative.badge}</p>
                     <div><small>Annual fee</small><strong>{alternative.annualFee === 0 ? "$0" : feeMoney(alternative.annualFee)}</strong></div>
-                    <div><small>Strongest rate</small><strong>{(alternativeBest * 100).toFixed(alternativeBest < .01 ? 2 : 1)}%</strong></div>
+                    {!isCostco && (<div><small>Strongest rate</small><strong>{(alternativeBest * 100).toFixed(alternativeBest < .01 ? 2 : 1)}%</strong></div>)}
                     <em>View review →</em>
                   </Link>
                 );
