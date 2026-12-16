@@ -241,6 +241,9 @@ export default async function CardPage({
   const redemptions = details?.redemptions ?? card.redemptions;
   const existingOnly = card.id === "td-emerald";
   // Hand-written showcase (benefitShowcase.ts) when one exists, else the automatic one.
+  const avionPremium = card.id === "rbc-avion-privilege";
+  const isAvion = avionPremium || card.id === "rbc-avion";
+  const avionOffer = isAvion && offerExpiryStatus("2027-02-24") === "current";
   const isPrivilege = card.id === "td-aeroplan-privilege";
   const isCostco = card.id === "cibc-costco";
   const capNote = details?.limits ?? card.earnCaps?.notes;
@@ -263,7 +266,7 @@ export default async function CardPage({
   const isCreditBuilder = /secured|guaranteed|credit builder|credit-building|rebuild/i.test(`${card.name} ${card.description}`);
 
   // The catalogue's partner offer differs from TD's public application.
-  const wb = isPrivilege ? null : card.welcomeBonus;
+  const wb = isPrivilege || isAvion ? null : card.welcomeBonus;
   // Some cards encode "no offer" as a headline like "No traditional welcome bonus".
   // Treat those as having no welcome so we don't render awkward "earn no bonus" copy.
   const wbHeadline = wb?.headline ?? "";
@@ -317,7 +320,8 @@ export default async function CardPage({
   if (rewardProgram) heroStats.push({ label: "Reward type", value: rewardProgram });
   else if (isCreditBuilder) heroStats.push({ label: "Card type", value: "Credit builder" });
   else heroStats.push({ label: "Card type", value: /low interest|low rate/i.test(`${card.badge} ${card.description}`) ? "Low interest" : "Credit card" });
-  if (isPrivilege)
+  if (avionOffer) heroStats.push({ label: "RBC direct offer", value: avionPremium ? "Up to 70,000 pts" : "Up to 55,000 pts", sub: "Apply by Feb 24, 2027" });
+  else if (isPrivilege)
     heroStats.push({ label: "Welcome offer", value: "Varies by channel", sub: "Check before applying" });
   else if (hasWelcome)
     heroStats.push({
@@ -332,7 +336,8 @@ export default async function CardPage({
     value: wbIsExpired ? "Previous offer ended" : "Not currently verified",
     sub: wbIsExpired ? "Check the issuer for a replacement offer" : "Offers can change without notice",
   });
-  if (insurance.length > 0)
+  if (avionPremium && !coverageFile) heroStats.push({ label: "Insurance", value: "Travel & device", sub: "Certificate terms apply" });
+  else if (insurance.length > 0)
     heroStats.push({ label: "Insurance", value: `${insurance.length} coverages`, sub: "Certificate terms apply" });
   else if (details?.insuranceSummary) heroStats.push({ label: "Insurance", value: details.insuranceSummary.label, sub: "Policy terms apply" });
   else if (isPrivilege) heroStats.push({ label: "Insurance", value: "Travel medical", sub: "Age and trip limits apply" });
@@ -644,6 +649,26 @@ export default async function CardPage({
                 <p>The <Link href="/credit-cards/desjardins-cashback-visa">Cash Back Visa</Link> suits lighter grocery spending. It also earns up to 2% on eligible pre-authorized payments. <a href="https://www.desjardins.com/en/credit-cards/cash-back-visa.html">Check Visa rates and limits</a>.</p>
               </section>
             )}
+            {isAvion && (
+              <section className="cardpg-block">
+                <h2 className="cardpg-h2">RBC Avion Visa Infinite vs. Infinite Privilege</h2>
+                <div style={{ overflowX: "auto" }}>
+                  <table style={{ width: "100%", textAlign: "left", borderSpacing: "6px 12px" }}>
+                    <thead><tr><th scope="col">Feature</th><th scope="col">Infinite</th><th scope="col">Privilege</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Annual fee</th><td>$120</td><td>$399</td></tr>
+                      <tr><th scope="row">Additional card</th><td>$50</td><td>$99</td></tr>
+                      <tr><th scope="row">Minimum personal income</th><td>$60,000</td><td>$200,000</td></tr>
+                      <tr><th scope="row">Or household income</th><td>$100,000</td><td>$200,000</td></tr>
+                      <tr><th scope="row">Points per $1 of eligible travel</th><td>1.25</td><td>1.25</td></tr>
+                      <tr><th scope="row">Points per $1 of other eligible spending</th><td>1</td><td>1.25</td></tr>
+                      <tr><th scope="row">Included lounge visits</th><td>None</td><td>6 per membership year</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>At $20,000 in non-travel purchases, Privilege earns 5,000 extra points. At one cent per point for eligible travel, you still need $229 in extra benefits to cover the higher fee. <a href="#detailed-review">See the annual calculation</a>.</p>
+              </section>
+            )}
             {isPrivilege && (
               <article className="cardpg-block">
                 <h2 className="cardpg-h2">Which flights qualify for Maple Leaf Lounge access?</h2>
@@ -679,7 +704,13 @@ export default async function CardPage({
                 <span data-icon="gift"><CardPageIcon name="gift" /></span>
                 <h2 className="cardpg-h2">Welcome bonus</h2>
               </div>
-              {isPrivilege ? (
+              {avionOffer ? (
+                <div className="cardpg-data-note">
+                  <strong>RBC direct offer through February 24, 2027</strong>
+                  <p>Eligible new applicants can earn up to {avionPremium ? "70,000" : "55,000"} Avion points. RBC offers 35,000 on approval and 20,000 more for $5,000 of qualifying purchases in the first six months.{avionPremium && " The remaining 15,000 are a one-time anniversary bonus. Keep the account open and in good standing through the first anniversary."}</p>
+                  <p>Partner offers may differ. Compare <a href={review?.source}>RBC’s direct terms</a> with the terms on your application.</p>
+                </div>
+              ) : isPrivilege ? (
                 <div className="cardpg-data-note">
                   <strong>TD direct offer checked December 16, 2026</strong>
                   <p>TD advertised up to 100,000 Aeroplan points for eligible new accounts. The first purchase earns 20,000 points and $12,000 spent within 180 days earns another 30,000. The remaining 50,000 are a one-time anniversary bonus requiring $24,000 in spending within 12 months and the account to reach its first anniversary.</p>
@@ -862,9 +893,18 @@ export default async function CardPage({
                 <span>Protection included</span>
                 <h2 className="cardpg-h2">Insurance at a glance</h2>
               </div>
-              <p>{insurance.length > 0 ? `${insurance.length} coverage${insurance.length === 1 ? "" : "s"} listed. Key terms are summarized below; full certificate terms apply.` : details?.insuranceSummary ? details.insuranceSummary.description : isPrivilege ? "TD lists travel medical, trip cancellation and trip interruption insurance." : isCostco ? "CIBC lists mobile device insurance, purchase security and extended warranty coverage." : "No included coverage is verified in ClearFin's current catalogue."}{coverageFile ? <>{" "}<Link href={`/coverage/${coverageFile.slug}`}>Check your coverage →</Link></> : null}</p>
+              <p>{avionPremium && !coverageFile ? "RBC includes travel, mobile device and purchase protection. Conditions and exclusions apply." : insurance.length > 0 ? `${insurance.length} coverage${insurance.length === 1 ? "" : "s"} listed. Key terms are summarized below; full certificate terms apply.` : details?.insuranceSummary ? details.insuranceSummary.description : isPrivilege ? "TD lists travel medical, trip cancellation and trip interruption insurance." : isCostco ? "CIBC lists mobile device insurance, purchase security and extended warranty coverage." : "No included coverage is verified in ClearFin's current catalogue."}{coverageFile ? <>{" "}<Link href={`/coverage/${coverageFile.slug}`}>Check your coverage →</Link></> : null}</p>
             </div>
-            {insurance.length > 0 ? (
+            {avionPremium ? (
+              <div className="cardpg-data-note">
+                <h3>Does Avion Privilege cover my phone?</h3>
+                <p>Eligible mobile devices have up to $1,500 in coverage. For an outright purchase, pay the full price with this card, Avion points or both. The mobile device policy starts 121 days after the qualifying purchase. Activate cellular devices with a provider. If financing through a plan, charge every monthly wireless bill to the card for the full plan term.</p>
+                <h3>How long does emergency medical coverage last?</h3>
+                <p>For eligible trips outside your province or territory, the certificate covers the first 31 consecutive days if you are under 65 and the first 7 days if you are 65 or older. Check exclusions for pre-existing conditions and arrange any needed extension before departure.</p>
+                <a href="https://www.rbcroyalbank.com/credit-cards/travel/rbc-avion-visa-infinite-privilege/rbc-visa-avion-infinite-privilege-certificate-of-insurance.pdf">Read RBC’s Privilege insurance certificate (PDF)</a>
+              </div>
+            ) : null}
+            {insurance.length > 0 && (!avionPremium || coverageFile) ? (
               <>
               {coverageShowcase ? (
                 <BenefitShowcase groups={coverageShowcase.groups} cardName={card.name} />
@@ -894,7 +934,7 @@ export default async function CardPage({
                 ) : null}
               </div>
               </>
-            ) : isCostco || isPrivilege || details?.insuranceSummary ? (
+            ) : avionPremium ? null : isCostco || isPrivilege || details?.insuranceSummary ? (
               <div className="cardpg-data-note">
                 <p>Check payment requirements, exclusions and claim deadlines in the insurance certificate before relying on coverage.</p>
                 <a href={review?.source}>Review {details?.insuranceSummary ? card.issuer : isPrivilege ? "TD’s" : "CIBC’s"} insurance information ↗</a>
@@ -911,7 +951,7 @@ export default async function CardPage({
           <article className="cardpg-block" id="redemptions">
             <div className="cardpg-section-head">
               <div><span>Using your rewards</span><h2 className="cardpg-h2">Redemption options</h2></div>
-              <p>{isPrivilege ? <a href={review?.source}>Review TD’s Aeroplan terms</a> : details ? <a href={details.terms}>Read the issuer’s rewards terms (PDF)</a> : "Redemption values and availability may vary by option and can change."}</p>
+              <p>{isAvion ? <a href={review?.source}>Review RBC’s Avion terms</a> : isPrivilege ? <a href={review?.source}>Review TD’s Aeroplan terms</a> : details ? <a href={details.terms}>Read the issuer’s rewards terms (PDF)</a> : "Redemption values and availability may vary by option and can change."}</p>
             </div>
             {redemptions.length > 0 ? (
               <div className="cardpg-redemptions">
@@ -1019,7 +1059,7 @@ export default async function CardPage({
                     </div>
                     <p>{isCostco ? alternative.id === "rogers-world-elite" ? "Compare the 1.5% base rate on eligible Canadian-dollar purchases with CIBC’s 1% in warehouses." : "Check whether your Rogers service qualifies for the higher earn rate." : alternative.badge}</p>
                     <div><small>Annual fee</small><strong>{alternative.annualFee === 0 ? "$0" : feeMoney(alternative.annualFee)}</strong></div>
-                    {!isCostco && (<div><small>Strongest rate</small><strong>{(alternativeBest * 100).toFixed(alternativeBest < .01 ? 2 : 1)}%</strong></div>)}
+                    {!isCostco && !isAvion && (<div><small>Strongest rate</small><strong>{(alternativeBest * 100).toFixed(alternativeBest < .01 ? 2 : 1)}%</strong></div>)}
                     <em>View review →</em>
                   </Link>
                 );
@@ -1034,7 +1074,7 @@ export default async function CardPage({
           links on this page.{" "}
           <Link href="/disclosures">How we make money</Link>.
           {card.sourceUrl ? card.reviewedAt
-            ? <> Card facts were checked against the <a href={card.sourceUrl} target="_blank" rel="noopener noreferrer">issuer&apos;s official source</a>.{!isPrivilege && card.researchNote ? ` ${card.researchNote}` : ""}</>
+            ? <> Card facts were checked against the <a href={card.sourceUrl} target="_blank" rel="noopener noreferrer">issuer&apos;s official source</a>.{!isPrivilege && !isAvion && card.researchNote ? ` ${card.researchNote}` : ""}</>
             : <> Confirm current terms on the <a href={card.sourceUrl} target="_blank" rel="noopener noreferrer">issuer&apos;s official page</a>.</>
           : null}
         </p>

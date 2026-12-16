@@ -26,7 +26,56 @@ type ReviewAnswer = {
 
 const td = "https://www.td.com/ca/en/personal-banking/products/credit-cards/";
 
+const avionUrl = "https://www.rbcroyalbank.com/credit-cards/travel/rbc-avion-visa-infinite";
+const avionTravel = "For eligible travel booked through Avion Rewards, 100 points can cover $1. At that rate, 10,000 points cover $100. Other redemptions can give a different value.";
+
 export const reviewAnswers: Partial<Record<string, ReviewAnswer>> = {
+  "rbc-avion": {
+    title: "RBC Avion Visa Infinite Review | Is the $120 Fee Worth It?",
+    description: "Compare RBC Avion Visa Infinite with Privilege. See what $2,000 a month earns, how travel redemptions work and whether the card makes sense if you rarely fly.",
+    lead: "The RBC Avion Visa Infinite costs $120 a year. It earns 1.25 Avion points per dollar on eligible travel and 1 point per dollar on other eligible purchases. Privilege charges $279 more each year for a higher everyday earn rate and airport perks.",
+    question: "Is RBC Avion Visa Infinite worth it if you rarely travel?",
+    answer: "If you spend $2,000 a month on non-travel purchases, you earn 24,000 points a year before bonuses. At 100 points per dollar of eligible travel, that’s $240, or $120 after the fee. A no-fee card earning 1% cash back on the same purchases would return $240. If you prefer gift cards or merchandise, check how much your points buy before renewing.",
+    source: avionUrl + ".html",
+    related: "/credit-cards/rbc-avion-privilege",
+    linkText: "See how Avion Infinite Privilege lounge visits work",
+    details: {
+      rewardLabel: "Avion points",
+      rewards: ["1.25 points per $1 on eligible travel purchases", "1 point per $1 on other qualifying purchases"],
+      limits: "The extra 25% in points applies to qualifying travel. The examples below exclude welcome offers and partner bonuses.",
+      redemptions: [avionTravel, "For a flight, compare the cash fare with the points required under the Air Travel Redemption Schedule. Include taxes, fees and any amount above the ticket price limit for your route."],
+      terms: avionUrl + ".html",
+      summary: "Start with the trips you already take. A hotel stay or car rental can give you a way to use points even if you rarely fly.",
+      earning: "On $20,000 in everyday purchases and $4,000 in eligible travel, you earn 20,000 plus 5,000 points. At one cent per point for eligible travel, that’s $250, leaving $130 after the fee.",
+      feeComparison: "At that redemption value, both Avion cards earn the same $50 on the $4,000 travel portion. Upgrading adds $50 in points on the other $20,000, leaving $229 of the higher fee to justify with benefits.",
+      audience: "If you already have lounge access or rarely use an airport lounge, the lower annual fee makes Infinite easier to justify than Privilege.",
+      pros: ["Same earn rate as Privilege on eligible travel", "Lower annual fee and income requirement", "Travel redemptions include hotels and car rentals"],
+      cons: ["Only 1 point per dollar on ordinary non-travel purchases", "The annual fee reduces the value of everyday rewards", "Redemption values vary by option"],
+    },
+  },
+  "rbc-avion-privilege": {
+    title: "RBC Avion Visa Infinite Privilege Review | Lounges & Insurance",
+    description: "See how six RBC Avion lounge visits work with guests, when phone insurance applies and whether Privilege is worth $279 more per year than Infinite.",
+    lead: "The RBC Avion Visa Infinite Privilege costs $399 per year and earns 1.25 points per dollar on qualifying purchases. It includes six airport lounge visits per membership year after enrolment in Visa Airport Companion.",
+    question: "Can I bring a guest into the airport lounge with RBC Avion Privilege?",
+    answer: "Yes. At a participating lounge, you and one guest use two of your six complimentary visits. Visit together on the outbound and return trips and you’ll have two visits left. Enrol through Visa Airport Companion before travelling and check which lounges are accessible from your terminal.",
+    source: avionUrl + "-privilege.html",
+    related: "/credit-cards/rbc-avion",
+    linkText: "Compare the $120 RBC Avion Visa Infinite",
+    details: {
+      rewardLabel: "Avion points",
+      rewards: ["1.25 points per $1 on qualifying travel and everyday purchases"],
+      limits: "Privilege earns an extra quarter point per dollar over Infinite on ordinary non-travel purchases. Both earn the same base travel rate.",
+      redemptions: [avionTravel, "If you fly in business or first class, compare the premium airfare redemption option with the cash cost of the same itinerary, including taxes and fees."],
+      terms: avionUrl + "-privilege.html",
+      summary: "With $20,000 of everyday spending and $4,000 of eligible travel, Privilege earns 30,000 points. Infinite earns 25,000. At one cent per point, that difference covers $50 of the $279 annual fee gap.",
+      earning: "At $30 of personal value per lounge visit, all six visits add $180. Together with $50 in extra points, that leaves $49 of the upgrade cost uncovered. Count only visits you would otherwise pay for.",
+      feeComparison: "With that spending mix and no other extra benefits, you would need to value each of six visits at about $38.17 to break even. This comparison excludes introductory bonuses, extra cards and interest.",
+      audience: "Consider Privilege if you meet the income requirement, regularly use participating lounges and can use its other airport benefits. Check your usual terminal before upgrading.",
+      pros: ["Six lounge visits that can be shared with accompanying guests", "Same earn rate across qualifying purchases", "Mobile device and travel coverage subject to certificate terms"],
+      cons: ["$279 more per year than Infinite", "Guests draw from the same lounge allowance", "No additional base points on eligible travel compared with Infinite"],
+    },
+  },
   "mbna-amazon": {
     title: "Amazon.ca Rewards Mastercard Review Canada | Prime vs Non-Prime",
     description: "Is the Amazon credit card worth it in Canada? Compare MBNA rewards on $300 a month with and without Prime, the 5% welcome offer and $20 gift card payouts.",
