@@ -1,0 +1,260 @@
+{
+  "slug": "neo-world-elite",
+  "cardId": "neo-world-elite",
+  "checkedAt": "2026-12-16",
+  "certificate": {
+    "url": "https://www.neofinancial.com/legal/insurance-certificates",
+    "title": "Neo Financial insurance certificates — Neo World Mastercard",
+    "version": "Downloaded December 16, 2026",
+    "insurer": "Chubb Insurance Company of Canada (claims: Crawford & Company)",
+    "quebecUrl": null
+  },
+  "coverages": {
+    "emergency-medical": {
+      "status": "not-included",
+      "refs": "Not included with this card (Neo's insurance page: purchase protection and extended warranty only)"
+    },
+    "trip-cancellation": {
+      "status": "not-included",
+      "refs": "Not included with this card (Neo's insurance page: purchase protection and extended warranty only)"
+    },
+    "trip-interruption": {
+      "status": "not-included",
+      "refs": "Not included with this card (Neo's insurance page: purchase protection and extended warranty only)"
+    },
+    "flight-delay": {
+      "status": "not-included",
+      "refs": "Not included with this card (Neo's insurance page: purchase protection and extended warranty only)"
+    },
+    "baggage-delay": {
+      "status": "not-included",
+      "refs": "Not included with this card (Neo's insurance page: purchase protection and extended warranty only)"
+    },
+    "lost-baggage": {
+      "status": "not-included",
+      "refs": "Not included with this card (Neo's insurance page: purchase protection and extended warranty only)"
+    },
+    "rental-car": {
+      "status": "not-included",
+      "refs": "Not included with this card (Neo's insurance page: purchase protection and extended warranty only)"
+    },
+    "mobile-device": {
+      "status": "not-included",
+      "refs": "Not included with this card (Neo's insurance page: purchase protection and extended warranty only)"
+    },
+    "purchase-protection": {
+      "status": "included",
+      "summary": "Covers most new items against theft or accidental damage for 90 days after purchase, up to $1,000 per occurrence.",
+      "headlineLimit": 1000,
+      "limits": [
+        {
+          "label": "Covered for",
+          "value": "90 days from purchase"
+        },
+        {
+          "label": "Per occurrence",
+          "value": "$1,000"
+        },
+        {
+          "label": "Total per account (all Neo cards)",
+          "value": "$10,000"
+        }
+      ],
+      "whoIsCovered": "The cardmember, including items given as gifts",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the item?",
+          "options": [
+            {
+              "label": "All of it on my Neo World card",
+              "result": "ok"
+            },
+            {
+              "label": "Partly on my Neo World card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 2)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 2)."
+            }
+          ]
+        },
+        {
+          "id": "when",
+          "ask": "When did you buy it?",
+          "options": [
+            {
+              "label": "Within the last 90 days",
+              "result": "ok"
+            },
+            {
+              "label": "More than 90 days ago",
+              "result": "fail",
+              "why": "Coverage ends 90 days after purchase (p. 2)."
+            }
+          ]
+        },
+        {
+          "id": "what-happened",
+          "ask": "What happened?",
+          "options": [
+            {
+              "label": "Stolen, or accidentally damaged",
+              "result": "ok"
+            },
+            {
+              "label": "It went missing and I can't explain how",
+              "result": "fail",
+              "why": "Mysterious disappearance is excluded (pp. 3–5)."
+            },
+            {
+              "label": "It wore out or has a defect",
+              "result": "fail",
+              "why": "Wear and tear and defects are excluded (pp. 3–5)."
+            }
+          ]
+        },
+        {
+          "id": "item",
+          "ask": "What kind of item?",
+          "options": [
+            {
+              "label": "A new personal item",
+              "result": "ok"
+            },
+            {
+              "label": "Used, for business, or a vehicle or vehicle part",
+              "result": "fail",
+              "why": "These items are excluded (pp. 3–5)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Used items",
+        "Business items",
+        "Vehicles and their parts",
+        "Mysterious disappearance",
+        "Wear and tear and defects"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Crawford & Company, claims (toll-free)",
+            "value": "1-888-552-3236"
+          },
+          {
+            "label": "Crawford & Company, local",
+            "value": "+1-416-957-5092"
+          }
+        ],
+        "reportWithin": "Call Crawford & Company within 48 hours of the loss if you can.",
+        "keep": [
+          "Original store receipt",
+          "Card statement",
+          "Police report for theft"
+        ]
+      },
+      "refs": "Purchase Protection and Extended Warranty certificate, pp. 1–8"
+    },
+    "extended-warranty": {
+      "status": "included",
+      "summary": "Adds the original warranty period again, up to 1 extra year to the manufacturer's warranty on most new items paid with the card.",
+      "limits": [
+        {
+          "label": "Extra time",
+          "value": "the original warranty period again, up to 1 extra year"
+        }
+      ],
+      "whoIsCovered": "The cardmember",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the item?",
+          "options": [
+            {
+              "label": "All of it on my Neo World card",
+              "result": "ok"
+            },
+            {
+              "label": "Partly on my Neo World card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 2)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 2)."
+            }
+          ]
+        },
+        {
+          "id": "warranty",
+          "ask": "Does it have a manufacturer's warranty valid in Canada?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No, or only a store or third-party warranty",
+              "result": "fail",
+              "why": "The plan extends an original manufacturer's warranty (p. 2)."
+            }
+          ]
+        },
+        {
+          "id": "expired",
+          "ask": "Has the original warranty ended?",
+          "options": [
+            {
+              "label": "Yes, within the extension period",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "fail",
+              "why": "Claim with the manufacturer first; the extension starts when it ends (p. 2)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Used items",
+        "Business items",
+        "Vehicles and their parts",
+        "Dealer and third-party warranties"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Crawford & Company, claims (toll-free)",
+            "value": "1-888-552-3236"
+          },
+          {
+            "label": "Crawford & Company, local",
+            "value": "+1-416-957-5092"
+          }
+        ],
+        "reportWithin": "Call before any repairs.",
+        "keep": [
+          "Original store receipt",
+          "Card statement",
+          "The manufacturer's warranty"
+        ]
+      },
+      "refs": "Purchase Protection and Extended Warranty certificate, pp. 1–8"
+    },
+    "hotel-burglary": {
+      "status": "not-included",
+      "refs": "Not included with this card (Neo's insurance page: purchase protection and extended warranty only)"
+    },
+    "travel-accident": {
+      "status": "not-included",
+      "refs": "Not included with this card (Neo's insurance page: purchase protection and extended warranty only)"
+    }
+  }
+}
