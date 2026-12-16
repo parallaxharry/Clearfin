@@ -10,10 +10,10 @@ export const revalidate = 300;
 const pageUrl = "https://www.clearfin.ca/best-no-fee-credit-cards-canada";
 const pageTitle = "Best No-Fee Credit Cards in Canada for 2026";
 const pageDescription =
-  "Compare five Canadian credit cards with no annual fee. See when selectable categories beat a flat base rate and how to spot a temporary first-year rebate.";
+  "Compare five cards with no annual fee. See when Tangerine beats SimplyCash on $1,000 a month and how to spot a fee that returns in year two.";
 
 export const metadata: Metadata = {
-  title: "Best No Annual Fee Credit Cards in Canada | 5 picks",
+  title: "Best No-Fee Credit Cards in Canada | 5 Picks With $0 Annual Fee",
   description: pageDescription,
   keywords: [
     "best no annual fee credit cards Canada",
@@ -126,6 +126,14 @@ export default function BestNoFeeCreditCardsCanada() {
           That’s $15.50 versus $12.50 at 1.25% with SimplyCash. If only $300 qualifies for Tangerine’s bonus,
           its return drops to $9.50. This assumes both cards are accepted and excludes promotions.
         </p>
+        <h2>How much spending needs to earn 2%?</h2>
+        <p>
+          In this example, the cards tie when half your spending qualifies for the 2% rate.
+          At $500 in selected categories and $500 elsewhere, Tangerine earns $10 plus $2.50.
+          SimplyCash earns the same $12.50. Above that halfway point, Tangerine pays more.
+          Recalculate if you also earn a higher rate on gas or groceries.
+        </p>
+        <p>For a first card, check <Link href="/best-student-credit-cards-canada">student eligibility and spending limits</Link>. If you collect CT Money, compare the <Link href="/credit-cards/triangle">Canadian Tire Triangle Mastercard</Link> with a card that pays cash.</p>
         <h2>Does a first-year rebate count as no annual fee?</h2>
         <p>
           A <Link href="/blog/first-year-free-credit-cards-canada">first-year rebate</Link> can offset a fee temporarily.

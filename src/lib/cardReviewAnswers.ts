@@ -4,6 +4,7 @@ type ReviewAnswer = {
   lead: string;
   question: string;
   answer: string;
+  application?: { question: string; answer: string; href: string; label: string };
   source: string;
   related: string;
   linkText: string;
@@ -33,21 +34,33 @@ export const reviewAnswers: Partial<Record<string, ReviewAnswer>> = {
     source: td + "travel-rewards/platinum-travel-visa-card",
   },
   "triangle": {
-    title: "Canadian Tire Triangle Mastercard | Rewards and eligibility",
-    description: "See how Canadian Tire’s no-fee Triangle Mastercard earns CT Money on groceries, fuel and store purchases. Compare World Elite before applying online.",
+    title: "Canadian Tire Triangle Mastercard | How to Apply and Earn",
+    description: "See how to apply for the Canadian Tire Bank Triangle Mastercard, what earns $17 in CT Money in a month and when World Elite pays more.",
     lead: "The Triangle Mastercard from Canadian Tire Bank has no annual fee. It earns 4% in Canadian Tire Money on eligible purchases at Canadian Tire and participating partner stores. You redeem CT Money at participating retailers.",
     question: "How much CT Money would I earn in a typical month?",
-    answer: "A $200 eligible pre-tax Canadian Tire purchase earns $8 in CT Money. Add $400 in eligible groceries at 1.5% and 60 litres at a participating Gas+ station at 5¢ per litre. That brings the total to $17. The grocery rate applies to the first $12,000 a year and excludes Costco and Walmart. To apply, select the standard Triangle Mastercard on Canadian Tire Bank’s site. Applicants must be Canadian residents of legal age in their province or territory.",
+    answer: "A $200 eligible pre-tax Canadian Tire purchase earns $8 in CT Money. Add $400 in eligible groceries at 1.5% and 60 litres at a participating Gas+ station at 5¢ per litre. That brings the total to $17. The grocery rate applies to the first $12,000 a year and excludes Costco and Walmart.",
+    application: {
+      question: "How do I apply for the Canadian Tire Triangle Mastercard?",
+      answer: "Choose the standard Triangle Mastercard on Canadian Tire Bank’s comparison page and follow its application link. Check that the form names the standard card. The World Elite version has a separate income requirement. Applicants must be Canadian residents who have reached the age of majority where they live. Approval is up to the bank.",
+      href: "/best-no-fee-credit-cards-canada",
+      label: "Compare cards with no annual fee",
+    },
     source: "https://triangle.canadiantire.ca/mastercard",
     related: "/credit-cards/triangle-world-elite",
     linkText: "Compare World Elite grocery rewards and income requirements",
   },
   "triangle-world-elite": {
-    title: "Triangle World Elite Mastercard | Eligibility and benefits",
-    description: "Check Canadian Tire Bank’s income requirements, online application process, grocery rewards and roadside assistance for the Triangle World Elite Mastercard.",
+    title: "Triangle World Elite Mastercard | Income and How to Apply",
+    description: "Check the $80,000 personal or $150,000 household income requirement, compare grocery rewards and find Canadian Tire Bank’s World Elite application.",
     lead: "Canadian Tire Bank accepts Triangle World Elite Mastercard applications online. You must be a Canadian resident of legal age with at least $80,000 in annual personal income or $150,000 in household income. Approval is subject to a credit assessment.",
     question: "How much more does World Elite earn on groceries?",
     answer: "At $400 a month in eligible groceries, World Elite earns $144 a year in CT Money at 3%. The standard Triangle Mastercard earns $72 at 1.5%. Both grocery rates apply to the first $12,000 a year and exclude Costco and Walmart. Both cards have no annual fee. World Elite also includes a roadside assistance plan, so check coverage before paying for a separate membership.",
+    application: {
+      question: "How do I apply for Triangle World Elite online?",
+      answer: "Select Triangle World Elite Mastercard on Canadian Tire Bank’s comparison page. Check the card name before starting the application. If your personal income is below $80,000, check whether your household meets the $150,000 threshold. Meeting either threshold does not guarantee approval.",
+      href: "/best-grocery-credit-cards-canada",
+      label: "Compare grocery rewards at your usual stores",
+    },
     source: "https://triangle.canadiantire.ca/mastercard",
     related: "/credit-cards/triangle",
     linkText: "Review the standard Canadian Tire Triangle Mastercard",

@@ -10,10 +10,10 @@ export const revalidate = 300;
 const pageUrl = "https://www.clearfin.ca/best-travel-credit-cards-canada";
 const pageTitle = "Best Travel Credit Cards in Canada for 2026";
 const pageDescription =
-  "Compare five Canadian travel rewards cards for Air Canada flights, flexible bookings and foreign purchases. Calculate what a redemption is worth after taxes.";
+  "Compare five travel rewards cards for flights, checked bags and spending abroad. See how the same 25,000 points can save $200 or $350 on a round trip.";
 
 export const metadata: Metadata = {
-  title: "Best Travel Credit Cards in Canada | Flights, FX and fees",
+  title: "Best Travel Credit Cards in Canada | Points and Flight Costs",
   description: pageDescription,
   keywords: [
     "best travel credit cards Canada",
@@ -114,7 +114,7 @@ export default function BestTravelCreditCardsCanada() {
         lastUpdated="December 15, 2026"
       >
         <AffiliateDisclosure rebates />
-        <h2>Which travel rewards card fits your next trip?</h2>
+        <h2>Which travel credit card is best for the way you fly?</h2>
         <p>
           If you regularly pay to check a bag on eligible Air Canada flights, start with <Link href="/credit-cards/td-aeroplan">TD Aeroplan Visa Infinite</Link>.
           If you usually choose the lowest fare across airlines, compare <Link href="/credit-cards/rbc-avion">RBC Avion Visa Infinite</Link>.
@@ -132,6 +132,13 @@ export default function BestTravelCreditCardsCanada() {
           Compare the <Link href="/best-no-fee-credit-cards-canada">no-fee alternatives</Link> if you travel only occasionally.
         </p>
         <p>We grouped these five cards by spending habits and excluded temporary welcome bonuses. Confirm current fees and eligibility with each issuer before applying.</p>
+        <h2>When are travel points worth more than cash back?</h2>
+        <p>
+          Suppose you earn one point per dollar on $20,000 a year. At 1.4 cents per point, those 20,000 points buy $280 of travel.
+          At 0.8 cents, they buy $160. A 1% cash back card returns $200. With equal fees, the break-even value is one cent per point.
+          If the travel card costs $100 more a year, you need 1.5 cents per point to break even before counting perks.
+        </p>
+        <p>Use the fare you would pay, then <Link href="/compare-credit-cards-canada">compare two cards</Link> or check the <Link href="/best-cashback-credit-cards-canada">cash back alternatives</Link>.</p>
         <h2>Five travel cards worth comparing</h2>
         <div className="seo-card-grid">
           {cards.map((card) => (

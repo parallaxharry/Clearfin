@@ -10,10 +10,10 @@ export const revalidate = 300;
 const pageUrl = "https://www.clearfin.ca/best-cashback-credit-cards-canada";
 const pageTitle = "Best Cash Back Credit Cards in Canada for 2026";
 const pageDescription =
-  "Compare five Canadian cash back cards by grocery limits, bill payments and annual fees. See what $800 in groceries earns on BMO and Tangerine Mastercards.";
+  "BMO or Tangerine? At $800 a month in eligible groceries, just $5 a year separates them after fees. Compare five cards for groceries, gas and bills.";
 
 export const metadata: Metadata = {
-  title: "Best Cash Back Credit Cards in Canada | Rates and caps",
+  title: "Best Cash Back Credit Cards in Canada | 5 Cards Compared",
   description: pageDescription,
   keywords: [
     "best cash back credit cards Canada",
@@ -114,7 +114,7 @@ export default function BestCashbackCreditCardsCanada() {
         lastUpdated="December 15, 2026"
       >
         <AffiliateDisclosure rebates />
-        <h2>Which cash back card fits your spending?</h2>
+        <h2>Which cash back credit card is best for groceries, gas or bills?</h2>
         <p>
           For groceries and recurring bills, start with <Link href="/credit-cards/scotia-momentum-infinite">Scotia Momentum Visa Infinite</Link>.
           For groceries and gas, compare <Link href="/credit-cards/cibc-dividend-infinite">CIBC Dividend Visa Infinite</Link>.
@@ -135,6 +135,13 @@ export default function BestCashbackCreditCardsCanada() {
         <p>
           At the same $800 each cycle, the no-fee <Link href="/credit-cards/bmo-cashback">BMO CashBack Mastercard</Link> earns $16.50 per statement, or $198 annually.
           See <Link href="/best-grocery-credit-cards-canada#grocery-study">how uneven grocery spending changes the ranking</Link>.
+        </p>
+        <h2>When does the no-fee Mastercard win?</h2>
+        <p>
+          At $1,000 in eligible groceries per statement cycle, BMO earns $30 and Tangerine earns $20 with groceries selected.
+          Over 12 cycles, BMO keeps $221 after the $139 fee and Tangerine returns $240. Tangerine wins by $19 because
+          each extra grocery dollar above BMO’s $500 cap earns 2% with Tangerine and 1% with BMO.
+          See <Link href="/best-no-fee-credit-cards-canada">other cards with no annual fee</Link> if you spend more outside the bonus categories.
         </p>
         <h2>Is a $120 annual fee worth it for 4% cash back on groceries?</h2>
         <p>
