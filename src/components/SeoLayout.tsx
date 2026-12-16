@@ -18,6 +18,8 @@ interface SeoLayoutProps {
   toc?: boolean;
   /** Plain title instead of the hero panel (no kicker, subtitle or image). Default false. */
   plainHeader?: boolean;
+  /** Show the dark "See which card fits your spending" box at the bottom. Default true. */
+  bottomCta?: boolean;
   children: React.ReactNode;
 }
 
@@ -32,6 +34,7 @@ export default function SeoLayout({
   heroImageAlt,
   toc = true,
   plainHeader = false,
+  bottomCta = true,
   children,
 }: SeoLayoutProps) {
   const heroIsCardArt = heroImage?.startsWith("/cards/");
@@ -138,6 +141,7 @@ export default function SeoLayout({
         </div>
 
         {/* ── Bottom CTA ── */}
+        {bottomCta ? (
         <section className="seo-cta">
           <span className="seo-cta-kicker">Free · No sign-up required</span>
           <h2>See which card fits your spending</h2>
@@ -153,6 +157,7 @@ export default function SeoLayout({
             <span>About 30 seconds</span>
           </div>
         </section>
+        ) : null}
       </main>
 
       {/* ── Footer (shared site-wide) ── */}

@@ -28,6 +28,7 @@ export default async function CoverageIndex() {
       breadcrumb={[{ label: "Home", href: "/" }, { label: "Coverage checker", href: "/coverage" }]}
       toc={false}
       plainHeader
+      bottomCta={false}
       lastUpdated={new Date().toLocaleDateString("en-CA", { day: "numeric", month: "long", year: "numeric" })}
     >
       <CoverageStart
