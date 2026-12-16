@@ -14,6 +14,8 @@ interface SeoLayoutProps {
   eyebrow?: string;
   heroImage?: string | null;
   heroImageAlt?: string;
+  /** Show the "On this page" rail. Default true. */
+  toc?: boolean;
   children: React.ReactNode;
 }
 
@@ -26,6 +28,7 @@ export default function SeoLayout({
   eyebrow = "ClearFin editorial guide",
   heroImage,
   heroImageAlt,
+  toc = true,
   children,
 }: SeoLayoutProps) {
   const heroIsCardArt = heroImage?.startsWith("/cards/");
@@ -116,10 +119,12 @@ export default function SeoLayout({
         </header>
 
         {/* ── Article body with shared on-page navigation ── */}
-        <div className="seo-article-shell">
-          <aside className="seo-toc-rail">
-            <SeoTableOfContents />
-          </aside>
+        <div className={`seo-article-shell${toc ? "" : " no-toc"}`}>
+          {toc ? (
+            <aside className="seo-toc-rail">
+              <SeoTableOfContents />
+            </aside>
+          ) : null}
           <article className="seo-content">{children}</article>
         </div>
 

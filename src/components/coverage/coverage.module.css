@@ -61,10 +61,6 @@ ul.phones a { border: 0; color: #57a6ff; font-size: clamp(18px, 2.2vw, 22px); fo
 .hubYes { background: #eaf3ff; color: #0058b0; }
 .hubNo { background: #fbeeec; color: #a13d35; }
 
-/* Trip planner call-out on the index */
-.planCta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 22px; border: 1px solid #dbe6f3; border-radius: 18px; background: linear-gradient(145deg, #f0f6ff 0%, #fff 60%); color: #152c49; font-size: 16px; font-weight: 600; }
-.planCta a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 11px; background: #0071e3; color: #fff; font-weight: 700; text-decoration: none; box-shadow: 0 10px 26px rgba(0,102,204,.16); }
-.planCta a:hover { background: #0066cc; }
 
 @media (max-width: 640px) {
   .links { columns: 1; }
@@ -86,5 +82,4 @@ ul.phones a { border: 0; color: #57a6ff; font-size: clamp(18px, 2.2vw, 22px); fo
 :global(.seo-page) :global(.seo-content) a.hubItem:hover { border-color: #0071e3; }
 :global(.seo-page) :global(.seo-content) a.hubItem strong { color: #191b18; }
 :global(.seo-page) :global(.seo-content) ul.phones a { border: 0; color: #57a6ff; }
-:global(.seo-page) :global(.seo-content) .planCta a { border: 0; color: #fff; }
 :global(.seo-page) :global(.seo-content) .vReasons li { color: #3f443d; font-size: 15px; }

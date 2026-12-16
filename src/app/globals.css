@@ -8000,6 +8000,7 @@ body {
   align-items:start;
 }
 .seo-toc-rail { min-width:0; }
+.seo-article-shell.no-toc { grid-template-columns:minmax(0,1fr); max-width:880px; }
 .seo-toc {
   position:sticky;
   top:96px;

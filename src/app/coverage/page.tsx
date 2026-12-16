@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import SeoLayout from "@/components/SeoLayout";
-import styles from "@/components/coverage/coverage.module.css";
+import CoverageStart from "@/components/coverage/CoverageStart";
 import { getCard } from "@/lib/cardDetail";
 import { getAllCoverage } from "@/lib/coverageFiles";
 import { SITUATIONS } from "@/lib/coverageModel";
@@ -27,24 +26,14 @@ export default async function CoverageIndex() {
       title="Check your credit card's insurance coverage"
       subtitle="Pick your card and what happened. Answer a few questions to see whether the certificate's conditions appear to be met, who to call and what to keep."
       breadcrumb={[{ label: "Home", href: "/" }, { label: "Coverage checker", href: "/coverage" }]}
+      toc={false}
       lastUpdated={new Date().toLocaleDateString("en-CA", { day: "numeric", month: "long", year: "numeric" })}
     >
-      <p className={styles.planCta}>
-        <span>Planning a trip? See how many days and dollars your card&rsquo;s insurance covers.</span>
-        <Link href="/coverage/trip-planner">Check my trip →</Link>
-      </p>
-      <h2>Pick your card</h2>
-      <ul className={styles.hubList}>
-        {cards.map(({ file, card }) => (
-          <li key={file.slug}><Link href={`/coverage/${file.slug}`} className={styles.hubItem}><strong>{card!.name}</strong></Link></li>
-        ))}
-      </ul>
-      <h2>Or pick what happened</h2>
-      <ul className={styles.hubList}>
-        {situations.map((s) => (
-          <li key={s.slug}><Link href={`/coverage/situation/${s.slug}`} className={styles.hubItem}>{s.name}</Link></li>
-        ))}
-      </ul>
+      <CoverageStart
+        cards={cards.map(({ file, card }) => ({ href: `/coverage/${file.slug}`, label: card!.name, img: card!.img || undefined }))}
+        situations={situations.map((s) => ({ href: `/coverage/situation/${s.slug}`, label: s.name }))}
+        showTrip={files.some((f) => f.trip)}
+      />
       <p>ClearFin reads each card&rsquo;s insurance certificate and links it on every page. The certificate decides coverage.</p>
     </SeoLayout>
   );

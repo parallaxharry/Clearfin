@@ -1,0 +1,48 @@
+/* Coverage checker start: two choice boxes, the chosen list, full-width trip bar. */
+.start { display: grid; gap: 16px; margin: 8px 0 32px; }
+
+.boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.box { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 200px; padding: 28px 20px; border: 1px solid #e1e2dc; border-radius: 22px; background: #fff; color: #191b18; font: inherit; text-align: center; cursor: pointer; box-shadow: 0 18px 48px -30px rgba(23,57,101,.25); transition: border-color .2s, background .2s, transform .25s var(--ease-out), box-shadow .25s; }
+.box:hover { border-color: #0071e3; transform: translateY(-2px); box-shadow: 0 22px 52px -28px rgba(0,102,204,.35); }
+.box:focus-visible { outline: 3px solid #0071e3; outline-offset: 3px; }
+.boxOn { border-color: #0071e3; background: linear-gradient(145deg, #f0f6ff 0%, #fff 70%); box-shadow: 0 0 0 1px #0071e3, 0 22px 52px -28px rgba(0,102,204,.35); }
+.box strong { font-size: clamp(19px, 2vw, 24px); font-weight: 700; letter-spacing: -.03em; }
+.box small { color: #6e736c; font-size: 14px; line-height: 1.4; }
+.icon { display: grid; place-items: center; width: 64px; height: 64px; margin-bottom: 6px; border-radius: 18px; background: #eaf3ff; }
+.icon svg { width: 38px; height: 38px; fill: none; stroke: #0066cc; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+.list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; animation: drop .28s var(--ease-out); }
+.list[hidden] { display: none; }
+.item { display: flex; align-items: center; gap: 12px; min-height: 56px; height: 100%; padding: 12px 16px; border: 1px solid #e1e2dc; border-radius: 14px; background: #fff; color: #191b18; font-size: 15px; font-weight: 600; text-decoration: none; transition: border-color .2s; }
+.item:hover { border-color: #0071e3; }
+.item:focus-visible { outline: 3px solid #0071e3; outline-offset: 2px; }
+.itemArt { position: relative; flex: none; width: 56px; height: 36px; }
+.arrow { margin-left: auto; color: #0066cc; }
+
+.tripBar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 12px 18px 26px; border-radius: 18px; background: #0071e3; color: #fff; text-decoration: none; box-shadow: 0 14px 32px rgba(0,102,204,.22); transition: background .2s, transform .25s var(--ease-out), box-shadow .25s; }
+.tripBar:hover { background: #0066cc; transform: translateY(-2px); box-shadow: 0 18px 38px rgba(0,102,204,.3); }
+.tripBar:focus-visible { outline: 3px solid #152c49; outline-offset: 3px; }
+.tripBar strong { display: block; font-size: 18px; font-weight: 800; letter-spacing: -.02em; }
+.tripBar small { display: block; margin-top: 2px; color: rgba(255,255,255,.85); font-size: 14px; }
+.tripArrow { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 11px; background: rgba(255,255,255,.22); font-size: 18px; }
+
+/* Inside SeoLayout articles, .seo-page .seo-content restyles a / ul / li */
+:global(.seo-page) :global(.seo-content) ul.list { margin: 0; padding: 0; }
+:global(.seo-page) :global(.seo-content) ul.list > li { margin: 0; padding: 0; font-size: inherit; }
+:global(.seo-page) :global(.seo-content) a.item { border: 1px solid #e1e2dc; color: #191b18; }
+:global(.seo-page) :global(.seo-content) a.item:hover { border-color: #0071e3; }
+:global(.seo-page) :global(.seo-content) a.tripBar { border: 0; color: #fff; }
+
+@keyframes drop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (max-width: 560px) {
+  .boxes { gap: 10px; }
+  .box { min-height: 160px; padding: 20px 12px; border-radius: 18px; }
+  .icon { width: 52px; height: 52px; }
+  .icon svg { width: 30px; height: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .list { animation: none; }
+  .box, .tripBar { transition: none; }
+  .box:hover, .tripBar:hover { transform: none; }
+}
+:global(.seo-page) :global(.seo-content) a.tripBar strong { color: #fff; }
