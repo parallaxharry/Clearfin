@@ -58,14 +58,14 @@ export default function CoverageStart({ cards, situations, showTrip }: { cards: 
     <div className={styles.start}>
       <div className={styles.boxes}>
         {box("card", "Pick your card", "See every coverage on it", <CardIcon />)}
-        {box("situation", "Pick what happened", "Delay, lost bag, medical, phone…", <TripIcon />)}
+        {box("situation", "What went wrong", "Delay, lost bag, medical, phone…", <TripIcon />)}
       </div>
 
       <List items={cards} id="start-card" hidden={open !== "card"} label="Cards" />
-      <List items={situations} id="start-situation" hidden={open !== "situation"} label="What happened" />
+      <List items={situations} id="start-situation" hidden={open !== "situation"} label="What went wrong" />
       <noscript>
         <List items={cards} id="start-card-nojs" hidden={false} label="Cards" />
-        <List items={situations} id="start-situation-nojs" hidden={false} label="What happened" />
+        <List items={situations} id="start-situation-nojs" hidden={false} label="What went wrong" />
       </noscript>
 
       {showTrip ? (
