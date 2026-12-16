@@ -1,0 +1,483 @@
+{
+  "slug": "cibc-aeroplan-student",
+  "cardId": "cibc-aeroplan-student",
+  "checkedAt": "2026-12-16",
+  "certificate": {
+    "url": "https://www.cibc.com/content/dam/cibc-public-assets/personal-banking/credit-cards/agreements-and-insurance/aeroplan-visa-insurance-en.pdf",
+    "title": "Certificates of Insurance — CIBC Aeroplan Visa (for students)",
+    "version": "Effective July 1, 2025",
+    "insurer": "Belair Insurance Company Inc.",
+    "quebecUrl": null
+  },
+  "coverages": {
+    "emergency-medical": {
+      "status": "not-included",
+      "refs": "Not in this card's certificates of insurance (table of contents, p. 1)"
+    },
+    "trip-cancellation": {
+      "status": "not-included",
+      "refs": "Not in this card's certificates of insurance (table of contents, p. 1)"
+    },
+    "trip-interruption": {
+      "status": "not-included",
+      "refs": "Not in this card's certificates of insurance (table of contents, p. 1)"
+    },
+    "flight-delay": {
+      "status": "not-included",
+      "refs": "Not in this card's certificates of insurance (table of contents, p. 1)"
+    },
+    "baggage-delay": {
+      "status": "not-included",
+      "refs": "Not in this card's certificates of insurance (table of contents, p. 1)"
+    },
+    "lost-baggage": {
+      "status": "not-included",
+      "refs": "Not in this card's certificates of insurance (table of contents, p. 1)"
+    },
+    "rental-car": {
+      "status": "included",
+      "summary": "Covers theft of and damage to a rental car with an MSRP up to $85,000, rented for 48 days or less, when you pay with the card and decline the agency's collision damage waiver.",
+      "headlineLimit": 85000,
+      "limits": [
+        {
+          "label": "Vehicle value",
+          "value": "MSRP up to $85,000"
+        },
+        {
+          "label": "Longest rental",
+          "value": "48 consecutive days"
+        }
+      ],
+      "whoIsCovered": "The cardmember and drivers allowed under the rental agreement",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the rental?",
+          "options": [
+            {
+              "label": "All of it on my CIBC Aeroplan Visa card",
+              "result": "ok"
+            },
+            {
+              "label": "Aeroplan points, with any balance on my CIBC Aeroplan Visa card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Scene+)",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Aeroplan points (p. 6)."
+            },
+            {
+              "label": "Partly on my CIBC Aeroplan Visa card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Aeroplan points (p. 6)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Aeroplan points (p. 6)."
+            }
+          ]
+        },
+        {
+          "id": "cdw",
+          "ask": "Did you decline the rental agency's collision or loss damage waiver?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No, I bought it",
+              "result": "fail",
+              "why": "You must decline the agency's CDW/LDW (pp. 3–9)."
+            }
+          ]
+        },
+        {
+          "id": "vehicle",
+          "ask": "What kind of vehicle?",
+          "options": [
+            {
+              "label": "A regular car, SUV or minivan",
+              "result": "ok"
+            },
+            {
+              "label": "A pickup, cargo van, motorcycle, RV, exotic car or anything over $85,000 MSRP",
+              "result": "fail",
+              "why": "These vehicles are excluded (pp. 3–9)."
+            }
+          ]
+        },
+        {
+          "id": "days",
+          "ask": "How long is the rental?",
+          "options": [
+            {
+              "label": "48 days or fewer",
+              "result": "ok"
+            },
+            {
+              "label": "More than 48 days",
+              "result": "fail",
+              "why": "Rentals longer than 48 days aren't covered (p. 2 (summary))."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Trucks, vans, exotic and high-value vehicles",
+        "Rentals over 48 days",
+        "Injury and damage to others",
+        "Driving against the rental contract"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-363-3338"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-403-3338"
+          }
+        ],
+        "reportWithin": "Call the insurer as soon as possible after the loss.",
+        "keep": [
+          "Rental agreement and final bill",
+          "Card statement",
+          "Damage report and repair estimate",
+          "Police report for theft"
+        ]
+      },
+      "refs": "Car Rental Collision/Loss Damage Insurance Certificate, pp. 3–9"
+    },
+    "mobile-device": {
+      "status": "not-included",
+      "refs": "Not in this card's certificates of insurance (table of contents, p. 1)"
+    },
+    "purchase-protection": {
+      "status": "included",
+      "summary": "Covers most new items against theft or accidental damage for 90 days after purchase, up to $60,000 total per cardholder (all cibc cards).",
+      "headlineLimit": 60000,
+      "limits": [
+        {
+          "label": "Covered for",
+          "value": "90 days from purchase"
+        },
+        {
+          "label": "Total per cardholder (all CIBC cards)",
+          "value": "$60,000"
+        }
+      ],
+      "whoIsCovered": "The cardmember, including items given as gifts",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the item?",
+          "options": [
+            {
+              "label": "All or part of it on my CIBC Aeroplan Visa card",
+              "result": "ok"
+            },
+            {
+              "label": "Aeroplan points, with any taxes on my CIBC Aeroplan Visa card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Scene+)",
+              "result": "fail",
+              "why": "At least part of the cost must be charged to the card or paid with Aeroplan points (p. 14)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "At least part of the cost must be charged to the card or paid with Aeroplan points (p. 14)."
+            }
+          ]
+        },
+        {
+          "id": "when",
+          "ask": "When did you buy it?",
+          "options": [
+            {
+              "label": "Within the last 90 days",
+              "result": "ok"
+            },
+            {
+              "label": "More than 90 days ago",
+              "result": "fail",
+              "why": "Coverage ends 90 days after purchase (p. 2 (summary))."
+            }
+          ]
+        },
+        {
+          "id": "what-happened",
+          "ask": "What happened?",
+          "options": [
+            {
+              "label": "Stolen, or accidentally damaged",
+              "result": "ok"
+            },
+            {
+              "label": "It went missing and I can't explain how",
+              "result": "fail",
+              "why": "Mysterious disappearance is excluded (pp. 14–18)."
+            },
+            {
+              "label": "It wore out or has a defect",
+              "result": "fail",
+              "why": "Wear and tear and defects are excluded (pp. 14–18)."
+            }
+          ]
+        },
+        {
+          "id": "item",
+          "ask": "What kind of item?",
+          "options": [
+            {
+              "label": "A new personal item",
+              "result": "ok"
+            },
+            {
+              "label": "Used, for business, or a vehicle or vehicle part",
+              "result": "fail",
+              "why": "These items are excluded (pp. 14–18)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Used items",
+        "Business items",
+        "Vehicles and their parts",
+        "Mysterious disappearance",
+        "Wear and tear and defects"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-363-3338"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-403-3338"
+          }
+        ],
+        "reportWithin": "Call within 90 days of the loss.",
+        "keep": [
+          "Original store receipt",
+          "Card statement",
+          "Police report for theft"
+        ]
+      },
+      "refs": "Purchase Security & Extended Protection Insurance Certificate, pp. 14–18"
+    },
+    "extended-warranty": {
+      "status": "included",
+      "summary": "Adds the original warranty period again, up to 1 extra year to the manufacturer's warranty on most new items paid with the card.",
+      "limits": [
+        {
+          "label": "Extra time",
+          "value": "the original warranty period again, up to 1 extra year"
+        }
+      ],
+      "whoIsCovered": "The cardmember",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the item?",
+          "options": [
+            {
+              "label": "All or part of it on my CIBC Aeroplan Visa card",
+              "result": "ok"
+            },
+            {
+              "label": "Aeroplan points, with any taxes on my CIBC Aeroplan Visa card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Scene+)",
+              "result": "fail",
+              "why": "At least part of the cost must be charged to the card or paid with Aeroplan points (p. 14)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "At least part of the cost must be charged to the card or paid with Aeroplan points (p. 14)."
+            }
+          ]
+        },
+        {
+          "id": "warranty",
+          "ask": "Does it have a manufacturer's warranty valid in Canada?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No, or only a store or third-party warranty",
+              "result": "fail",
+              "why": "The plan extends an original manufacturer's warranty (p. 2 (summary))."
+            }
+          ]
+        },
+        {
+          "id": "expired",
+          "ask": "Has the original warranty ended?",
+          "options": [
+            {
+              "label": "Yes, within the extension period",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "fail",
+              "why": "Claim with the manufacturer first; the extension starts when it ends (p. 2 (summary))."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Used items",
+        "Business items",
+        "Vehicles and their parts",
+        "Dealer and third-party warranties"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-363-3338"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-403-3338"
+          }
+        ],
+        "reportWithin": "Call before any repairs.",
+        "keep": [
+          "Original store receipt",
+          "Card statement",
+          "The manufacturer's warranty"
+        ]
+      },
+      "refs": "Purchase Security & Extended Protection Insurance Certificate, pp. 14–18"
+    },
+    "hotel-burglary": {
+      "status": "not-included",
+      "refs": "Not in this card's certificates of insurance (table of contents, p. 1)"
+    },
+    "travel-accident": {
+      "status": "included",
+      "summary": "Up to $100,000 for accidental death or dismemberment while travelling on a plane, train, bus or ship whose fare was charged to the card.",
+      "headlineLimit": 100000,
+      "limits": [
+        {
+          "label": "Accidental death",
+          "value": "$100,000"
+        }
+      ],
+      "whoIsCovered": "Cardmember, spouse and dependent children",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the ticket?",
+          "options": [
+            {
+              "label": "All of it on my CIBC Aeroplan Visa card, or with Aeroplan points",
+              "result": "ok"
+            },
+            {
+              "label": "At least 75% on my CIBC Aeroplan Visa card or Aeroplan points, the rest another way",
+              "result": "ok"
+            },
+            {
+              "label": "Less than 75% on my CIBC Aeroplan Visa card",
+              "result": "fail",
+              "why": "At least 75% of the cost must be charged to the card and/or paid with Aeroplan points (p. 10)."
+            },
+            {
+              "label": "Points from another program (e.g. Scene+)",
+              "result": "fail",
+              "why": "At least 75% of the cost must be charged to the card and/or paid with Aeroplan points (p. 10)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "At least 75% of the cost must be charged to the card and/or paid with Aeroplan points (p. 10)."
+            }
+          ]
+        },
+        {
+          "id": "how",
+          "ask": "Where did the accident happen?",
+          "options": [
+            {
+              "label": "On the plane, train, bus or ship",
+              "result": "ok"
+            },
+            {
+              "label": "Somewhere else on the trip",
+              "result": "check",
+              "why": "Coverage is for accidents while riding the common carrier (Common Carrier Accident Insurance Certificate, pp. 9–14)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Illness or disease",
+        "Self-inflicted injury",
+        "War"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-363-3338"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-403-3338"
+          }
+        ],
+        "reportWithin": "Notify the insurer within 90 days if possible.",
+        "keep": [
+          "The ticket",
+          "Card statement showing the fare",
+          "Written proof of the loss"
+        ]
+      },
+      "refs": "Common Carrier Accident Insurance Certificate, pp. 9–14"
+    }
+  },
+  "trip": {
+    "medical": null,
+    "cancellation": null,
+    "interruption": null,
+    "familyOnly": true,
+    "otherTravel": {
+      "rental-car": {
+        "payment": {
+          "card": "full",
+          "ownPoints": "covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 6"
+      },
+      "travel-accident": {
+        "payment": {
+          "card": {
+            "minShare": 0.75
+          },
+          "ownPoints": "covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 10"
+      }
+    },
+    "refs": "CIBC Aeroplan Visa (for students)"
+  }
+}

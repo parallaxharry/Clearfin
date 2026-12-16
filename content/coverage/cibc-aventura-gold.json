@@ -1,0 +1,1121 @@
+{
+  "slug": "cibc-aventura-gold",
+  "cardId": "cibc-aventura-gold",
+  "checkedAt": "2026-12-16",
+  "certificate": {
+    "url": "https://www.cibc.com/content/dam/personal_banking/credit_cards/agreements_and_insurance/aventura-gold-certificate-en.pdf",
+    "title": "Certificates of Insurance — CIBC Aventura Gold Visa",
+    "version": "Effective July 1, 2025",
+    "insurer": "Belair Insurance Company Inc.",
+    "quebecUrl": null
+  },
+  "coverages": {
+    "emergency-medical": {
+      "status": "included",
+      "summary": "Up to $5,000,000 per person for emergency medical costs during the first 15 days of a trip outside your province if you're 64 or under. Not covered from age 65. You don't need to have paid for the trip with the card.",
+      "headlineLimit": 5000000,
+      "limits": [
+        {
+          "label": "Per person",
+          "value": "$5,000,000"
+        },
+        {
+          "label": "Days covered, age 64 or under",
+          "value": "First 15 days of each trip"
+        },
+        {
+          "label": "Days covered, age 65 or older",
+          "value": "Not covered"
+        }
+      ],
+      "whoIsCovered": "Cardholder, spouse and dependent children, with a provincial health plan",
+      "questions": [
+        {
+          "id": "age-day",
+          "ask": "How old were you when you left your province, and how many days into the trip are you (counting the day you left)?",
+          "options": [
+            {
+              "label": "Age 64 or under, within the first 15 days",
+              "result": "ok"
+            },
+            {
+              "label": "Age 64 or under, past day 15",
+              "result": "fail",
+              "why": "Coverage ends after the first 15 days for this age (p. 2 (summary of benefits))."
+            },
+            {
+              "label": "Age 65 or older",
+              "result": "fail",
+              "why": "Travellers 65 and older aren't covered (p. 2 (summary of benefits))."
+            }
+          ]
+        },
+        {
+          "id": "health-plan",
+          "ask": "Do you have a valid provincial or territorial health plan?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "fail",
+              "why": "Coverage requires a government health insurance plan (p. 2 (summary of benefits))."
+            }
+          ]
+        },
+        {
+          "id": "preexisting",
+          "ask": "Was the condition unstable at any time in the 90 days before you left?",
+          "options": [
+            {
+              "label": "No, it's a new illness or injury, or the condition was stable",
+              "result": "ok"
+            },
+            {
+              "label": "Yes",
+              "result": "fail",
+              "why": "Conditions that weren't stable in that period are excluded (p. 7)."
+            },
+            {
+              "label": "Not sure",
+              "result": "check",
+              "why": "The certificate's definition of stable decides this (p. 7). Call the assistance line before treatment."
+            }
+          ]
+        },
+        {
+          "id": "called",
+          "ask": "Have you called the assistance line before getting treatment?",
+          "options": [
+            {
+              "label": "Yes, or I'm calling now",
+              "result": "ok"
+            },
+            {
+              "label": "No, I was already treated without calling",
+              "result": "check",
+              "why": "Without calling Global Excel before treatment, the treatment may not be covered (p. 3) (p. 3). Call as soon as you can."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Pre-existing conditions that weren't stable before the trip",
+        "Non-emergency or elective treatment",
+        "Pregnancy close to the due date",
+        "Injury while impaired by drugs or alcohol",
+        "Risky sports and activities"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-363-3338"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-403-3338"
+          }
+        ],
+        "reportWithin": "Call the assistance line before treatment. File the claim within 90 days of getting home.",
+        "keep": [
+          "Original itemized medical bills and receipts",
+          "Proof of departure and return dates",
+          "A copy of your provincial health card",
+          "Details of any other insurance"
+        ]
+      },
+      "refs": "Out-of-Province Emergency Travel Medical Insurance Certificate, pp. 3–12"
+    },
+    "trip-cancellation": {
+      "status": "not-included",
+      "refs": "Not in this card's certificates of insurance (table of contents, p. 1)"
+    },
+    "trip-interruption": {
+      "status": "not-included",
+      "refs": "Not in this card's certificates of insurance (table of contents, p. 1)"
+    },
+    "flight-delay": {
+      "status": "included",
+      "summary": "Up to $500 per delay, everyone combined for hotel, meals and essentials when your flight is delayed 4 hours or more.",
+      "headlineLimit": 500,
+      "limits": [
+        {
+          "label": "Per delay, everyone combined",
+          "value": "$500"
+        },
+        {
+          "label": "Delay needed",
+          "value": "4 hours or more"
+        }
+      ],
+      "waitingPeriod": "4 hours",
+      "whoIsCovered": "Cardholder, spouse and dependent children",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the flight?",
+          "options": [
+            {
+              "label": "All of it on my CIBC Aventura Gold card, or with Aventura points",
+              "result": "ok"
+            },
+            {
+              "label": "At least 75% on my CIBC Aventura Gold card or Aventura points, the rest another way",
+              "result": "ok"
+            },
+            {
+              "label": "Less than 75% on my CIBC Aventura Gold card",
+              "result": "fail",
+              "why": "At least 75% of the cost must be charged to the card and/or paid with Aventura points (p. 23)."
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "At least 75% of the cost must be charged to the card and/or paid with Aventura points (p. 23)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "At least 75% of the cost must be charged to the card and/or paid with Aventura points (p. 23)."
+            }
+          ]
+        },
+        {
+          "id": "delay",
+          "ask": "How long is the delay?",
+          "options": [
+            {
+              "label": "4 hours or more",
+              "result": "ok"
+            },
+            {
+              "label": "Less than 4 hours",
+              "result": "fail",
+              "why": "The delay must be 4 hours or more (p. 23)."
+            }
+          ]
+        },
+        {
+          "id": "spent",
+          "ask": "What did you spend on?",
+          "options": [
+            {
+              "label": "Hotel, meals, or essentials",
+              "result": "ok"
+            },
+            {
+              "label": "Something else, like a new flight",
+              "result": "check",
+              "why": "Only reasonable hotel, meal and sundry costs are paid back (p. 23)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Delays you knew about before leaving",
+        "Costs the airline paid back",
+        "Replacement flights"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-363-3338"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-403-3338"
+          }
+        ],
+        "reportWithin": "File within 90 days of the delay.",
+        "keep": [
+          "Ticket and card statement",
+          "The airline's written confirmation of the delay",
+          "Itemized receipts"
+        ]
+      },
+      "refs": "Flight Delay and Baggage Insurance Certificate, pp. 23–28"
+    },
+    "baggage-delay": {
+      "status": "included",
+      "summary": "Up to $500 per person for essential clothing and toiletries when your checked bag is more than 6 hours late.",
+      "headlineLimit": 500,
+      "limits": [
+        {
+          "label": "Per person",
+          "value": "$500"
+        },
+        {
+          "label": "Everyone combined, per delay",
+          "value": "$1,000"
+        },
+        {
+          "label": "Delay needed",
+          "value": "More than 6 hours"
+        }
+      ],
+      "waitingPeriod": "6 hours",
+      "whoIsCovered": "Cardholder, spouse and dependent children",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the fare?",
+          "options": [
+            {
+              "label": "All of it on my CIBC Aventura Gold card, or with Aventura points",
+              "result": "ok"
+            },
+            {
+              "label": "At least 75% on my CIBC Aventura Gold card or Aventura points, the rest another way",
+              "result": "ok"
+            },
+            {
+              "label": "Less than 75% on my CIBC Aventura Gold card",
+              "result": "fail",
+              "why": "At least 75% of the cost must be charged to the card and/or paid with Aventura points (p. 23)."
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "At least 75% of the cost must be charged to the card and/or paid with Aventura points (p. 23)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "At least 75% of the cost must be charged to the card and/or paid with Aventura points (p. 23)."
+            }
+          ]
+        },
+        {
+          "id": "late",
+          "ask": "How late is the bag?",
+          "options": [
+            {
+              "label": "More than 6 hours after I landed",
+              "result": "ok"
+            },
+            {
+              "label": "Less than 6 hours",
+              "result": "fail",
+              "why": "The bag must be more than 6 hours late (p. 25)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Items bought after the bag came back",
+        "Carry-on bags",
+        "Cash, tickets and documents"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-363-3338"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-403-3338"
+          }
+        ],
+        "reportWithin": "File within 90 days.",
+        "keep": [
+          "Ticket and card statement",
+          "The airline's written statement of the delay",
+          "Itemized receipts"
+        ]
+      },
+      "refs": "Flight Delay and Baggage Insurance Certificate, pp. 23–28"
+    },
+    "lost-baggage": {
+      "status": "included",
+      "summary": "Up to $500 per person when the airline or other carrier loses your bags for good or they're stolen in transit.",
+      "headlineLimit": 500,
+      "limits": [
+        {
+          "label": "Per person",
+          "value": "$500"
+        },
+        {
+          "label": "Everyone combined, per occurrence",
+          "value": "$1,000"
+        }
+      ],
+      "whoIsCovered": "Cardholder, spouse and dependent children",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the fare?",
+          "options": [
+            {
+              "label": "All of it on my CIBC Aventura Gold card, or with Aventura points",
+              "result": "ok"
+            },
+            {
+              "label": "At least 75% on my CIBC Aventura Gold card or Aventura points, the rest another way",
+              "result": "ok"
+            },
+            {
+              "label": "Less than 75% on my CIBC Aventura Gold card",
+              "result": "fail",
+              "why": "At least 75% of the cost must be charged to the card and/or paid with Aventura points (p. 23)."
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "At least 75% of the cost must be charged to the card and/or paid with Aventura points (p. 23)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "At least 75% of the cost must be charged to the card and/or paid with Aventura points (p. 23)."
+            }
+          ]
+        },
+        {
+          "id": "what",
+          "ask": "What was lost?",
+          "options": [
+            {
+              "label": "Clothing and ordinary personal items",
+              "result": "ok"
+            },
+            {
+              "label": "Something on the excluded list: cash, tickets and documents, eyeglasses and contact lenses",
+              "result": "check",
+              "why": "Some items are excluded or capped (pp. 23–28)."
+            }
+          ]
+        },
+        {
+          "id": "carrier",
+          "ask": "Have you filed a claim with the carrier?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "Not yet",
+              "result": "check",
+              "why": "This coverage pays after the carrier's own payment. File with the carrier first."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Cash, tickets and documents",
+        "Eyeglasses and contact lenses"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-363-3338"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-403-3338"
+          }
+        ],
+        "reportWithin": "File within 90 days.",
+        "keep": [
+          "Ticket and baggage tag",
+          "Card statement",
+          "The carrier's report and payout",
+          "List of items and values"
+        ]
+      },
+      "refs": "Flight Delay and Baggage Insurance Certificate, pp. 23–28"
+    },
+    "rental-car": {
+      "status": "included",
+      "summary": "Covers theft of and damage to a rental car with an MSRP up to $85,000, rented for 48 days or less, when you pay with the card and decline the agency's collision damage waiver.",
+      "headlineLimit": 85000,
+      "limits": [
+        {
+          "label": "Vehicle value",
+          "value": "MSRP up to $85,000"
+        },
+        {
+          "label": "Longest rental",
+          "value": "48 consecutive days"
+        }
+      ],
+      "whoIsCovered": "The cardmember and drivers allowed under the rental agreement",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the rental?",
+          "options": [
+            {
+              "label": "All of it on my CIBC Aventura Gold card",
+              "result": "ok"
+            },
+            {
+              "label": "Aventura points, with any balance on my CIBC Aventura Gold card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Aventura points (p. 16)."
+            },
+            {
+              "label": "Partly on my CIBC Aventura Gold card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Aventura points (p. 16)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Aventura points (p. 16)."
+            }
+          ]
+        },
+        {
+          "id": "cdw",
+          "ask": "Did you decline the rental agency's collision or loss damage waiver?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No, I bought it",
+              "result": "fail",
+              "why": "You must decline the agency's CDW/LDW (pp. 12–18)."
+            }
+          ]
+        },
+        {
+          "id": "vehicle",
+          "ask": "What kind of vehicle?",
+          "options": [
+            {
+              "label": "A regular car, SUV or minivan",
+              "result": "ok"
+            },
+            {
+              "label": "A pickup, cargo van, motorcycle, RV, exotic car or anything over $85,000 MSRP",
+              "result": "fail",
+              "why": "These vehicles are excluded (pp. 12–18)."
+            }
+          ]
+        },
+        {
+          "id": "days",
+          "ask": "How long is the rental?",
+          "options": [
+            {
+              "label": "48 days or fewer",
+              "result": "ok"
+            },
+            {
+              "label": "More than 48 days",
+              "result": "fail",
+              "why": "Rentals longer than 48 days aren't covered (p. 2 (summary))."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Trucks, vans, exotic and high-value vehicles",
+        "Rentals over 48 days",
+        "Injury and damage to others",
+        "Driving against the rental contract"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-363-3338"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-403-3338"
+          }
+        ],
+        "reportWithin": "Call the insurer as soon as possible after the loss.",
+        "keep": [
+          "Rental agreement and final bill",
+          "Card statement",
+          "Damage report and repair estimate",
+          "Police report for theft"
+        ]
+      },
+      "refs": "Car Rental Collision/Loss Damage Insurance Certificate, pp. 12–18"
+    },
+    "mobile-device": {
+      "status": "included",
+      "summary": "Up to $1,000 if your phone or tablet is lost, stolen or accidentally damaged, when it was paid for with the card.",
+      "headlineLimit": 1000,
+      "limits": [
+        {
+          "label": "Per claim",
+          "value": "$1,000"
+        }
+      ],
+      "whoIsCovered": "The cardmember",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the phone?",
+          "options": [
+            {
+              "label": "All of it on my CIBC Aventura Gold card",
+              "result": "ok"
+            },
+            {
+              "label": "Aventura points, with any balance on my CIBC Aventura Gold card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Aventura points (p. 35)."
+            },
+            {
+              "label": "Partly on my CIBC Aventura Gold card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Aventura points (p. 35)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Aventura points (p. 35)."
+            }
+          ]
+        },
+        {
+          "id": "c0",
+          "ask": "Have you made a phone claim on any CIBC card in the last 12 months?",
+          "options": [
+            {
+              "label": "No",
+              "result": "ok"
+            },
+            {
+              "label": "Yes",
+              "result": "fail",
+              "why": "The limit is 1 claim in 12 months and 2 in 48 months across all CIBC cards (p. 36)."
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "ask": "Did you report a loss or theft to your wireless provider within 48 hours?",
+          "options": [
+            {
+              "label": "Yes, or it was damaged",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "fail",
+              "why": "Lost or stolen devices must be reported to the provider within 48 hours (pp. 33–39)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Devices bought for business",
+        "Cosmetic damage",
+        "Mysterious disappearance"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-363-3338"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-403-3338"
+          }
+        ],
+        "reportWithin": "File within the certificate's deadline (usually 90 days).",
+        "keep": [
+          "Receipt for the device",
+          "Card statement",
+          "Police report for theft",
+          "Repair estimate"
+        ]
+      },
+      "refs": "Mobile Device Insurance Certificate, pp. 33–39"
+    },
+    "purchase-protection": {
+      "status": "included",
+      "summary": "Covers most new items against theft or accidental damage for 90 days after purchase, up to $60,000 total per cardholder (all cibc cards).",
+      "headlineLimit": 60000,
+      "limits": [
+        {
+          "label": "Covered for",
+          "value": "90 days from purchase"
+        },
+        {
+          "label": "Total per cardholder (all CIBC cards)",
+          "value": "$60,000"
+        }
+      ],
+      "whoIsCovered": "The cardmember, including items given as gifts",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the item?",
+          "options": [
+            {
+              "label": "All or part of it on my CIBC Aventura Gold card",
+              "result": "ok"
+            },
+            {
+              "label": "Aventura points, with any taxes on my CIBC Aventura Gold card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "At least part of the cost must be charged to the card or paid with Aventura points (p. 29)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "At least part of the cost must be charged to the card or paid with Aventura points (p. 29)."
+            }
+          ]
+        },
+        {
+          "id": "when",
+          "ask": "When did you buy it?",
+          "options": [
+            {
+              "label": "Within the last 90 days",
+              "result": "ok"
+            },
+            {
+              "label": "More than 90 days ago",
+              "result": "fail",
+              "why": "Coverage ends 90 days after purchase (p. 2 (summary))."
+            }
+          ]
+        },
+        {
+          "id": "what-happened",
+          "ask": "What happened?",
+          "options": [
+            {
+              "label": "Stolen, or accidentally damaged",
+              "result": "ok"
+            },
+            {
+              "label": "It went missing and I can't explain how",
+              "result": "fail",
+              "why": "Mysterious disappearance is excluded (pp. 28–33)."
+            },
+            {
+              "label": "It wore out or has a defect",
+              "result": "fail",
+              "why": "Wear and tear and defects are excluded (pp. 28–33)."
+            }
+          ]
+        },
+        {
+          "id": "item",
+          "ask": "What kind of item?",
+          "options": [
+            {
+              "label": "A new personal item",
+              "result": "ok"
+            },
+            {
+              "label": "Used, for business, or a vehicle or vehicle part",
+              "result": "fail",
+              "why": "These items are excluded (pp. 28–33)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Used items",
+        "Business items",
+        "Vehicles and their parts",
+        "Mysterious disappearance",
+        "Wear and tear and defects"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-363-3338"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-403-3338"
+          }
+        ],
+        "reportWithin": "Call within 90 days of the loss.",
+        "keep": [
+          "Original store receipt",
+          "Card statement",
+          "Police report for theft"
+        ]
+      },
+      "refs": "Purchase Security & Extended Protection Insurance Certificate, pp. 28–33"
+    },
+    "extended-warranty": {
+      "status": "included",
+      "summary": "Adds the original warranty period again, up to 1 extra year to the manufacturer's warranty on most new items paid with the card.",
+      "limits": [
+        {
+          "label": "Extra time",
+          "value": "the original warranty period again, up to 1 extra year"
+        }
+      ],
+      "whoIsCovered": "The cardmember",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the item?",
+          "options": [
+            {
+              "label": "All or part of it on my CIBC Aventura Gold card",
+              "result": "ok"
+            },
+            {
+              "label": "Aventura points, with any taxes on my CIBC Aventura Gold card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "At least part of the cost must be charged to the card or paid with Aventura points (p. 29)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "At least part of the cost must be charged to the card or paid with Aventura points (p. 29)."
+            }
+          ]
+        },
+        {
+          "id": "warranty",
+          "ask": "Does it have a manufacturer's warranty valid in Canada?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No, or only a store or third-party warranty",
+              "result": "fail",
+              "why": "The plan extends an original manufacturer's warranty (p. 2 (summary))."
+            }
+          ]
+        },
+        {
+          "id": "expired",
+          "ask": "Has the original warranty ended?",
+          "options": [
+            {
+              "label": "Yes, within the extension period",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "fail",
+              "why": "Claim with the manufacturer first; the extension starts when it ends (p. 2 (summary))."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Used items",
+        "Business items",
+        "Vehicles and their parts",
+        "Dealer and third-party warranties"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-363-3338"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-403-3338"
+          }
+        ],
+        "reportWithin": "Call before any repairs.",
+        "keep": [
+          "Original store receipt",
+          "Card statement",
+          "The manufacturer's warranty"
+        ]
+      },
+      "refs": "Purchase Security & Extended Protection Insurance Certificate, pp. 28–33"
+    },
+    "hotel-burglary": {
+      "status": "included",
+      "summary": "Up to $2,500 per burglary for personal items stolen from your hotel or motel room after a forced entry.",
+      "headlineLimit": 2500,
+      "limits": [
+        {
+          "label": "Per occurrence, everyone combined",
+          "value": "$2,500"
+        }
+      ],
+      "whoIsCovered": "Cardholder, spouse and dependent children",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the room?",
+          "options": [
+            {
+              "label": "All or part of it on my CIBC Aventura Gold card",
+              "result": "ok"
+            },
+            {
+              "label": "Aventura points, with any taxes on my CIBC Aventura Gold card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "At least part of the cost must be charged to the card or paid with Aventura points (p. 40)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "At least part of the cost must be charged to the card or paid with Aventura points (p. 40)."
+            }
+          ]
+        },
+        {
+          "id": "forced",
+          "ask": "Were there signs of forced entry?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "fail",
+              "why": "There must be evidence of forced entry (pp. 39–43)."
+            }
+          ]
+        },
+        {
+          "id": "police",
+          "ask": "Have you reported it to the police?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "Not yet",
+              "result": "check",
+              "why": "A police report is required (pp. 39–43)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Cash, cards, tickets and documents"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-363-3338"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-403-3338"
+          }
+        ],
+        "reportWithin": "File within 90 days.",
+        "keep": [
+          "Police report",
+          "The hotel's written report",
+          "Card statement for the room"
+        ]
+      },
+      "refs": "Hotel Burglary Insurance Certificate, pp. 39–43"
+    },
+    "travel-accident": {
+      "status": "included",
+      "summary": "Up to $500,000 for accidental death or dismemberment while travelling on a plane, train, bus or ship whose fare was charged to the card.",
+      "headlineLimit": 500000,
+      "limits": [
+        {
+          "label": "Accidental death",
+          "value": "$500,000"
+        }
+      ],
+      "whoIsCovered": "Cardmember, spouse and dependent children",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the ticket?",
+          "options": [
+            {
+              "label": "All of it on my CIBC Aventura Gold card, or with Aventura points",
+              "result": "ok"
+            },
+            {
+              "label": "At least 75% on my CIBC Aventura Gold card or Aventura points, the rest another way",
+              "result": "ok"
+            },
+            {
+              "label": "Less than 75% on my CIBC Aventura Gold card",
+              "result": "fail",
+              "why": "At least 75% of the cost must be charged to the card and/or paid with Aventura points (p. 19)."
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "At least 75% of the cost must be charged to the card and/or paid with Aventura points (p. 19)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "At least 75% of the cost must be charged to the card and/or paid with Aventura points (p. 19)."
+            }
+          ]
+        },
+        {
+          "id": "how",
+          "ask": "Where did the accident happen?",
+          "options": [
+            {
+              "label": "On the plane, train, bus or ship",
+              "result": "ok"
+            },
+            {
+              "label": "Somewhere else on the trip",
+              "result": "check",
+              "why": "Coverage is for accidents while riding the common carrier (Common Carrier Accident Insurance Certificate, pp. 18–23)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Illness or disease",
+        "Self-inflicted injury",
+        "War"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-363-3338"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-403-3338"
+          }
+        ],
+        "reportWithin": "Notify the insurer within 90 days if possible.",
+        "keep": [
+          "The ticket",
+          "Card statement showing the fare",
+          "Written proof of the loss"
+        ]
+      },
+      "refs": "Common Carrier Accident Insurance Certificate, pp. 18–23"
+    }
+  },
+  "trip": {
+    "medical": {
+      "maxPerPerson": 5000000,
+      "daysByAge": [
+        {
+          "maxAge": 64,
+          "days": 15
+        },
+        {
+          "maxAge": 120,
+          "days": 0
+        }
+      ],
+      "longerTrips": "first-days-only",
+      "payment": {
+        "card": "none",
+        "ownPoints": "covered",
+        "otherPoints": "covered"
+      },
+      "conditions": [
+        "Everyone covered must have a provincial health plan",
+        "Conditions that weren't stable before the trip are excluded"
+      ],
+      "refs": "p. 2 (summary of benefits)"
+    },
+    "cancellation": null,
+    "interruption": null,
+    "familyOnly": true,
+    "otherTravel": {
+      "rental-car": {
+        "payment": {
+          "card": "full",
+          "ownPoints": "covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 16"
+      },
+      "travel-accident": {
+        "payment": {
+          "card": {
+            "minShare": 0.75
+          },
+          "ownPoints": "covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 19"
+      },
+      "flight-delay": {
+        "payment": {
+          "card": {
+            "minShare": 0.75
+          },
+          "ownPoints": "covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 23"
+      },
+      "baggage-delay": {
+        "payment": {
+          "card": {
+            "minShare": 0.75
+          },
+          "ownPoints": "covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 23"
+      },
+      "lost-baggage": {
+        "payment": {
+          "card": {
+            "minShare": 0.75
+          },
+          "ownPoints": "covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 23"
+      },
+      "hotel-burglary": {
+        "payment": {
+          "card": "partial",
+          "ownPoints": "covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 40"
+      }
+    },
+    "refs": "CIBC Aventura Gold Visa"
+  }
+}
