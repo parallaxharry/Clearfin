@@ -1,0 +1,447 @@
+{
+  "slug": "tangerine-world",
+  "cardId": "tangerine-world",
+  "checkedAt": "2026-12-16",
+  "certificate": {
+    "url": "https://www.tangerine.ca/content/dam/tangerine/en/pdfs/credit-card-cardholder-agreement/5_Tangerine_World_Mastercard_Certificate_of_Insurance_FINAL.pdf",
+    "title": "Certificate of Insurance — Tangerine Money-Back World Mastercard",
+    "version": "Downloaded December 16, 2026",
+    "insurer": "American Bankers Insurance Company of Florida (Assurant)",
+    "quebecUrl": null
+  },
+  "coverages": {
+    "emergency-medical": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate of insurance"
+    },
+    "trip-cancellation": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate of insurance"
+    },
+    "trip-interruption": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate of insurance"
+    },
+    "flight-delay": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate of insurance"
+    },
+    "baggage-delay": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate of insurance"
+    },
+    "lost-baggage": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate of insurance"
+    },
+    "rental-car": {
+      "status": "included",
+      "summary": "Covers theft of and damage to a rental car with an MSRP up to $65,000, rented for 31 days or less, when you pay with the card and decline the agency's collision damage waiver.",
+      "headlineLimit": 65000,
+      "limits": [
+        {
+          "label": "Vehicle value",
+          "value": "Up to $65,000 (actual cash value)"
+        },
+        {
+          "label": "Longest rental",
+          "value": "31 consecutive days"
+        }
+      ],
+      "whoIsCovered": "The cardmember and drivers allowed under the rental agreement",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the rental?",
+          "options": [
+            {
+              "label": "All of it on my Tangerine World card",
+              "result": "ok"
+            },
+            {
+              "label": "Partly on my Tangerine World card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 12)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 12)."
+            }
+          ]
+        },
+        {
+          "id": "cdw",
+          "ask": "Did you decline the rental agency's collision or loss damage waiver?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No, I bought it",
+              "result": "fail",
+              "why": "You must decline the agency's CDW/LDW (p. 12)."
+            }
+          ]
+        },
+        {
+          "id": "vehicle",
+          "ask": "What kind of vehicle?",
+          "options": [
+            {
+              "label": "A regular car, SUV or minivan",
+              "result": "ok"
+            },
+            {
+              "label": "A pickup, cargo van, motorcycle, RV, exotic car or anything over $65,000 MSRP",
+              "result": "fail",
+              "why": "These vehicles are excluded (p. 14)."
+            }
+          ]
+        },
+        {
+          "id": "days",
+          "ask": "How long is the rental?",
+          "options": [
+            {
+              "label": "31 days or fewer",
+              "result": "ok"
+            },
+            {
+              "label": "More than 31 days",
+              "result": "fail",
+              "why": "Rentals longer than 31 days aren't covered (p. 12)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Trucks, vans, exotic and high-value vehicles",
+        "Rentals over 31 days",
+        "Injury and damage to others",
+        "Driving against the rental contract"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-855-255-6050"
+          }
+        ],
+        "reportWithin": "Call the insurer as soon as possible after the accident or theft.",
+        "keep": [
+          "Rental agreement and final bill",
+          "Card statement",
+          "Damage report and repair estimate",
+          "Police report for theft"
+        ]
+      },
+      "refs": "Rental Car Collision/Loss Damage Insurance, pp. 12–16"
+    },
+    "mobile-device": {
+      "status": "included",
+      "summary": "Up to $1,000 if your phone or tablet is lost, stolen or accidentally damaged, when it was paid for with the card. Repairs or replacement up to the depreciated value (2% a month), less a deductible.",
+      "headlineLimit": 1000,
+      "limits": [
+        {
+          "label": "Per claim",
+          "value": "$1,000"
+        }
+      ],
+      "whoIsCovered": "The cardmember",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the phone?",
+          "options": [
+            {
+              "label": "All of it on my Tangerine World card",
+              "result": "ok"
+            },
+            {
+              "label": "Partly on my Tangerine World card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 9)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 9)."
+            }
+          ]
+        },
+        {
+          "id": "c0",
+          "ask": "Did you report the loss to the insurer within 14 days?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "fail",
+              "why": "Notify the insurer within 14 days of the loss (p. 11)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Devices bought for business",
+        "Cosmetic damage",
+        "Mysterious disappearance"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-855-255-6050"
+          }
+        ],
+        "reportWithin": "File within the certificate's deadline (usually 90 days).",
+        "keep": [
+          "Receipt for the device",
+          "Card statement",
+          "Police report for theft",
+          "Repair estimate"
+        ]
+      },
+      "refs": "Mobile Device Insurance, p. 9"
+    },
+    "purchase-protection": {
+      "status": "included",
+      "summary": "Covers most new items against theft or accidental damage for 90 days after purchase, up to $60,000 lifetime total (with extended warranty).",
+      "headlineLimit": 60000,
+      "limits": [
+        {
+          "label": "Covered for",
+          "value": "90 days from purchase"
+        },
+        {
+          "label": "Lifetime total (with extended warranty)",
+          "value": "$60,000"
+        }
+      ],
+      "whoIsCovered": "The cardmember, including items given as gifts",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the item?",
+          "options": [
+            {
+              "label": "All of it on my Tangerine World card",
+              "result": "ok"
+            },
+            {
+              "label": "Partly on my Tangerine World card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 4)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 4)."
+            }
+          ]
+        },
+        {
+          "id": "when",
+          "ask": "When did you buy it?",
+          "options": [
+            {
+              "label": "Within the last 90 days",
+              "result": "ok"
+            },
+            {
+              "label": "More than 90 days ago",
+              "result": "fail",
+              "why": "Coverage ends 90 days after purchase (p. 4)."
+            }
+          ]
+        },
+        {
+          "id": "what-happened",
+          "ask": "What happened?",
+          "options": [
+            {
+              "label": "Stolen, or accidentally damaged",
+              "result": "ok"
+            },
+            {
+              "label": "It went missing and I can't explain how",
+              "result": "fail",
+              "why": "Mysterious disappearance is excluded (pp. 4–7)."
+            },
+            {
+              "label": "It wore out or has a defect",
+              "result": "fail",
+              "why": "Wear and tear and defects are excluded (pp. 4–7)."
+            }
+          ]
+        },
+        {
+          "id": "item",
+          "ask": "What kind of item?",
+          "options": [
+            {
+              "label": "A new personal item",
+              "result": "ok"
+            },
+            {
+              "label": "Used, for business, or a vehicle or vehicle part",
+              "result": "fail",
+              "why": "These items are excluded (pp. 4–7)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Used items",
+        "Business items",
+        "Vehicles and their parts",
+        "Mysterious disappearance",
+        "Wear and tear and defects"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-855-255-6050"
+          }
+        ],
+        "reportWithin": "Call within 90 days of the loss.",
+        "keep": [
+          "Original store receipt",
+          "Card statement",
+          "Police report for theft"
+        ]
+      },
+      "refs": "Purchase Assurance and Extended Warranty, pp. 4–8"
+    },
+    "extended-warranty": {
+      "status": "included",
+      "summary": "Adds the original warranty period again, up to 1 extra year to the manufacturer's warranty on most new items paid with the card.",
+      "limits": [
+        {
+          "label": "Extra time",
+          "value": "the original warranty period again, up to 1 extra year"
+        }
+      ],
+      "whoIsCovered": "The cardmember",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the item?",
+          "options": [
+            {
+              "label": "All of it on my Tangerine World card",
+              "result": "ok"
+            },
+            {
+              "label": "Partly on my Tangerine World card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 4)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 4)."
+            }
+          ]
+        },
+        {
+          "id": "warranty",
+          "ask": "Does it have a manufacturer's warranty valid in Canada?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No, or only a store or third-party warranty",
+              "result": "fail",
+              "why": "The plan extends an original manufacturer's warranty (p. 5)."
+            }
+          ]
+        },
+        {
+          "id": "expired",
+          "ask": "Has the original warranty ended?",
+          "options": [
+            {
+              "label": "Yes, within the extension period",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "fail",
+              "why": "Claim with the manufacturer first; the extension starts when it ends (p. 5)."
+            }
+          ]
+        },
+        {
+          "id": "registered",
+          "ask": "If the original warranty is 5 years or more, did you register the item within a year of buying it?",
+          "options": [
+            {
+              "label": "Yes, or not needed",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "check",
+              "why": "Items with a 5-year-plus warranty must be registered (p. 6)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Used items",
+        "Business items",
+        "Vehicles and their parts",
+        "Dealer and third-party warranties"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-855-255-6050"
+          }
+        ],
+        "reportWithin": "Call before any repairs.",
+        "keep": [
+          "Original store receipt",
+          "Card statement",
+          "The manufacturer's warranty"
+        ]
+      },
+      "refs": "Purchase Assurance and Extended Warranty, pp. 4–8"
+    },
+    "hotel-burglary": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate of insurance"
+    },
+    "travel-accident": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate of insurance"
+    }
+  },
+  "trip": {
+    "medical": null,
+    "cancellation": null,
+    "interruption": null,
+    "familyOnly": true,
+    "otherTravel": {
+      "rental-car": {
+        "payment": {
+          "card": "full",
+          "ownPoints": "not-covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 12"
+      }
+    },
+    "refs": "Tangerine Money-Back World Mastercard"
+  }
+}
