@@ -1,0 +1,1408 @@
+{
+  "slug": "scotia-passport-privilege",
+  "cardId": "scotia-passport-privilege",
+  "checkedAt": "2026-12-16",
+  "certificate": {
+    "url": "https://www.manulife.com/content/dam/manulife-com/ca/personal/marketing-and-campaigns/marketing-materials/insurance/credit-card-insurance/certificates-of-insurance-scotiabank-passport-visa-infinite-privilege-card.pdf",
+    "title": "Certificates of Insurance — Scotiabank Passport Visa Infinite Privilege Card",
+    "version": "Effective January 27, 2025",
+    "insurer": "The Manufacturers Life Insurance Company (Manulife) and First North American Insurance Company",
+    "quebecUrl": null
+  },
+  "coverages": {
+    "emergency-medical": {
+      "status": "included",
+      "summary": "Up to $5,000,000 per person for emergency medical costs during the first 31 days of a trip outside your province if you're 64 or under. 10 days from age 65. You don't need to have paid for the trip with the card.",
+      "headlineLimit": 5000000,
+      "limits": [
+        {
+          "label": "Per person",
+          "value": "$5,000,000"
+        },
+        {
+          "label": "Days covered, age 64 or under",
+          "value": "First 31 days of each trip"
+        },
+        {
+          "label": "Days covered, age 65 or older",
+          "value": "First 10 days of each trip"
+        }
+      ],
+      "whoIsCovered": "Cardmember, spouse and dependent children, Canadian residents with a provincial health plan",
+      "questions": [
+        {
+          "id": "age-day",
+          "ask": "How old were you when you left your province, and how many days into the trip are you (counting the day you left)?",
+          "options": [
+            {
+              "label": "Age 64 or under, within the first 31 days",
+              "result": "ok"
+            },
+            {
+              "label": "Age 64 or under, past day 31",
+              "result": "fail",
+              "why": "Coverage ends after the first 31 days for this age (p. 8). Longer trips need a top-up bought before you leave (1-877-222-7342)."
+            },
+            {
+              "label": "Age 65 or older, within the first 10 days",
+              "result": "ok"
+            },
+            {
+              "label": "Age 65 or older, past day 10",
+              "result": "fail",
+              "why": "Coverage ends after the first 10 days for this age (p. 8). Longer trips need a top-up bought before you leave (1-877-222-7342)."
+            }
+          ]
+        },
+        {
+          "id": "health-plan",
+          "ask": "Do you have a valid provincial or territorial health plan?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "fail",
+              "why": "Coverage requires a government health insurance plan (p. 8)."
+            }
+          ]
+        },
+        {
+          "id": "preexisting",
+          "ask": "Is this related to a condition that wasn't stable in the 90 days before you left (180 days if 75 or older)?",
+          "options": [
+            {
+              "label": "No, it's a new illness or injury, or the condition was stable",
+              "result": "ok"
+            },
+            {
+              "label": "Yes",
+              "result": "fail",
+              "why": "Conditions that weren't stable in the 90 days before departure (180 if 75 or older) are excluded (p. 10)."
+            },
+            {
+              "label": "Not sure",
+              "result": "check",
+              "why": "The certificate's definition of stable decides this. Call the administrator before treatment."
+            }
+          ]
+        },
+        {
+          "id": "called",
+          "ask": "Have you called the assistance line before getting treatment?",
+          "options": [
+            {
+              "label": "Yes, or I'm calling now",
+              "result": "ok"
+            },
+            {
+              "label": "No, I was already treated without calling",
+              "result": "check",
+              "why": "If you don't call before treatment, you may pay 20% of the claim, up to $30,000 (p. 10). Call as soon as you can."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Pre-existing conditions that weren't stable before the trip",
+        "Non-emergency or elective treatment",
+        "Pregnancy close to the due date",
+        "Injury while impaired by drugs or alcohol",
+        "Risky sports and activities"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-877-251-0941"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-519-251-0941"
+          }
+        ],
+        "reportWithin": "Call the assistance line before treatment. File the claim within 90 days of getting home.",
+        "keep": [
+          "Original itemized medical bills and receipts",
+          "Proof of departure and return dates",
+          "A copy of your provincial health card",
+          "Details of any other insurance"
+        ]
+      },
+      "refs": "Certificate pp. 6–12 (Emergency Travel Medical Insurance)"
+    },
+    "trip-cancellation": {
+      "status": "included",
+      "summary": "Up to $2,500 per person, $10,000 per trip, for non-refundable travel you have to cancel before leaving for a covered reason such as illness or a death in the family. The whole trip on the card or Scene+ points.",
+      "headlineLimit": 2500,
+      "limits": [
+        {
+          "label": "Per person",
+          "value": "$2,500"
+        },
+        {
+          "label": "Per trip, everyone combined",
+          "value": "$10,000"
+        }
+      ],
+      "whoIsCovered": "Cardmember, spouse and dependent children",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the trip?",
+          "options": [
+            {
+              "label": "All of it on my Passport Privilege card",
+              "result": "ok"
+            },
+            {
+              "label": "Scene+ points, with any balance on my Passport Privilege card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Scene+ points (definition of eligible expenses, p. 13)."
+            },
+            {
+              "label": "Partly on my Passport Privilege card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Scene+ points (definition of eligible expenses, p. 13)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Scene+ points (definition of eligible expenses, p. 13)."
+            }
+          ]
+        },
+        {
+          "id": "reason",
+          "ask": "Why are you cancelling?",
+          "options": [
+            {
+              "label": "Sudden illness or injury (me or a travelling companion)",
+              "result": "ok"
+            },
+            {
+              "label": "Death or hospital stay of family, a travelling companion, a business partner or my host",
+              "result": "ok"
+            },
+            {
+              "label": "A Canadian government warning against travel to my destination, issued after I booked",
+              "result": "ok"
+            },
+            {
+              "label": "Jury duty, a subpoena, a job transfer that moves our home, or a call-up for service",
+              "result": "ok"
+            },
+            {
+              "label": "A natural disaster made our home unlivable, or quarantine",
+              "result": "ok"
+            },
+            {
+              "label": "Something else (changed plans, cost, worry about travelling)",
+              "result": "fail",
+              "why": "Only the covered reasons listed in the certificate count (pp. 14–15)."
+            }
+          ]
+        },
+        {
+          "id": "preexisting",
+          "ask": "If the reason is a medical condition: was it not stable in the 90 days before you booked (180 if 75 or older)?",
+          "options": [
+            {
+              "label": "It isn't a medical reason, or no",
+              "result": "ok"
+            },
+            {
+              "label": "Yes",
+              "result": "fail",
+              "why": "Conditions not stable in the 90 days before booking (180 if 75 or older) are excluded (p. 17)."
+            },
+            {
+              "label": "Not sure",
+              "result": "check",
+              "why": "The certificate's definition of stable decides this. Call the administrator."
+            }
+          ]
+        },
+        {
+          "id": "told",
+          "ask": "Have you cancelled with the travel supplier and called the insurer?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "Not yet",
+              "result": "check",
+              "why": "Cancel right away and call the administrator within 48 hours of the reason (p. 15)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Pre-existing conditions that weren't stable before booking",
+        "Reasons you knew about when you booked",
+        "Any reason not on the covered list",
+        "Pregnancy close to the due date"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-877-251-0941"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-519-251-0941"
+          }
+        ],
+        "reportWithin": "File the claim within 90 days of the reason arising.",
+        "keep": [
+          "Invoices and receipts for the trip",
+          "Card statement showing the charge",
+          "Proof of the reason (doctor's note, death certificate, notice)",
+          "Unused tickets and vouchers"
+        ]
+      },
+      "refs": "Certificate pp. 12–18 (Trip Cancellation and Trip Interruption)"
+    },
+    "trip-interruption": {
+      "status": "included",
+      "summary": "Up to $5,000 per person, $25,000 per trip, for the extra fare home and the unused non-refundable part of your trip when a covered reason cuts it short. The whole trip on the card or Scene+ points.",
+      "headlineLimit": 5000,
+      "limits": [
+        {
+          "label": "Per person",
+          "value": "$5,000"
+        },
+        {
+          "label": "Per trip, everyone combined",
+          "value": "$25,000"
+        }
+      ],
+      "whoIsCovered": "Cardmember, spouse and dependent children",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the trip?",
+          "options": [
+            {
+              "label": "All of it on my Passport Privilege card",
+              "result": "ok"
+            },
+            {
+              "label": "Scene+ points, with any balance on my Passport Privilege card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Scene+ points (definition of eligible expenses, p. 13)."
+            },
+            {
+              "label": "Partly on my Passport Privilege card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Scene+ points (definition of eligible expenses, p. 13)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Scene+ points (definition of eligible expenses, p. 13)."
+            }
+          ]
+        },
+        {
+          "id": "reason",
+          "ask": "Why was the trip cut short?",
+          "options": [
+            {
+              "label": "Sudden illness or injury (me or a travelling companion)",
+              "result": "ok"
+            },
+            {
+              "label": "Death or hospital stay of family, a travelling companion, a business partner or my host",
+              "result": "ok"
+            },
+            {
+              "label": "A Canadian government warning against travel to my destination, issued after I booked",
+              "result": "ok"
+            },
+            {
+              "label": "Jury duty, a subpoena, a job transfer that moves our home, or a call-up for service",
+              "result": "ok"
+            },
+            {
+              "label": "A delay (mechanical failure, weather, road closure) made me miss a connection",
+              "result": "ok"
+            },
+            {
+              "label": "Something else (changed plans, cost, worry about travelling)",
+              "result": "fail",
+              "why": "Only the covered reasons listed in the certificate count (pp. 15–16)."
+            }
+          ]
+        },
+        {
+          "id": "preexisting",
+          "ask": "If the reason is a medical condition: was it not stable in the 90 days before you booked (180 if 75 or older)?",
+          "options": [
+            {
+              "label": "It isn't a medical reason, or no",
+              "result": "ok"
+            },
+            {
+              "label": "Yes",
+              "result": "fail",
+              "why": "Conditions not stable in the 90 days before booking (180 if 75 or older) are excluded (p. 17)."
+            },
+            {
+              "label": "Not sure",
+              "result": "check",
+              "why": "The certificate's definition of stable decides this. Call the administrator."
+            }
+          ]
+        },
+        {
+          "id": "told",
+          "ask": "Have you called the insurer's assistance line?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "Not yet",
+              "result": "check",
+              "why": "Call the administrator as soon as the reason arises (p. 16)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Pre-existing conditions that weren't stable before booking",
+        "Reasons you knew about when you booked",
+        "Any reason not on the covered list",
+        "Pregnancy close to the due date"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-877-251-0941"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-519-251-0941"
+          }
+        ],
+        "reportWithin": "File the claim within 90 days of the reason arising.",
+        "keep": [
+          "Invoices and receipts for the trip",
+          "Card statement showing the charge",
+          "Proof of the reason (doctor's note, death certificate, notice)",
+          "Unused tickets and vouchers"
+        ]
+      },
+      "refs": "Certificate pp. 12–18 (Trip Cancellation and Trip Interruption)"
+    },
+    "flight-delay": {
+      "status": "included",
+      "summary": "Up to $1,000 per person for hotel, meals and essentials when your flight is delayed 4 hours or more.",
+      "headlineLimit": 1000,
+      "limits": [
+        {
+          "label": "Per person",
+          "value": "$1,000"
+        },
+        {
+          "label": "Delay needed",
+          "value": "4 hours or more"
+        }
+      ],
+      "waitingPeriod": "4 hours",
+      "whoIsCovered": "Cardmember, spouse and dependent children",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the flight?",
+          "options": [
+            {
+              "label": "All of it on my Passport Privilege card",
+              "result": "ok"
+            },
+            {
+              "label": "Scene+ points, with any balance on my Passport Privilege card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Scene+ points (p. 19)."
+            },
+            {
+              "label": "Partly on my Passport Privilege card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Scene+ points (p. 19)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Scene+ points (p. 19)."
+            }
+          ]
+        },
+        {
+          "id": "delay",
+          "ask": "How long is the delay?",
+          "options": [
+            {
+              "label": "4 hours or more",
+              "result": "ok"
+            },
+            {
+              "label": "Less than 4 hours",
+              "result": "fail",
+              "why": "The delay must be 4 hours or more (pp. 19–20)."
+            }
+          ]
+        },
+        {
+          "id": "spent",
+          "ask": "What did you spend on?",
+          "options": [
+            {
+              "label": "Hotel, meals, or essentials",
+              "result": "ok"
+            },
+            {
+              "label": "Something else, like a new flight",
+              "result": "check",
+              "why": "Only reasonable hotel, meal and sundry costs are paid back (pp. 19–20)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Delays you knew about before leaving",
+        "Costs the airline paid back",
+        "Replacement flights"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-877-251-0941"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-519-251-0941"
+          }
+        ],
+        "reportWithin": "File within 90 days of the delay.",
+        "keep": [
+          "Ticket and card statement",
+          "The airline's written confirmation of the delay",
+          "Itemized receipts"
+        ]
+      },
+      "refs": "Certificate pp. 18–20 (Flight Delay Insurance)"
+    },
+    "baggage-delay": {
+      "status": "included",
+      "summary": "Up to $1,000 per person for essential clothing and toiletries when your checked bag is more than 4 hours late.",
+      "headlineLimit": 1000,
+      "limits": [
+        {
+          "label": "Per person",
+          "value": "$1,000"
+        },
+        {
+          "label": "Delay needed",
+          "value": "More than 4 hours"
+        }
+      ],
+      "waitingPeriod": "4 hours",
+      "whoIsCovered": "Cardmember, spouse and dependent children",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the fare?",
+          "options": [
+            {
+              "label": "All of it on my Passport Privilege card",
+              "result": "ok"
+            },
+            {
+              "label": "Scene+ points, with any balance on my Passport Privilege card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Scene+ points (p. 25)."
+            },
+            {
+              "label": "Partly on my Passport Privilege card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Scene+ points (p. 25)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Scene+ points (p. 25)."
+            }
+          ]
+        },
+        {
+          "id": "direction",
+          "ask": "Which way were you flying?",
+          "options": [
+            {
+              "label": "To my destination",
+              "result": "ok"
+            },
+            {
+              "label": "Home to my province",
+              "result": "fail",
+              "why": "Bags delayed on the way home aren't covered (pp. 26–27)."
+            }
+          ]
+        },
+        {
+          "id": "late",
+          "ask": "How late is the bag?",
+          "options": [
+            {
+              "label": "More than 4 hours after I landed",
+              "result": "ok"
+            },
+            {
+              "label": "Less than 4 hours",
+              "result": "fail",
+              "why": "The bag must be more than 4 hours late (pp. 26–27)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Bags delayed on the way home",
+        "Carry-on bags",
+        "Cash, tickets and documents"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-877-251-0941"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-519-251-0941"
+          }
+        ],
+        "reportWithin": "File within 90 days.",
+        "keep": [
+          "Ticket and card statement",
+          "The airline's written statement of the delay",
+          "Itemized receipts"
+        ]
+      },
+      "refs": "Certificate pp. 25–27 (Lost and Delayed Baggage)"
+    },
+    "lost-baggage": {
+      "status": "included",
+      "summary": "Up to $2,500 per person ($5,000 per occurrence for everyone) when the airline or other carrier loses your bags for good or they're stolen in transit.",
+      "headlineLimit": 2500,
+      "limits": [
+        {
+          "label": "Per person ($5,000 per occurrence for everyone)",
+          "value": "$2,500"
+        }
+      ],
+      "whoIsCovered": "Cardmember, spouse and dependent children",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the fare?",
+          "options": [
+            {
+              "label": "All of it on my Passport Privilege card",
+              "result": "ok"
+            },
+            {
+              "label": "Scene+ points, with any balance on my Passport Privilege card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Scene+ points (p. 25)."
+            },
+            {
+              "label": "Partly on my Passport Privilege card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Scene+ points (p. 25)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Scene+ points (p. 25)."
+            }
+          ]
+        },
+        {
+          "id": "what",
+          "ask": "What was lost?",
+          "options": [
+            {
+              "label": "Clothing and ordinary personal items",
+              "result": "ok"
+            },
+            {
+              "label": "Something on the excluded list: money, cards, tickets and documents, items the carrier paid for",
+              "result": "check",
+              "why": "Some items are excluded or capped (p. 26)."
+            }
+          ]
+        },
+        {
+          "id": "carrier",
+          "ask": "Have you filed a claim with the carrier?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "Not yet",
+              "result": "check",
+              "why": "This coverage pays after the carrier's own payment. File with the carrier first."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Money, cards, tickets and documents",
+        "Items the carrier paid for"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-877-251-0941"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-519-251-0941"
+          }
+        ],
+        "reportWithin": "File within 90 days.",
+        "keep": [
+          "Ticket and baggage tag",
+          "Card statement",
+          "The carrier's report and payout",
+          "List of items and values"
+        ]
+      },
+      "refs": "Certificate pp. 25–27 (Lost and Delayed Baggage)"
+    },
+    "rental-car": {
+      "status": "included",
+      "summary": "Covers theft of and damage to a rental car with an MSRP up to $85,000, rented for 48 days or less, when you pay with the card and decline the agency's collision damage waiver.",
+      "headlineLimit": 85000,
+      "limits": [
+        {
+          "label": "Vehicle value",
+          "value": "MSRP up to $85,000"
+        },
+        {
+          "label": "Longest rental",
+          "value": "48 consecutive days"
+        }
+      ],
+      "whoIsCovered": "The cardmember and drivers allowed under the rental agreement",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the rental?",
+          "options": [
+            {
+              "label": "All of it on my Passport Privilege card",
+              "result": "ok"
+            },
+            {
+              "label": "Scene+ points, with any balance on my Passport Privilege card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Scene+ points (p. 21)."
+            },
+            {
+              "label": "Partly on my Passport Privilege card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Scene+ points (p. 21)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Scene+ points (p. 21)."
+            }
+          ]
+        },
+        {
+          "id": "cdw",
+          "ask": "Did you decline the rental agency's collision or loss damage waiver?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No, I bought it",
+              "result": "fail",
+              "why": "You must decline the agency's CDW/LDW (p. 21)."
+            }
+          ]
+        },
+        {
+          "id": "vehicle",
+          "ask": "What kind of vehicle?",
+          "options": [
+            {
+              "label": "A regular car, SUV or minivan",
+              "result": "ok"
+            },
+            {
+              "label": "A pickup, cargo van, motorcycle, RV, exotic car or anything over $85,000 MSRP",
+              "result": "fail",
+              "why": "These vehicles are excluded (p. 23)."
+            }
+          ]
+        },
+        {
+          "id": "days",
+          "ask": "How long is the rental?",
+          "options": [
+            {
+              "label": "48 days or fewer",
+              "result": "ok"
+            },
+            {
+              "label": "More than 48 days",
+              "result": "fail",
+              "why": "Rentals longer than 48 days aren't covered (pp. 21–22)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Trucks, vans, exotic and high-value vehicles",
+        "Rentals over 48 days",
+        "Injury and damage to others",
+        "Driving against the rental contract"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-877-251-0941"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-519-251-0941"
+          }
+        ],
+        "reportWithin": "Call 1-877-251-0941 immediately. Claim within 90 days.",
+        "keep": [
+          "Rental agreement and final bill",
+          "Card statement",
+          "Damage report and repair estimate",
+          "Police report for theft"
+        ]
+      },
+      "refs": "Certificate pp. 21–24 (Rental Car Collision/Loss Damage)"
+    },
+    "mobile-device": {
+      "status": "included",
+      "summary": "Up to $1,000 if your phone or tablet is lost, stolen or accidentally damaged, when it was paid for with the card.",
+      "headlineLimit": 1000,
+      "limits": [
+        {
+          "label": "Per claim",
+          "value": "$1,000"
+        }
+      ],
+      "whoIsCovered": "The cardmember",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the phone?",
+          "options": [
+            {
+              "label": "All of it on my Passport Privilege card",
+              "result": "ok"
+            },
+            {
+              "label": "Scene+ points, with any balance on my Passport Privilege card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Scene+ points (p. 38)."
+            },
+            {
+              "label": "Partly on my Passport Privilege card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Scene+ points (p. 38)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Scene+ points (p. 38)."
+            }
+          ]
+        },
+        {
+          "id": "c0",
+          "ask": "Was it new when you bought it?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No, used or refurbished",
+              "result": "fail",
+              "why": "The coverage is for a new mobile device (eligibility, p. 38)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Devices bought for business",
+        "Cosmetic damage",
+        "Mysterious disappearance"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-877-251-0941"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-519-251-0941"
+          }
+        ],
+        "reportWithin": "File within the certificate's deadline (usually 90 days).",
+        "keep": [
+          "Receipt for the device",
+          "Card statement",
+          "Police report for theft",
+          "Repair estimate"
+        ]
+      },
+      "refs": "Certificate pp. 38–41 (Mobile Device Insurance)"
+    },
+    "purchase-protection": {
+      "status": "included",
+      "summary": "Covers most new items against theft or accidental damage for 180 days after purchase.",
+      "limits": [
+        {
+          "label": "Covered for",
+          "value": "180 days from purchase"
+        }
+      ],
+      "whoIsCovered": "The cardmember, including items given as gifts",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the item?",
+          "options": [
+            {
+              "label": "All of it on my Passport Privilege card",
+              "result": "ok"
+            },
+            {
+              "label": "Scene+ points, with any balance on my Passport Privilege card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Scene+ points (p. 34)."
+            },
+            {
+              "label": "Partly on my Passport Privilege card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Scene+ points (p. 34)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Scene+ points (p. 34)."
+            }
+          ]
+        },
+        {
+          "id": "when",
+          "ask": "When did you buy it?",
+          "options": [
+            {
+              "label": "Within the last 180 days",
+              "result": "ok"
+            },
+            {
+              "label": "More than 180 days ago",
+              "result": "fail",
+              "why": "Coverage ends 180 days after purchase (p. 34)."
+            }
+          ]
+        },
+        {
+          "id": "what-happened",
+          "ask": "What happened?",
+          "options": [
+            {
+              "label": "Stolen, or accidentally damaged",
+              "result": "ok"
+            },
+            {
+              "label": "It went missing and I can't explain how",
+              "result": "fail",
+              "why": "Mysterious disappearance is excluded (pp. 35–36)."
+            },
+            {
+              "label": "It wore out or has a defect",
+              "result": "fail",
+              "why": "Wear and tear and defects are excluded (pp. 35–36)."
+            }
+          ]
+        },
+        {
+          "id": "item",
+          "ask": "What kind of item?",
+          "options": [
+            {
+              "label": "A new personal item",
+              "result": "ok"
+            },
+            {
+              "label": "Used, for business, or a vehicle or vehicle part",
+              "result": "fail",
+              "why": "These items are excluded (pp. 35–36)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Used items",
+        "Business items",
+        "Vehicles and their parts",
+        "Mysterious disappearance",
+        "Wear and tear and defects"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-877-251-0941"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-519-251-0941"
+          }
+        ],
+        "reportWithin": "Call within 90 days of the loss.",
+        "keep": [
+          "Original store receipt",
+          "Card statement",
+          "Police report for theft"
+        ]
+      },
+      "refs": "Certificate pp. 34–37 (Purchase Security)"
+    },
+    "extended-warranty": {
+      "status": "included",
+      "summary": "Adds up to 2 more years after the original warranty ends to the manufacturer's warranty on most new items paid with the card.",
+      "limits": [
+        {
+          "label": "Extra time",
+          "value": "up to 2 more years after the original warranty ends"
+        }
+      ],
+      "whoIsCovered": "The cardmember",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the item?",
+          "options": [
+            {
+              "label": "All of it on my Passport Privilege card",
+              "result": "ok"
+            },
+            {
+              "label": "Scene+ points, with any balance on my Passport Privilege card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Scene+ points (p. 34)."
+            },
+            {
+              "label": "Partly on my Passport Privilege card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Scene+ points (p. 34)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Scene+ points (p. 34)."
+            }
+          ]
+        },
+        {
+          "id": "warranty",
+          "ask": "Does it have a manufacturer's warranty valid in Canada?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No, or only a store or third-party warranty",
+              "result": "fail",
+              "why": "The plan extends an original manufacturer's warranty (pp. 34–35)."
+            }
+          ]
+        },
+        {
+          "id": "expired",
+          "ask": "Has the original warranty ended?",
+          "options": [
+            {
+              "label": "Yes, within the extension period",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "fail",
+              "why": "Claim with the manufacturer first; the extension starts when it ends (pp. 34–35)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Used items",
+        "Business items",
+        "Vehicles and their parts",
+        "Dealer and third-party warranties"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-877-251-0941"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-519-251-0941"
+          }
+        ],
+        "reportWithin": "Call before any repairs.",
+        "keep": [
+          "Original store receipt",
+          "Card statement",
+          "The manufacturer's warranty"
+        ]
+      },
+      "refs": "Certificate pp. 34–37 (Extended Warranty)"
+    },
+    "hotel-burglary": {
+      "status": "included",
+      "summary": "Up to $2,500 per burglary for personal items stolen from your hotel or motel room after a forced entry.",
+      "headlineLimit": 2500,
+      "limits": [
+        {
+          "label": "Per burglary",
+          "value": "$2,500"
+        }
+      ],
+      "whoIsCovered": "Cardmember, spouse and dependent children",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the room?",
+          "options": [
+            {
+              "label": "All of it on my Passport Privilege card",
+              "result": "ok"
+            },
+            {
+              "label": "Scene+ points, with any balance on my Passport Privilege card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Scene+ points (p. 28)."
+            },
+            {
+              "label": "Partly on my Passport Privilege card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Scene+ points (p. 28)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Scene+ points (p. 28)."
+            }
+          ]
+        },
+        {
+          "id": "forced",
+          "ask": "Were there signs of forced entry?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "fail",
+              "why": "There must be evidence of forced entry (pp. 28–29)."
+            }
+          ]
+        },
+        {
+          "id": "police",
+          "ask": "Have you reported it to the police?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "Not yet",
+              "result": "check",
+              "why": "A police report is required (pp. 28–29)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Cash, cards, tickets and documents"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-877-251-0941"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-519-251-0941"
+          }
+        ],
+        "reportWithin": "File within 90 days.",
+        "keep": [
+          "Police report",
+          "The hotel's written report",
+          "Card statement for the room"
+        ]
+      },
+      "refs": "Certificate pp. 28–30 (Hotel Burglary)"
+    },
+    "travel-accident": {
+      "status": "included",
+      "summary": "Up to $500,000 for accidental death or dismemberment while travelling on a plane, train, bus or ship whose fare was charged to the card.",
+      "headlineLimit": 500000,
+      "limits": [
+        {
+          "label": "Accidental death",
+          "value": "$500,000"
+        }
+      ],
+      "whoIsCovered": "Cardmember, spouse and dependent children",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the ticket?",
+          "options": [
+            {
+              "label": "All of it on my Passport Privilege card",
+              "result": "ok"
+            },
+            {
+              "label": "Scene+ points, with any balance on my Passport Privilege card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Scene+ points (p. 31)."
+            },
+            {
+              "label": "Partly on my Passport Privilege card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Scene+ points (p. 31)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with Scene+ points (p. 31)."
+            }
+          ]
+        },
+        {
+          "id": "how",
+          "ask": "Where did the accident happen?",
+          "options": [
+            {
+              "label": "On the plane, train, bus or ship",
+              "result": "ok"
+            },
+            {
+              "label": "Somewhere else on the trip",
+              "result": "check",
+              "why": "Coverage is for accidents while riding the common carrier (Certificate pp. 31–33 (Common Carrier Travel Accident))."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Illness or disease",
+        "Self-inflicted injury",
+        "War"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-877-251-0941"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-519-251-0941"
+          }
+        ],
+        "reportWithin": "Notify the insurer within 90 days if possible.",
+        "keep": [
+          "The ticket",
+          "Card statement showing the fare",
+          "Written proof of the loss"
+        ]
+      },
+      "refs": "Certificate pp. 31–33 (Common Carrier Travel Accident)"
+    }
+  },
+  "trip": {
+    "medical": {
+      "maxPerPerson": 5000000,
+      "daysByAge": [
+        {
+          "maxAge": 64,
+          "days": 31
+        },
+        {
+          "maxAge": 120,
+          "days": 10
+        }
+      ],
+      "longerTrips": "first-days-only",
+      "payment": {
+        "card": "none",
+        "ownPoints": "covered",
+        "otherPoints": "covered"
+      },
+      "conditions": [
+        "Everyone covered must be a Canadian resident with a provincial health plan",
+        "Conditions not stable in the 90 days before departure (180 if 75 or older) are excluded"
+      ],
+      "topUpPhone": "1-877-222-7342",
+      "refs": "p. 8"
+    },
+    "cancellation": {
+      "perPerson": 2500,
+      "perTrip": 10000,
+      "payment": {
+        "card": "full",
+        "ownPoints": "covered",
+        "otherPoints": "not-covered"
+      },
+      "refs": "p. 13 (eligibility; eligible expenses)"
+    },
+    "interruption": {
+      "perPerson": 5000,
+      "perTrip": 25000,
+      "payment": {
+        "card": "full",
+        "ownPoints": "covered",
+        "otherPoints": "not-covered"
+      },
+      "refs": "p. 13, p. 16"
+    },
+    "familyOnly": true,
+    "otherTravel": {
+      "flight-delay": {
+        "payment": {
+          "card": "full",
+          "ownPoints": "covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 19"
+      },
+      "baggage-delay": {
+        "payment": {
+          "card": "full",
+          "ownPoints": "covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 25"
+      },
+      "lost-baggage": {
+        "payment": {
+          "card": "full",
+          "ownPoints": "covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 25"
+      },
+      "hotel-burglary": {
+        "payment": {
+          "card": "full",
+          "ownPoints": "covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 28"
+      },
+      "rental-car": {
+        "payment": {
+          "card": "full",
+          "ownPoints": "covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 21"
+      },
+      "travel-accident": {
+        "payment": {
+          "card": "full",
+          "ownPoints": "covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 31"
+      }
+    },
+    "refs": "Certificates effective January 27, 2025"
+  }
+}
