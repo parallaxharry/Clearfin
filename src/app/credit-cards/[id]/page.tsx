@@ -1,3 +1,4 @@
+import styles from "./AvionComparison.module.css";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import { reviewAnswers } from "@/lib/cardReviewAnswers";
 import type { Metadata } from "next";
@@ -411,6 +412,7 @@ export default async function CardPage({
   ]);
 
   const quickLinks = [
+    ...(isAvion ? [{ href: "#avion-comparison", label: "Compare Avion cards" }] : []),
     { href: "#welcome-offer", label: "Welcome offer" },
     { href: "#earning", label: rewards.length > 0 || strongestRateValue > 0 ? "How you earn" : "Rewards" },
     { href: "#benefits", label: "Benefits" },
@@ -597,8 +599,15 @@ export default async function CardPage({
                 )}
                 <h2>{review.question}</h2>
                 <p>{review.answer}</p>
-                <p><Link href={review.related}>{review.linkText}</Link></p>
-                {review.application ? (
+                {isAvion ? (
+                  <div className={styles.links}>
+                    <Link href={review.related}>{review.linkText} <span aria-hidden="true">→</span></Link>
+                    <a href={review.source}>Check RBC terms <span aria-hidden="true">↗</span></a>
+                  </div>
+                ) : (
+                  <p><Link href={review.related}>{review.linkText}</Link></p>
+                )}
+                {isAvion ? null : review.application ? (
                   <p><Link href={review.application.href}>{review.application.label}</Link></p>
                 ) : (
                   <small className="cardpg-reviewed">
@@ -650,23 +659,44 @@ export default async function CardPage({
               </section>
             )}
             {isAvion && (
-              <section className="cardpg-block">
-                <h2 className="cardpg-h2">RBC Avion Visa Infinite vs. Infinite Privilege</h2>
-                <div style={{ overflowX: "auto" }}>
-                  <table style={{ width: "100%", textAlign: "left", borderSpacing: "6px 12px" }}>
-                    <thead><tr><th scope="col">Feature</th><th scope="col">Infinite</th><th scope="col">Privilege</th></tr></thead>
-                    <tbody>
-                      <tr><th scope="row">Annual fee</th><td>$120</td><td>$399</td></tr>
-                      <tr><th scope="row">Additional card</th><td>$50</td><td>$99</td></tr>
-                      <tr><th scope="row">Minimum personal income</th><td>$60,000</td><td>$200,000</td></tr>
-                      <tr><th scope="row">Or household income</th><td>$100,000</td><td>$200,000</td></tr>
-                      <tr><th scope="row">Points per $1 of eligible travel</th><td>1.25</td><td>1.25</td></tr>
-                      <tr><th scope="row">Points per $1 of other eligible spending</th><td>1</td><td>1.25</td></tr>
-                      <tr><th scope="row">Included lounge visits</th><td>None</td><td>6 per membership year</td></tr>
-                    </tbody>
-                  </table>
+              <section id="avion-comparison" className={`cardpg-block ${styles.comparison}`} aria-labelledby="avion-heading">
+                <div className="cardpg-section-head">
+                  <div>
+                    <span>RBC Avion</span>
+                    <h2 id="avion-heading" className="cardpg-h2">Visa Infinite vs. Infinite Privilege</h2>
+                  </div>
                 </div>
-                <p>At $20,000 in non-travel purchases, Privilege earns 5,000 extra points. At one cent per point for eligible travel, you still need $229 in extra benefits to cover the higher fee. <a href="#detailed-review">See the annual calculation</a>.</p>
+                <table aria-labelledby="avion-heading">
+                  <thead>
+                    <tr>
+                      <th scope="col">Card features</th>
+                      <th scope="col">
+                        <Image src="/cards/rbc-avion-infinite.webp" alt="" width={84} height={53} unoptimized />
+                        Infinite
+                      </th>
+                      <th scope="col">
+                        <Image src="/cards/rbc-avion-privilege.webp" alt="" width={84} height={53} unoptimized />
+                        Privilege
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">Annual fee</th><td>$120</td><td>$399</td></tr>
+                    <tr><th scope="row">Additional card</th><td>$50</td><td>$99</td></tr>
+                    <tr><th scope="row">Minimum personal income</th><td>$60,000</td><td>$200,000</td></tr>
+                    <tr><th scope="row">Or household income</th><td>$100,000</td><td>$200,000</td></tr>
+                    <tr><th scope="row">Points per $1 on eligible travel</th><td>1.25</td><td>1.25</td></tr>
+                    <tr><th scope="row">Points per $1 on other eligible purchases</th><td>1</td><td>1.25</td></tr>
+                    <tr><th scope="row">Lounge visits per membership year</th><td>None</td><td>6</td></tr>
+                  </tbody>
+                </table>
+                <div className={styles.insight}>
+                  <div>
+                    <h3>Is the $279 upgrade worth it?</h3>
+                    <p>On $20,000 in non-travel purchases, Privilege earns 5,000 extra points. At one cent per point, that covers $50 of the fee difference. You’d need <strong>$229 more in benefits</strong> to break even.</p>
+                  </div>
+                  <a href="#detailed-review">See the math <span aria-hidden="true">↓</span></a>
+                </div>
               </section>
             )}
             {isPrivilege && (
