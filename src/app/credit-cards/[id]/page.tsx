@@ -326,6 +326,7 @@ export default async function CardPage({
   });
   if (card.insurance.length > 0)
     heroStats.push({ label: "Insurance", value: `${card.insurance.length} coverages`, sub: "Certificate terms apply" });
+  else if (details?.insuranceSummary) heroStats.push({ label: "Insurance", value: details.insuranceSummary.label, sub: "Policy terms apply" });
   else if (isPrivilege) heroStats.push({ label: "Insurance", value: "Travel medical", sub: "Age and trip limits apply" });
   else if (isCostco) heroStats.push({ label: "Insurance", value: "Device & purchase", sub: "Certificate terms apply" });
   else heroStats.push({ label: "Insurance", value: "Not listed", sub: "Confirm with the issuer" });
@@ -596,6 +597,16 @@ export default async function CardPage({
         {/* ── Body: single-column content ── */}
         <div className="cardpg-body">
           <div className="cardpg-content">
+            {card.id === "desjardins-cash-world" && (
+              <section className="cardpg-block">
+                <h2 className="cardpg-h2">Desjardins World Elite Mastercard comparison</h2>
+                <h3>Cash Back World Elite or Odyssey World Elite?</h3>
+                <p>Cash Back World Elite earns $240 on $6,000 in eligible groceries. The <Link href="/credit-cards/desjardins-odyssey-world">Odyssey World Elite Mastercard</Link> earns 180 BONUSDOLLARS at 3% on the same purchases. Both figures are before annual fees.</p>
+                <p>For a week away, check the insurance first. Cash Back covers eligible trips of up to three days. Odyssey costs $30 more per year and covers eligible trips of up to 60 days, subject to age and policy conditions. <a href="https://www.desjardins.com/en/credit-cards/odyssey-world-elite-mastercard.html">Check Odyssey coverage</a>.</p>
+                <h3>When does the no-fee Visa make sense?</h3>
+                <p>The <Link href="/credit-cards/desjardins-cashback-visa">Cash Back Visa</Link> suits lighter grocery spending. It also earns up to 2% on eligible pre-authorized payments. <a href="https://www.desjardins.com/en/credit-cards/cash-back-visa.html">Check Visa rates and limits</a>.</p>
+              </section>
+            )}
             {isPrivilege && (
               <article className="cardpg-block">
                 <h2 className="cardpg-h2">Which flights qualify for Maple Leaf Lounge access?</h2>
@@ -814,7 +825,7 @@ export default async function CardPage({
                 <span>Protection included</span>
                 <h2 className="cardpg-h2">Insurance at a glance</h2>
               </div>
-              <p>{card.insurance.length > 0 ? `${card.insurance.length} coverage${card.insurance.length === 1 ? "" : "s"} listed. Key terms are summarized below; full certificate terms apply.` : isPrivilege ? "TD lists travel medical, trip cancellation and trip interruption insurance." : isCostco ? "CIBC lists mobile device insurance, purchase security and extended warranty coverage." : "No included coverage is verified in ClearFin's current catalogue."}</p>
+              <p>{card.insurance.length > 0 ? `${card.insurance.length} coverage${card.insurance.length === 1 ? "" : "s"} listed. Key terms are summarized below; full certificate terms apply.` : details?.insuranceSummary ? details.insuranceSummary.description : isPrivilege ? "TD lists travel medical, trip cancellation and trip interruption insurance." : isCostco ? "CIBC lists mobile device insurance, purchase security and extended warranty coverage." : "No included coverage is verified in ClearFin's current catalogue."}</p>
             </div>
             {card.insurance.length > 0 ? (
               <>
@@ -846,10 +857,10 @@ export default async function CardPage({
                 ) : null}
               </div>
               </>
-            ) : isCostco || isPrivilege ? (
+            ) : isCostco || isPrivilege || details?.insuranceSummary ? (
               <div className="cardpg-data-note">
                 <p>Check payment requirements, exclusions and claim deadlines in the insurance certificate before relying on coverage.</p>
-                <a href={review?.source}>Review {isPrivilege ? "TD’s" : "CIBC’s"} insurance information ↗</a>
+                <a href={review?.source}>Review {details?.insuranceSummary ? card.issuer : isPrivilege ? "TD’s" : "CIBC’s"} insurance information ↗</a>
               </div>
             ) : (
               <div className="cardpg-data-note">
@@ -928,6 +939,7 @@ export default async function CardPage({
                 <div><h3>What the annual cost means</h3><p>
                   {card.annualFee === 0
                     ? "There is no annual fee to recover, which can make the card easier to keep for credit-history length or occasional use. Interest and other transaction fees can still apply."
+                    : details?.feeComparison ? details.feeComparison
                     : isPrivilege
                       ? "If you value each lounge visit at $30, eight visits save $240. That leaves $220 of the December fee difference, or $300 under the announced January fees, for other extra benefits to cover. This example excludes welcome offers and fee rebates."
                     : annualBreakEven

@@ -6,6 +6,8 @@ type ReviewAnswer = {
   answer: string;
   details?: {
     limits?: string;
+    feeComparison?: string;
+    insuranceSummary?: { label: string; description: string };
     rewardLabel: string;
     rewards: string[];
     redemptions: string[];
@@ -176,14 +178,39 @@ export const reviewAnswers: Partial<Record<string, ReviewAnswer>> = {
     linkText: "Compare the no-fee TD Cash Back Visa",
   },
   "desjardins-cash-world": {
-    title: "Desjardins Cash Back World Elite Mastercard | Grocery limits",
-    description: "See how the Desjardins Cash Back World Elite Mastercard grocery cap works, when you receive a statement credit and how to find the Odyssey version.",
-    lead: "This is the Cash Back World Elite Mastercard. Desjardins automatically credits your account each time you accumulate $100 in cash back.",
-    question: "What happens after $10,000 in eligible groceries?",
-    answer: "The first $10,000 of eligible groceries each year earns 4%. Further grocery purchases earn 1%. At $12,000 a year in qualifying groceries, that works out to $400 on the first $10,000 and $20 on the remaining $2,000, for $420 before the annual fee.",
+    title: "Desjardins World Elite Mastercard | Cash Back vs Odyssey",
+    description: "Compare Desjardins Cash Back World Elite, Odyssey and Cash Back Visa. See what $500 a month in groceries earns after fees and when the 4% rate drops.",
+    lead: "The Desjardins Cash Back World Elite Mastercard costs $100 a year and earns 4% on the first $10,000 of eligible groceries each calendar year. The $130 Odyssey World Elite earns BONUSDOLLARS and offers longer travel insurance.",
+    question: "Is the $100 annual fee worth it for groceries?",
+    answer: "At $500 a month in eligible groceries, you earn $240 a year, or $140 after the fee. The no-fee Desjardins Cash Back Visa earns $30 on the same $6,000 at its regular 0.5% rate. That puts the World Elite $110 ahead, assuming you pay in full and use each card only for regular grocery purchases.",
+    details: {
+      rewardLabel: "Cash back",
+      rewards: [
+        "4% on the first $10,000 of eligible groceries each calendar year",
+        "3% on the first $6,000 of eligible restaurant purchases each calendar year",
+        "3% on eligible entertainment and alternative transportation, including movie theatres, public transit and taxis",
+        "1% on other eligible purchases and on spending above each category limit",
+      ],
+      limits: "Groceries and restaurants have separate limits that reset January 1. Spending $12,000 on eligible groceries earns $400 on the first $10,000 and $20 on the rest. That’s $420 earned, or $320 after the annual fee.",
+      redemptions: [
+        "Desjardins automatically credits your account whenever you accumulate $100 in cash back.",
+        "Starting from zero, $500 a month in eligible groceries earns $20 a month. With no other purchases or returns, you reach your first credit in month five. Rewards below the next threshold are still pending.",
+      ],
+      terms: "https://www.desjardins.com/content/dam/pdf/en/personal/credit-cards/cash-back-world-elite-rules.pdf",
+      insuranceSummary: {
+        label: "Trips up to 3 days",
+        description: "Travel insurance covers eligible trips of up to three days. For longer trips, Desjardins requires an extension for the full trip. Separate rental vehicle coverage has its own terms.",
+      },
+      summary: "Your grocery bill matters more than the advertised maximum. At $200 a month, the World Elite earns $96 a year before its $100 fee. The no-fee Visa earns $12 on those same purchases, leaving you $16 better off with Visa.",
+      earning: "Mastercard classifies the merchant, not the items in your basket. A $100 food purchase at a qualifying supermarket earns $4 within the cap. If another retailer is coded as a general store, the same basket earns $1 at the base rate.",
+      feeComparison: "Compared with the no-fee Cash Back Visa, the extra 3.5 percentage points on groceries cover the $100 fee at about $238.10 a month. If your current no-fee card earns 2% on groceries, the threshold rises to about $416.67 a month. Both examples assume the full rates apply and exclude other spending.",
+      audience: "Consider Cash Back World Elite if your regular grocery stores qualify and you prefer automatic credits. For longer trips, compare the Odyssey policy before choosing based on rewards alone.",
+      pros: ["Separate grocery and restaurant limits", "3% on eligible transit and entertainment", "Automatic $100 account credits"],
+      cons: ["The $100 fee can outweigh rewards at lower spending levels", "Grocery and restaurant rates fall to 1% after their limits", "Included travel insurance is limited to trips of up to three days"],
+    },
     source: "https://www.desjardins.com/en/credit-cards/cash-back-world-elite-mastercard.html",
-    related: "/credit-cards/desjardins-odyssey-world",
-    linkText: "Looking for the Desjardins Odyssey World Elite Mastercard?",
+    related: "/credit-cards/desjardins-cashback-visa",
+    linkText: "Review the no-fee Desjardins Cash Back Visa",
   },
   "td-emerald": {
     title: "TD Emerald Flex Rate Visa | Interest rate and card status",
