@@ -532,12 +532,23 @@ export default async function CardPage({
             <div className="cardpg-bottomline-kicker">The ClearFin bottom line</div>
             {review ? (
               <>
+                {review.application && (
+                  <>
+                    <h2>{review.application.question}</h2>
+                    <p>{review.application.answer}</p>
+                    <p><a href={review.source}>View Canadian Tire Bank’s card options and application links</a></p>
+                  </>
+                )}
                 <h2>{review.question}</h2>
                 <p>{review.answer}</p>
                 <p><Link href={review.related}>{review.linkText}</Link></p>
-                <small className="cardpg-reviewed">
-                  <a href={review.source}>Check {card.issuer} terms</a>
-                </small>
+                {review.application ? (
+                  <p><Link href={review.application.href}>{review.application.label}</Link></p>
+                ) : (
+                  <small className="cardpg-reviewed">
+                    <a href={review.source}>Check {card.issuer} terms</a>
+                  </small>
+                )}
               </>
             ) : (
               <>
