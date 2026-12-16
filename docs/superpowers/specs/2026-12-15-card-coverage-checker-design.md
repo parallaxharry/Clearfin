@@ -286,7 +286,8 @@ tracked or stored.
 ### Inputs (in this order, one screen, all optional except card)
 
 1. **Card:** a searchable list of cards that have a coverage file.
-2. **How you paid:** all on the card / with the card's rewards points / partly on the card / not on this card / not booked yet.
+2. **How you paid** (owner-decided 2026-12-15, after the Cobalt certificate showed points rules differ by coverage):
+   all on the card / this card's own points with taxes on the card / this card's own points only / points from another program (including points moved to an airline or hotel program) / partly on the card / not on this card / not booked yet.
 3. **Trip cost:** prepaid, non-refundable, including taxes.
 4. **Number of travellers.**
 5. **Are they all you, your spouse or your dependent children?** Yes / no.
@@ -321,6 +322,19 @@ Every number carries a `refs` string. The shape below is illustrative, using Cob
   - every limit is positive;
   - every included part has `refs`;
   - a `payment` rule is present.
+
+### Payment terms (amended 2026-12-15)
+
+Every trip part, and every other travel coverage in `trip.otherTravel`, carries `payment: { card, ownPoints, otherPoints }`:
+- `card`: `none` | `full` | `partial` | `{minShare}`
+- `ownPoints` and `otherPoints`: `covered` | `taxes-on-card` | `not-covered` | `unclear`
+
+`checkPayment(terms, paidWith)` returns `met`, `not-met` or `check`:
+- **Anything `unclear`** → `check`, with the insurer's number.
+- **`trip.transferUnclear`:** adds the note "Moved this card's points to that program? The certificate doesn't settle it: call to check".
+- **Medical:** also carries `conditions` (short notes) and an optional `topUpPhone`.
+
+The schema in this section supersedes the illustrative `payment` field shown above.
 
 ### Calculation (pure function, tested)
 

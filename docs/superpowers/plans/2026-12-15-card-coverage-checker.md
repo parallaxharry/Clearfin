@@ -358,6 +358,8 @@ Global Constraints apply. In addition:
 
 ### Task 12: Trip model, calculation and validation
 
+> **Amended 2026-12-15 (owner):** `PaidWith` = `card | own-points | own-points-only | other-points | partly | other | not-booked`. `PaymentRule` is replaced by `PaymentTerms {card: none|full|partial|{minShare}; ownPoints, otherPoints: covered|taxes-on-card|not-covered|unclear}` on medical, cancellation, interruption and `trip.otherTravel[flight-delay|baggage-delay|lost-baggage|hotel-burglary|rental-car|travel-accident]`. The new `checkPayment(terms, paidWith) → met|not-met|check` is exported. PartStatus gains `check` and `needs-days`. `TripResult.otherTravel = {slug, payment}[]`. Medical gains `conditions: string[]` and `topUpPhone?`. The interfaces block below is superseded where it conflicts.
+
 **Files:**
 - Modify: `src/lib/coverageModel.ts`, `src/lib/coverageValidate.ts`
 - Test: `scripts/coverage-model.test.cjs`, `scripts/coverage-validate.test.cjs`
