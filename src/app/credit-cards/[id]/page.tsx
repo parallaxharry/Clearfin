@@ -1,3 +1,4 @@
+import editorial from "./ReviewSections.module.css";
 import styles from "./AvionComparison.module.css";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import { reviewAnswers } from "@/lib/cardReviewAnswers";
@@ -536,15 +537,15 @@ export default async function CardPage({
         {existingOnly && review ? (
           <div className="cardpg-body">
             <div className="cardpg-content">
-              <section className="cardpg-block">
+              <section className={`cardpg-block ${editorial.panel}`}>
                 <h2 className="cardpg-h2">{review.question}</h2>
                 <p className="cardpg-intro">{review.answer}</p>
                 <p>To check a recent change, compare <a href="https://www.td.com/ca/en/personal-banking/products/todays-rates-and-prime">TD’s published prime rate</a> with the rate in effect during your statement period. Use the Canadian TD Prime Rate for this comparison.</p>
               </section>
-              <section className="cardpg-block">
+              <section className={`cardpg-block ${editorial.panel}`}>
                 <h2 className="cardpg-h2">What does a change in TD Prime cost?</h2>
                 <p className="cardpg-intro">If TD Prime rises by 0.25 percentage points and your margin stays the same, your annual rate rises by the same amount. On a $3,000 average daily balance, that adds about $0.62 in interest over 30 days.</p>
-                <table style={{ width: "100%", textAlign: "left", borderSpacing: "6px 12px" }}>
+                <table className={editorial.interest}>
                   <thead><tr><th scope="col">Average daily balance</th><th scope="col">Extra interest over 30 days</th></tr></thead>
                   <tbody>
                     {[1000, 3000, 5000].map(balance => (
@@ -555,17 +556,17 @@ export default async function CardPage({
                     ))}
                   </tbody>
                 </table>
-                <p>These estimates assume the change applies for all 30 days in a 365-day year and the balance accrues interest throughout. A decrease of the same size saves the same amount under those assumptions.</p>
+                <p className={editorial.note}>These estimates assume the change applies for all 30 days in a 365-day year and the balance accrues interest throughout. A decrease of the same size saves the same amount under those assumptions.</p>
                 <p><Link href={review.related}>{review.linkText}</Link></p>
               </section>
-              <section className="cardpg-block">
+              <section className={`cardpg-block ${editorial.panel}`}>
                 <h2 className="cardpg-h2">Do purchases and cash advances cost the same?</h2>
                 <p className="cardpg-intro">TD lists the same variable rate for both, but interest can start at different times. Pay the full new balance by the due date to avoid interest on eligible new purchases. Cash advances accrue interest from the transaction date and may also carry a fee.</p>
                 <h2 className="cardpg-h2">Which TD Emerald benefits are included?</h2>
                 <p>Eligible purchases have purchase security and extended warranty protection, subject to policy limits and exclusions. TD offers travel medical and trip cancellation or interruption insurance separately for purchase.</p>
                 <p><a href={review.source}>Check TD’s Emerald benefits and account information</a> · <a href="https://www.td.com/content/dam/tdct/document/pdf/personal-banking/12128-599186-cha-25-a1-en.pdf#page=19">Read the TD cardholder agreement (PDF)</a></p>
               </section>
-              <section className="cardpg-block">
+              <section className={`cardpg-block ${editorial.panel}`}>
                 <h2 className="cardpg-h2">Looking for a lower borrowing cost?</h2>
                 <p>If you plan to move an existing balance, compare the transfer fee and interest through your expected payoff date. Include the regular rate on any amount left when the promotion ends.</p>
                 <p><Link href="/blog/best-balance-transfer-credit-cards-canada">Compare Canadian balance transfer offers</Link></p>
@@ -586,7 +587,7 @@ export default async function CardPage({
         </dl>
 
         <div className="cardpg-editorial">
-          <article className="cardpg-bottomline">
+          <article className={review && !isAvion ? `cardpg-bottomline ${editorial.answer}` : "cardpg-bottomline"}>
             <div className="cardpg-bottomline-kicker">The ClearFin bottom line</div>
             {review ? (
               <>
@@ -649,7 +650,7 @@ export default async function CardPage({
         <div className="cardpg-body">
           <div className="cardpg-content">
             {card.id === "desjardins-cash-world" && (
-              <section className="cardpg-block">
+              <section className={`cardpg-block ${editorial.panel}`}>
                 <h2 className="cardpg-h2">Desjardins World Elite Mastercard comparison</h2>
                 <h3>Cash Back World Elite or Odyssey World Elite?</h3>
                 <p>Cash Back World Elite earns $240 on $6,000 in eligible groceries. The <Link href="/credit-cards/desjardins-odyssey-world">Odyssey World Elite Mastercard</Link> earns 180 BONUSDOLLARS at 3% on the same purchases. Both figures are before annual fees.</p>
@@ -700,19 +701,19 @@ export default async function CardPage({
               </section>
             )}
             {isPrivilege && (
-              <article className="cardpg-block">
+              <article className={`cardpg-block ${editorial.panel}`}>
                 <h2 className="cardpg-h2">Which flights qualify for Maple Leaf Lounge access?</h2>
                 <p>In December 2026, primary and additional Privilege cardholders can use eligible Maple Leaf Lounges and Air Canada Cafés in Canada and the U.S. before a same-day departure marketed or operated by Air Canada, Rouge, Air Canada Express or a Star Alliance carrier. Link your Aeroplan number and check your terminal. Signature Suites are excluded.</p>
                 <h3>What changes in January 2027?</h3>
                 <p>TD says worldwide Maple Leaf Lounge access for the cardholder and a guest starts January 12, subject to eligibility. From January 25, TD expects primary annual fees of $699 for Privilege and $159 for Infinite. That raises the gap to $540. Existing cardholders pay the new fee when it next comes due on or after January 25.</p>
-                <p>See TD’s notices for <a href="https://www.td.com/ca/en/personal-banking/products/credit-cards/aeroplan/aeroplan-visa-infinite-privilege-card-faq">Infinite Privilege</a> and <a href="https://www.td.com/ca/en/personal-banking/products/credit-cards/aeroplan/aeroplan-visa-infinite-card-faq">Infinite</a>.</p>
+                <p className={editorial.note}>See TD’s notices for <a href="https://www.td.com/ca/en/personal-banking/products/credit-cards/aeroplan/aeroplan-visa-infinite-privilege-card-faq">Infinite Privilege</a> and <a href="https://www.td.com/ca/en/personal-banking/products/credit-cards/aeroplan/aeroplan-visa-infinite-card-faq">Infinite</a>.</p>
               </article>
             )}
             {card.id === "td-platinum-travel" && (
-              <section className="cardpg-block">
+              <section className={`cardpg-block ${editorial.panel}`}>
                 <h2 className="cardpg-h2">Which TD travel credit card fits your trips?</h2>
                 <div style={{ overflowX: "auto" }}>
-                  <table style={{ width: "100%", textAlign: "left", borderSpacing: "8px 12px" }}>
+                  <table className={editorial.travel}>
                     <thead><tr><th scope="col">TD card</th><th scope="col">Annual fee</th><th scope="col">When to consider it</th></tr></thead>
                     <tbody>
                       <tr><th scope="row"><Link href="/credit-cards/td-rewards-visa">Rewards Visa</Link></th><td>$0</td><td>You travel occasionally and want TD Rewards without a fixed cost.</td></tr>
@@ -721,7 +722,7 @@ export default async function CardPage({
                     </tbody>
                   </table>
                 </div>
-                <p className="cardpg-intro">
+                <p className={editorial.note}>
                   All three earn TD Rewards Points. For Air Canada redemptions, compare the <Link href="/credit-cards/td-aeroplan">TD Aeroplan Visa Infinite</Link> separately.
                   Check <a href="https://www.td.com/ca/en/personal-banking/products/credit-cards/travel-rewards">TD’s eligibility and current offers</a>. Fees above exclude introductory rebates.
                 </p>
@@ -1076,8 +1077,8 @@ export default async function CardPage({
               <div><span>Other cards to examine</span><h2 className="cardpg-h2">Compare your alternatives</h2></div>
               <Link href="/credit-cards">Browse all {CARDS.length} cards →</Link>
             </div>
-            {isCostco && <p>With a qualifying service, the Rogers Red World Elite Mastercard earns 2% on eligible Canadian-dollar purchases. <a href="https://www.rogersbank.com/en/rogers_red_worldelite_mastercard_details/">Check Rogers Bank eligibility and rates</a>.</p>}
-            <div className="cardpg-alternatives">
+            {isCostco && <p className={editorial.note}>With a qualifying service, the Rogers Red World Elite Mastercard earns 2% on eligible Canadian-dollar purchases. <a href="https://www.rogersbank.com/en/rogers_red_worldelite_mastercard_details/">Check Rogers Bank eligibility and rates</a>.</p>}
+            <div className={isCostco ? `cardpg-alternatives ${editorial.pair}` : "cardpg-alternatives"}>
               {alternatives.map((alternative) => {
                 const alternativeBest = Math.max(...Object.values(alternative.rates));
                 return (
