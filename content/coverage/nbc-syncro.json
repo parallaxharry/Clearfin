@@ -1,0 +1,256 @@
+{
+  "slug": "nbc-syncro",
+  "cardId": "nbc-syncro",
+  "checkedAt": "2026-12-16",
+  "certificate": {
+    "url": "https://www.nbc.ca/content/dam/shared/pdf/cc/30958-insurance-certificate-713705-1-cc-mastercard.pdf",
+    "title": "Certificate of Insurance — National Bank Mastercard (Syncro)",
+    "version": "Downloaded December 16, 2026",
+    "insurer": "National Bank Life Insurance Company (Canassurance for Alberta residents)",
+    "quebecUrl": null
+  },
+  "coverages": {
+    "emergency-medical": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate of insurance (summary of insurance coverage, p. 2)"
+    },
+    "trip-cancellation": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate of insurance (summary of insurance coverage, p. 2)"
+    },
+    "trip-interruption": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate of insurance (summary of insurance coverage, p. 2)"
+    },
+    "flight-delay": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate of insurance (summary of insurance coverage, p. 2)"
+    },
+    "baggage-delay": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate of insurance (summary of insurance coverage, p. 2)"
+    },
+    "lost-baggage": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate of insurance (summary of insurance coverage, p. 2)"
+    },
+    "rental-car": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate of insurance (summary of insurance coverage, p. 2)"
+    },
+    "mobile-device": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate of insurance (summary of insurance coverage, p. 2)"
+    },
+    "purchase-protection": {
+      "status": "included",
+      "summary": "Covers most new items against theft or accidental damage for 90 days after purchase, up to $60,000 total for the life of the account (with extended warranty).",
+      "headlineLimit": 60000,
+      "limits": [
+        {
+          "label": "Covered for",
+          "value": "90 days from purchase"
+        },
+        {
+          "label": "Total for the life of the account (with extended warranty)",
+          "value": "$60,000"
+        }
+      ],
+      "whoIsCovered": "The cardmember, including items given as gifts",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the item?",
+          "options": [
+            {
+              "label": "All of it on my National Bank Syncro card",
+              "result": "ok"
+            },
+            {
+              "label": "Partly on my National Bank Syncro card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 9)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 9)."
+            }
+          ]
+        },
+        {
+          "id": "when",
+          "ask": "When did you buy it?",
+          "options": [
+            {
+              "label": "Within the last 90 days",
+              "result": "ok"
+            },
+            {
+              "label": "More than 90 days ago",
+              "result": "fail",
+              "why": "Coverage ends 90 days after purchase (p. 2 (summary))."
+            }
+          ]
+        },
+        {
+          "id": "what-happened",
+          "ask": "What happened?",
+          "options": [
+            {
+              "label": "Stolen, or accidentally damaged",
+              "result": "ok"
+            },
+            {
+              "label": "It went missing and I can't explain how",
+              "result": "fail",
+              "why": "Mysterious disappearance is excluded (pp. 9–14)."
+            },
+            {
+              "label": "It wore out or has a defect",
+              "result": "fail",
+              "why": "Wear and tear and defects are excluded (pp. 9–14)."
+            }
+          ]
+        },
+        {
+          "id": "item",
+          "ask": "What kind of item?",
+          "options": [
+            {
+              "label": "A new personal item",
+              "result": "ok"
+            },
+            {
+              "label": "Used, for business, or a vehicle or vehicle part",
+              "result": "fail",
+              "why": "These items are excluded (pp. 9–14)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Used items",
+        "Business items",
+        "Vehicles and their parts",
+        "Mysterious disappearance",
+        "Wear and tear and defects"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-888-235-2645"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-514-286-8345"
+          }
+        ],
+        "reportWithin": "Call within 90 days of the loss.",
+        "keep": [
+          "Original store receipt",
+          "Card statement",
+          "Police report for theft"
+        ]
+      },
+      "refs": "Purchase Protection and Extended Warranty, pp. 9–14"
+    },
+    "extended-warranty": {
+      "status": "included",
+      "summary": "Adds the original warranty period again, up to 1 extra year to the manufacturer's warranty on most new items paid with the card.",
+      "limits": [
+        {
+          "label": "Extra time",
+          "value": "the original warranty period again, up to 1 extra year"
+        }
+      ],
+      "whoIsCovered": "The cardmember",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the item?",
+          "options": [
+            {
+              "label": "All of it on my National Bank Syncro card",
+              "result": "ok"
+            },
+            {
+              "label": "Partly on my National Bank Syncro card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 9)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 9)."
+            }
+          ]
+        },
+        {
+          "id": "warranty",
+          "ask": "Does it have a manufacturer's warranty valid in Canada?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No, or only a store or third-party warranty",
+              "result": "fail",
+              "why": "The plan extends an original manufacturer's warranty (p. 2 (summary))."
+            }
+          ]
+        },
+        {
+          "id": "expired",
+          "ask": "Has the original warranty ended?",
+          "options": [
+            {
+              "label": "Yes, within the extension period",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "fail",
+              "why": "Claim with the manufacturer first; the extension starts when it ends (p. 2 (summary))."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Used items",
+        "Business items",
+        "Vehicles and their parts",
+        "Dealer and third-party warranties"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-888-235-2645"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-514-286-8345"
+          }
+        ],
+        "reportWithin": "Call before any repairs.",
+        "keep": [
+          "Original store receipt",
+          "Card statement",
+          "The manufacturer's warranty"
+        ]
+      },
+      "refs": "Purchase Protection and Extended Warranty, pp. 9–14"
+    },
+    "hotel-burglary": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate of insurance (summary of insurance coverage, p. 2)"
+    },
+    "travel-accident": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate of insurance (summary of insurance coverage, p. 2)"
+    }
+  }
+}

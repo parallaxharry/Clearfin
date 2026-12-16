@@ -1,0 +1,1096 @@
+{
+  "slug": "nbc-world-mastercard",
+  "cardId": "nbc-world-mastercard",
+  "checkedAt": "2026-12-16",
+  "certificate": {
+    "url": "https://www.nbc.ca/content/dam/shared/pdf/cc/32051-insurance-certificate-713705-3-cc-world.pdf",
+    "title": "Certificate of Insurance — National Bank World Mastercard",
+    "version": "Downloaded December 16, 2026",
+    "insurer": "National Bank Life Insurance Company (Canassurance for Alberta residents)",
+    "quebecUrl": null
+  },
+  "coverages": {
+    "emergency-medical": {
+      "status": "included",
+      "summary": "Up to $5,000,000 per person for emergency medical costs on trips outside your province of up to 60 days if you're 54 or under. 31 days from age 55 to 64. 15 days from age 65 to 75. Not covered from age 76. You don't need to have paid for the trip with the card. A trip longer than your age allows isn't covered at all.",
+      "headlineLimit": 5000000,
+      "limits": [
+        {
+          "label": "Per person",
+          "value": "$5,000,000"
+        },
+        {
+          "label": "Days covered, age 54 or under",
+          "value": "Trips of up to 60 days"
+        },
+        {
+          "label": "Days covered, age 55 to 64",
+          "value": "Trips of up to 31 days"
+        },
+        {
+          "label": "Days covered, age 65 to 75",
+          "value": "Trips of up to 15 days"
+        },
+        {
+          "label": "Days covered, age 76 or older",
+          "value": "Not covered"
+        }
+      ],
+      "whoIsCovered": "Primary cardholder, a spouse travelling with them and dependent children (under 76 on departure)",
+      "questions": [
+        {
+          "id": "age-day",
+          "ask": "How old were you when you left your province, and how many days into the trip are you (counting the day you left)?",
+          "options": [
+            {
+              "label": "Age 54 or under, within the first 60 days",
+              "result": "ok"
+            },
+            {
+              "label": "Age 54 or under, past day 60",
+              "result": "fail",
+              "why": "Coverage ends after the first 60 days for this age (p. 2 (summary))."
+            },
+            {
+              "label": "Age 55 to 64, within the first 31 days",
+              "result": "ok"
+            },
+            {
+              "label": "Age 55 to 64, past day 31",
+              "result": "fail",
+              "why": "Coverage ends after the first 31 days for this age (p. 2 (summary))."
+            },
+            {
+              "label": "Age 65 to 75, within the first 15 days",
+              "result": "ok"
+            },
+            {
+              "label": "Age 65 to 75, past day 15",
+              "result": "fail",
+              "why": "Coverage ends after the first 15 days for this age (p. 2 (summary))."
+            },
+            {
+              "label": "Age 76 or older",
+              "result": "fail",
+              "why": "Travellers 76 and older aren't covered (p. 2 (summary))."
+            }
+          ]
+        },
+        {
+          "id": "health-plan",
+          "ask": "Do you have a valid provincial or territorial health plan?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "fail",
+              "why": "Coverage requires a government health insurance plan (p. 2 (summary))."
+            }
+          ]
+        },
+        {
+          "id": "preexisting",
+          "ask": "In the 3 months before leaving (6 months if you're 61 or over), did you see a doctor, go to hospital, or start or change a medication or treatment for this condition?",
+          "options": [
+            {
+              "label": "No, it's a new illness or injury, or the condition was stable",
+              "result": "ok"
+            },
+            {
+              "label": "Yes",
+              "result": "fail",
+              "why": "Conditions with a consultation, hospital stay or medication change in that period are excluded (p. 33)."
+            },
+            {
+              "label": "Not sure",
+              "result": "check",
+              "why": "Routine follow-ups and some medication changes don't count (p. 33). Call the assistance provider."
+            }
+          ]
+        },
+        {
+          "id": "called",
+          "ask": "Have you called the assistance line before getting treatment?",
+          "options": [
+            {
+              "label": "Yes, or I'm calling now",
+              "result": "ok"
+            },
+            {
+              "label": "No, I was already treated without calling",
+              "result": "check",
+              "why": "Some expenses are only covered if the assistance provider approved them first (p. 38) (p. 38). Call as soon as you can."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Pre-existing conditions that weren't stable before the trip",
+        "Non-emergency or elective treatment",
+        "Pregnancy close to the due date",
+        "Injury while impaired by drugs or alcohol",
+        "Risky sports and activities"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-888-235-2645"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-514-286-8345"
+          }
+        ],
+        "reportWithin": "Call the assistance line before treatment. File the claim within 90 days of getting home.",
+        "keep": [
+          "Original itemized medical bills and receipts",
+          "Proof of departure and return dates",
+          "A copy of your provincial health card",
+          "Details of any other insurance"
+        ]
+      },
+      "refs": "Emergency Medical Care (EMC) Outside of the Province of Residence, pp. 26–38"
+    },
+    "trip-cancellation": {
+      "status": "included",
+      "summary": "Up to $2,500 per person, for non-refundable travel you have to cancel before leaving for a covered reason such as illness or a death in the family. Any part of the trip on the card.",
+      "headlineLimit": 2500,
+      "limits": [
+        {
+          "label": "Per person",
+          "value": "$2,500"
+        }
+      ],
+      "whoIsCovered": "Primary cardholder, a spouse travelling with them and dependent children",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the trip?",
+          "options": [
+            {
+              "label": "All or part of it on my National Bank World card",
+              "result": "ok"
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "At least part of the cost must be charged to the card (p. 40)."
+            }
+          ]
+        },
+        {
+          "id": "reason",
+          "ask": "Why are you cancelling?",
+          "options": [
+            {
+              "label": "Sudden illness, injury or death (me, a travelling companion or family)",
+              "result": "ok"
+            },
+            {
+              "label": "A Canadian government warning against travel to my destination, issued after I booked",
+              "result": "ok"
+            },
+            {
+              "label": "Jury duty or a subpoena",
+              "result": "ok"
+            },
+            {
+              "label": "A job loss",
+              "result": "ok"
+            },
+            {
+              "label": "A job transfer",
+              "result": "ok"
+            },
+            {
+              "label": "Our home became unlivable",
+              "result": "ok"
+            },
+            {
+              "label": "Quarantine",
+              "result": "ok"
+            },
+            {
+              "label": "Something else (changed plans, cost, worry about travelling)",
+              "result": "fail",
+              "why": "Only the covered reasons listed in the certificate count (pp. 39–47)."
+            }
+          ]
+        },
+        {
+          "id": "preexisting",
+          "ask": "If the reason is a medical condition: was it stable before you booked and left?",
+          "options": [
+            {
+              "label": "It isn't a medical reason, or no",
+              "result": "ok"
+            },
+            {
+              "label": "Yes",
+              "result": "fail",
+              "why": "Pre-existing condition exclusions apply (pp. 39–47)."
+            },
+            {
+              "label": "Not sure",
+              "result": "check",
+              "why": "Check the pre-existing condition rules (pp. 39–47) and call the assistance provider."
+            }
+          ]
+        },
+        {
+          "id": "told",
+          "ask": "Have you cancelled with the travel supplier and called the insurer?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "Not yet",
+              "result": "check",
+              "why": "Cancel with the travel provider and call the assistance provider as soon as the reason arises."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Pre-existing conditions that weren't stable before booking",
+        "Reasons you knew about when you booked",
+        "Any reason not on the covered list",
+        "Pregnancy close to the due date"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-888-235-2645"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-514-286-8345"
+          }
+        ],
+        "reportWithin": "File the claim within 90 days of the reason arising.",
+        "keep": [
+          "Invoices and receipts for the trip",
+          "Card statement showing the charge",
+          "Proof of the reason (doctor's note, death certificate, notice)",
+          "Unused tickets and vouchers"
+        ]
+      },
+      "refs": "Trip Cancellation or Interruption, pp. 39–47"
+    },
+    "trip-interruption": {
+      "status": "included",
+      "summary": "Up to $5,000 per person, for the extra fare home and the unused non-refundable part of your trip when a covered reason cuts it short. Any part of the trip on the card.",
+      "headlineLimit": 5000,
+      "limits": [
+        {
+          "label": "Per person",
+          "value": "$5,000"
+        }
+      ],
+      "whoIsCovered": "Primary cardholder, a spouse travelling with them and dependent children",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the trip?",
+          "options": [
+            {
+              "label": "All or part of it on my National Bank World card",
+              "result": "ok"
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "At least part of the cost must be charged to the card (p. 40)."
+            }
+          ]
+        },
+        {
+          "id": "reason",
+          "ask": "Why was the trip cut short?",
+          "options": [
+            {
+              "label": "Sudden illness, injury or death (me, a travelling companion or family)",
+              "result": "ok"
+            },
+            {
+              "label": "A Canadian government warning against travel to my destination, issued after I booked",
+              "result": "ok"
+            },
+            {
+              "label": "Something else (changed plans, cost, worry about travelling)",
+              "result": "fail",
+              "why": "Only the covered reasons listed in the certificate count (pp. 39–47)."
+            }
+          ]
+        },
+        {
+          "id": "preexisting",
+          "ask": "If the reason is a medical condition: was it stable before you booked and left?",
+          "options": [
+            {
+              "label": "It isn't a medical reason, or no",
+              "result": "ok"
+            },
+            {
+              "label": "Yes",
+              "result": "fail",
+              "why": "Pre-existing condition exclusions apply (pp. 39–47)."
+            },
+            {
+              "label": "Not sure",
+              "result": "check",
+              "why": "Check the pre-existing condition rules (pp. 39–47) and call the assistance provider."
+            }
+          ]
+        },
+        {
+          "id": "told",
+          "ask": "Have you called the insurer's assistance line?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "Not yet",
+              "result": "check",
+              "why": "Call the assistance provider before changing your plans."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Pre-existing conditions that weren't stable before booking",
+        "Reasons you knew about when you booked",
+        "Any reason not on the covered list",
+        "Pregnancy close to the due date"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-888-235-2645"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-514-286-8345"
+          }
+        ],
+        "reportWithin": "File the claim within 90 days of the reason arising.",
+        "keep": [
+          "Invoices and receipts for the trip",
+          "Card statement showing the charge",
+          "Proof of the reason (doctor's note, death certificate, notice)",
+          "Unused tickets and vouchers"
+        ]
+      },
+      "refs": "Trip Cancellation or Interruption, pp. 39–47"
+    },
+    "flight-delay": {
+      "status": "included",
+      "summary": "Up to $500 per person for hotel, meals and calls when your departing flight is delayed more than 4 hours. Part of the trip must be charged to the card.",
+      "headlineLimit": 500,
+      "limits": [
+        {
+          "label": "Per person",
+          "value": "$500"
+        },
+        {
+          "label": "Delay needed",
+          "value": "4 hours or more"
+        }
+      ],
+      "waitingPeriod": "4 hours",
+      "whoIsCovered": "Primary cardholder, a spouse travelling with them and dependent children",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the flight?",
+          "options": [
+            {
+              "label": "All or part of it on my National Bank World card",
+              "result": "ok"
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "At least part of the cost must be charged to the card (p. 40; p. 42)."
+            }
+          ]
+        },
+        {
+          "id": "delay",
+          "ask": "How long is the delay?",
+          "options": [
+            {
+              "label": "4 hours or more",
+              "result": "ok"
+            },
+            {
+              "label": "Less than 4 hours",
+              "result": "fail",
+              "why": "The delay must be 4 hours or more (p. 42)."
+            }
+          ]
+        },
+        {
+          "id": "spent",
+          "ask": "What did you spend on?",
+          "options": [
+            {
+              "label": "Hotel, meals, or essentials",
+              "result": "ok"
+            },
+            {
+              "label": "Something else, like a new flight",
+              "result": "check",
+              "why": "Only reasonable hotel, meal and sundry costs are paid back (p. 42)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Delays you knew about before leaving",
+        "Costs the airline paid back",
+        "Replacement flights"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-888-235-2645"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-514-286-8345"
+          }
+        ],
+        "reportWithin": "File within 90 days of the delay.",
+        "keep": [
+          "Ticket and card statement",
+          "The airline's written confirmation of the delay",
+          "Itemized receipts"
+        ]
+      },
+      "refs": "Trip Cancellation or Interruption, pp. 39–47"
+    },
+    "baggage-delay": {
+      "status": "included",
+      "summary": "Up to $500 per person for essential clothing and toiletries when your checked bag is more than 6 hours late.",
+      "headlineLimit": 500,
+      "limits": [
+        {
+          "label": "Per person",
+          "value": "$500"
+        },
+        {
+          "label": "Delay needed",
+          "value": "More than 6 hours"
+        }
+      ],
+      "waitingPeriod": "6 hours",
+      "whoIsCovered": "Cardholder and travel companions",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the fare?",
+          "options": [
+            {
+              "label": "All of it on my National Bank World card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 48)."
+            },
+            {
+              "label": "Partly on my National Bank World card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 48)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 48)."
+            }
+          ]
+        },
+        {
+          "id": "late",
+          "ask": "How late is the bag?",
+          "options": [
+            {
+              "label": "More than 6 hours after I landed",
+              "result": "ok"
+            },
+            {
+              "label": "Less than 6 hours",
+              "result": "fail",
+              "why": "The bag must be more than 6 hours late (p. 48)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Items bought after the bag came back",
+        "Carry-on bags",
+        "Cash, tickets and documents"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-888-235-2645"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-514-286-8345"
+          }
+        ],
+        "reportWithin": "File within 90 days.",
+        "keep": [
+          "Ticket and card statement",
+          "The airline's written statement of the delay",
+          "Itemized receipts"
+        ]
+      },
+      "refs": "Delayed, Lost, Damaged or Stolen Baggage, pp. 48–51"
+    },
+    "lost-baggage": {
+      "status": "included",
+      "summary": "Up to $1,000 per person when the airline or other carrier loses your bags for good or they're stolen in transit.",
+      "headlineLimit": 1000,
+      "limits": [
+        {
+          "label": "Per person",
+          "value": "$1,000"
+        },
+        {
+          "label": "Per item",
+          "value": "$250"
+        }
+      ],
+      "whoIsCovered": "Cardholder and travel companions",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the fare?",
+          "options": [
+            {
+              "label": "All or part of it on my National Bank World card",
+              "result": "ok"
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "At least part of the cost must be charged to the card (p. 48)."
+            }
+          ]
+        },
+        {
+          "id": "what",
+          "ask": "What was lost?",
+          "options": [
+            {
+              "label": "Clothing and ordinary personal items",
+              "result": "ok"
+            },
+            {
+              "label": "Something on the excluded list: items the certificate excludes",
+              "result": "check",
+              "why": "Some items are excluded or capped (pp. 48–51)."
+            }
+          ]
+        },
+        {
+          "id": "carrier",
+          "ask": "Have you filed a claim with the carrier?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "Not yet",
+              "result": "check",
+              "why": "This coverage pays after the carrier's own payment. File with the carrier first."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Items the certificate excludes"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-888-235-2645"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-514-286-8345"
+          }
+        ],
+        "reportWithin": "File within 90 days.",
+        "keep": [
+          "Ticket and baggage tag",
+          "Card statement",
+          "The carrier's report and payout",
+          "List of items and values"
+        ]
+      },
+      "refs": "Delayed, Lost, Damaged or Stolen Baggage, pp. 48–51"
+    },
+    "rental-car": {
+      "status": "included",
+      "summary": "Covers theft of and damage to a rental car with an MSRP up to $65,000, rented for 48 days or less, when you pay with the card and decline the agency's collision damage waiver.",
+      "headlineLimit": 65000,
+      "limits": [
+        {
+          "label": "Vehicle value",
+          "value": "MSRP up to $65,000"
+        },
+        {
+          "label": "Longest rental",
+          "value": "48 consecutive days"
+        }
+      ],
+      "whoIsCovered": "The cardmember and drivers allowed under the rental agreement",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the rental?",
+          "options": [
+            {
+              "label": "All of it on my National Bank World card",
+              "result": "ok"
+            },
+            {
+              "label": "À la carte Rewards points, with any balance on my National Bank World card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with À la carte Rewards points (p. 21)."
+            },
+            {
+              "label": "Partly on my National Bank World card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with À la carte Rewards points (p. 21)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with À la carte Rewards points (p. 21)."
+            }
+          ]
+        },
+        {
+          "id": "cdw",
+          "ask": "Did you decline the rental agency's collision or loss damage waiver?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No, I bought it",
+              "result": "fail",
+              "why": "You must decline the agency's CDW/LDW (pp. 21–25)."
+            }
+          ]
+        },
+        {
+          "id": "vehicle",
+          "ask": "What kind of vehicle?",
+          "options": [
+            {
+              "label": "A regular car, SUV or minivan",
+              "result": "ok"
+            },
+            {
+              "label": "A pickup, cargo van, motorcycle, RV, exotic car or anything over $65,000 MSRP",
+              "result": "fail",
+              "why": "These vehicles are excluded (p. 21)."
+            }
+          ]
+        },
+        {
+          "id": "days",
+          "ask": "How long is the rental?",
+          "options": [
+            {
+              "label": "48 days or fewer",
+              "result": "ok"
+            },
+            {
+              "label": "More than 48 days",
+              "result": "fail",
+              "why": "Rentals longer than 48 days aren't covered (p. 3 (summary))."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Trucks, vans, exotic and high-value vehicles",
+        "Rentals over 48 days",
+        "Injury and damage to others",
+        "Driving against the rental contract"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-888-235-2645"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-514-286-8345"
+          }
+        ],
+        "reportWithin": "Call the assistance provider as soon as possible after the loss.",
+        "keep": [
+          "Rental agreement and final bill",
+          "Card statement",
+          "Damage report and repair estimate",
+          "Police report for theft"
+        ]
+      },
+      "refs": "Vehicle Rental, pp. 21–25"
+    },
+    "mobile-device": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate of insurance (summary of insurance coverage, p. 2)"
+    },
+    "purchase-protection": {
+      "status": "included",
+      "summary": "Covers most new items against theft or accidental damage for 180 days after purchase, up to $60,000 total for the life of the account (with extended warranty).",
+      "headlineLimit": 60000,
+      "limits": [
+        {
+          "label": "Covered for",
+          "value": "180 days from purchase"
+        },
+        {
+          "label": "Total for the life of the account (with extended warranty)",
+          "value": "$60,000"
+        }
+      ],
+      "whoIsCovered": "The cardmember, including items given as gifts",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the item?",
+          "options": [
+            {
+              "label": "All of it on my National Bank World card",
+              "result": "ok"
+            },
+            {
+              "label": "À la carte Rewards points, with any balance on my National Bank World card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with À la carte Rewards points (p. 16)."
+            },
+            {
+              "label": "Partly on my National Bank World card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with À la carte Rewards points (p. 16)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with À la carte Rewards points (p. 16)."
+            }
+          ]
+        },
+        {
+          "id": "when",
+          "ask": "When did you buy it?",
+          "options": [
+            {
+              "label": "Within the last 180 days",
+              "result": "ok"
+            },
+            {
+              "label": "More than 180 days ago",
+              "result": "fail",
+              "why": "Coverage ends 180 days after purchase (p. 2 (summary))."
+            }
+          ]
+        },
+        {
+          "id": "what-happened",
+          "ask": "What happened?",
+          "options": [
+            {
+              "label": "Stolen, or accidentally damaged",
+              "result": "ok"
+            },
+            {
+              "label": "It went missing and I can't explain how",
+              "result": "fail",
+              "why": "Mysterious disappearance is excluded (pp. 16–20)."
+            },
+            {
+              "label": "It wore out or has a defect",
+              "result": "fail",
+              "why": "Wear and tear and defects are excluded (pp. 16–20)."
+            }
+          ]
+        },
+        {
+          "id": "item",
+          "ask": "What kind of item?",
+          "options": [
+            {
+              "label": "A new personal item",
+              "result": "ok"
+            },
+            {
+              "label": "Used, for business, or a vehicle or vehicle part",
+              "result": "fail",
+              "why": "These items are excluded (pp. 16–20)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Used items",
+        "Business items",
+        "Vehicles and their parts",
+        "Mysterious disappearance",
+        "Wear and tear and defects"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-888-235-2645"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-514-286-8345"
+          }
+        ],
+        "reportWithin": "Call within 90 days of the loss.",
+        "keep": [
+          "Original store receipt",
+          "Card statement",
+          "Police report for theft"
+        ]
+      },
+      "refs": "Purchase Protection and Extended Warranty, pp. 16–20"
+    },
+    "extended-warranty": {
+      "status": "included",
+      "summary": "Adds twice the original warranty period, up to 2 extra years to the manufacturer's warranty on most new items paid with the card.",
+      "limits": [
+        {
+          "label": "Extra time",
+          "value": "twice the original warranty period, up to 2 extra years"
+        }
+      ],
+      "whoIsCovered": "The cardmember",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the item?",
+          "options": [
+            {
+              "label": "All of it on my National Bank World card",
+              "result": "ok"
+            },
+            {
+              "label": "À la carte Rewards points, with any balance on my National Bank World card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with À la carte Rewards points (p. 16)."
+            },
+            {
+              "label": "Partly on my National Bank World card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with À la carte Rewards points (p. 16)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card or paid with À la carte Rewards points (p. 16)."
+            }
+          ]
+        },
+        {
+          "id": "warranty",
+          "ask": "Does it have a manufacturer's warranty valid in Canada?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No, or only a store or third-party warranty",
+              "result": "fail",
+              "why": "The plan extends an original manufacturer's warranty (p. 2 (summary))."
+            }
+          ]
+        },
+        {
+          "id": "expired",
+          "ask": "Has the original warranty ended?",
+          "options": [
+            {
+              "label": "Yes, within the extension period",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "fail",
+              "why": "Claim with the manufacturer first; the extension starts when it ends (p. 2 (summary))."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Used items",
+        "Business items",
+        "Vehicles and their parts",
+        "Dealer and third-party warranties"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-888-235-2645"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-514-286-8345"
+          }
+        ],
+        "reportWithin": "Call before any repairs.",
+        "keep": [
+          "Original store receipt",
+          "Card statement",
+          "The manufacturer's warranty"
+        ]
+      },
+      "refs": "Purchase Protection and Extended Warranty, pp. 16–20"
+    },
+    "hotel-burglary": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate of insurance (summary of insurance coverage, p. 2)"
+    },
+    "travel-accident": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate of insurance (summary of insurance coverage, p. 2)"
+    }
+  },
+  "trip": {
+    "medical": {
+      "maxPerPerson": 5000000,
+      "daysByAge": [
+        {
+          "maxAge": 54,
+          "days": 60
+        },
+        {
+          "maxAge": 64,
+          "days": 31
+        },
+        {
+          "maxAge": 75,
+          "days": 15
+        },
+        {
+          "maxAge": 120,
+          "days": 0
+        }
+      ],
+      "longerTrips": "not-covered",
+      "payment": {
+        "card": "none",
+        "ownPoints": "covered",
+        "otherPoints": "covered"
+      },
+      "conditions": [
+        "If the trip is longer than your age band allows, the whole trip isn't covered",
+        "Pre-existing condition rules apply"
+      ],
+      "refs": "p. 2 (summary)"
+    },
+    "cancellation": {
+      "perPerson": 2500,
+      "perTrip": null,
+      "payment": {
+        "card": "partial",
+        "ownPoints": "not-covered",
+        "otherPoints": "not-covered"
+      },
+      "cardPortionOnly": false,
+      "refs": "p. 40; p. 2 (summary)"
+    },
+    "interruption": {
+      "perPerson": 5000,
+      "perTrip": null,
+      "payment": {
+        "card": "partial",
+        "ownPoints": "not-covered",
+        "otherPoints": "not-covered"
+      },
+      "cardPortionOnly": false,
+      "refs": "p. 40; p. 2 (summary)"
+    },
+    "familyOnly": true,
+    "otherTravel": {
+      "rental-car": {
+        "payment": {
+          "card": "full",
+          "ownPoints": "covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 21"
+      },
+      "flight-delay": {
+        "payment": {
+          "card": "partial",
+          "ownPoints": "not-covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 40"
+      },
+      "baggage-delay": {
+        "payment": {
+          "card": "full",
+          "ownPoints": "not-covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 48"
+      },
+      "lost-baggage": {
+        "payment": {
+          "card": "partial",
+          "ownPoints": "not-covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 48"
+      }
+    },
+    "refs": "National Bank World Mastercard"
+  }
+}
