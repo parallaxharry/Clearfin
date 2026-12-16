@@ -50,6 +50,8 @@ export interface CoverageFile {
   checkedAt: string;
   certificate: { url: string; title: string; version: string; insurer: string; quebecUrl: string | null };
   coverages: Partial<Record<SituationSlug, CoverageEntry>>;
+  /** Exact numbers for the trip planner. Absent = card not in the planner. */
+  trip?: TripBlock;
 }
 
 export type Verdict = { result: "met" | "fail" | "check" | "incomplete"; reasons: string[] };
@@ -121,4 +123,135 @@ export function insuranceItemsFromCoverage(file: Pick<CoverageFile, "coverages">
     const entry = file.coverages[situation.slug];
     return entry?.status === "included" ? [{ title: situation.name, description: entry.summary }] : [];
   });
+}
+
+/* ---------- Trip planner ---------- */
+
+export type CardRule = "none" | "full" | "partial" | { minShare: number };
+export type PointsRule = "covered" | "taxes-on-card" | "not-covered" | "unclear";
+/** How the trip must be paid for this coverage to apply. */
+export interface PaymentTerms { card: CardRule; ownPoints: PointsRule; otherPoints: PointsRule }
+export interface MedicalTrip {
+  maxPerPerson: number;
+  /** Ascending maxAge. Older than the last band → 0 days. */
+  daysByAge: { maxAge: number; days: number }[];
+  longerTrips: "first-days-only" | "not-covered";
+  payment: PaymentTerms;
+  conditions: string[];
+  topUpPhone?: string;
+  refs: string;
+}
+export interface TripLimit { perPerson: number; perTrip: number; payment: PaymentTerms; refs: string }
+export const TRAVEL_SITUATIONS = ["flight-delay", "baggage-delay", "lost-baggage", "hotel-burglary", "rental-car", "travel-accident"] as const;
+export type TravelSituation = (typeof TRAVEL_SITUATIONS)[number];
+export interface TripBlock {
+  medical: MedicalTrip | null;
+  cancellation: TripLimit | null;
+  interruption: TripLimit | null;
+  /** Only the cardmember, spouse and dependent children are insured. */
+  familyOnly: boolean;
+  /** Certificate doesn't say whether points moved to another program count. */
+  transferUnclear?: boolean;
+  otherTravel: Partial<Record<TravelSituation, { payment: PaymentTerms; refs: string }>>;
+  refs: string;
+}
+
+export type PaidWith = "card" | "own-points" | "own-points-only" | "other-points" | "partly" | "other" | "not-booked";
+export type PaymentCheck = "met" | "not-met" | "check";
+export interface TripInput { paidWith: PaidWith; cost: number; travellers: number; allFamily: boolean; days: number; oldestAge: number }
+export type PartStatus = "covered" | "partly" | "not-covered" | "not-included" | "payment-not-met" | "check" | "needs-cost" | "needs-days";
+export interface LimitResult { status: PartStatus; amountCovered: number; shortBy: number }
+export interface TripResult {
+  medical: { status: PartStatus; daysCovered: number; maxPerPerson: number | null };
+  cancellation: LimitResult;
+  interruption: LimitResult;
+  otherTravel: { slug: TravelSituation; payment: PaymentCheck }[];
+  familyNote: boolean;
+  coversWholeTrip: boolean;
+  coversAllMedicalDays: boolean;
+}
+
+function pointsCheck(rule: PointsRule, taxesOnCard: boolean | null): PaymentCheck {
+  if (rule === "covered") return "met";
+  if (rule === "not-covered") return "not-met";
+  if (rule === "unclear") return "check";
+  // taxes-on-card: null = we don't know where the taxes went
+  return taxesOnCard === null ? "check" : taxesOnCard ? "met" : "not-met";
+}
+
+/** Whether the way the trip was paid meets one coverage's payment terms. */
+export function checkPayment(terms: PaymentTerms, paidWith: PaidWith): PaymentCheck {
+  if (terms.card === "none") return "met";
+  switch (paidWith) {
+    case "card":
+    case "not-booked":
+      return "met";
+    case "partly":
+      if (terms.card === "partial") return "met";
+      return typeof terms.card === "object" ? "check" : "not-met";
+    case "own-points":
+      return pointsCheck(terms.ownPoints, true);
+    case "own-points-only":
+      return pointsCheck(terms.ownPoints, false);
+    case "other-points":
+      return pointsCheck(terms.otherPoints, null);
+    default:
+      return "not-met";
+  }
+}
+
+function planLimit(limit: TripLimit | null, input: TripInput): LimitResult {
+  const cost = Math.max(0, input.cost || 0);
+  if (!limit) return { status: "not-included", amountCovered: 0, shortBy: cost };
+  if (cost <= 0) return { status: "needs-cost", amountCovered: 0, shortBy: 0 };
+  const pay = checkPayment(limit.payment, input.paidWith);
+  if (pay === "not-met") return { status: "payment-not-met", amountCovered: 0, shortBy: cost };
+  const travellers = Math.max(1, Math.floor(input.travellers || 1));
+  const amountCovered = Math.min(cost, limit.perPerson * travellers, limit.perTrip);
+  const shortBy = cost - amountCovered;
+  return { status: pay === "check" ? "check" : shortBy > 0 ? "partly" : "covered", amountCovered, shortBy };
+}
+
+/** Days and dollars a card's certificate covers for one trip. Pure. */
+export function planTrip(trip: TripBlock, input: TripInput): TripResult {
+  const med = trip.medical;
+  let medical: TripResult["medical"];
+  if (!med) {
+    medical = { status: "not-included", daysCovered: 0, maxPerPerson: null };
+  } else if (!(input.days > 0)) {
+    medical = { status: "needs-days", daysCovered: 0, maxPerPerson: med.maxPerPerson };
+  } else {
+    const pay = checkPayment(med.payment, input.paidWith);
+    const band = med.daysByAge.find((b) => input.oldestAge <= b.maxAge);
+    const bandDays = band ? band.days : 0;
+    let status: PartStatus;
+    let daysCovered: number;
+    if (pay === "not-met") [status, daysCovered] = ["payment-not-met", 0];
+    else if (bandDays <= 0) [status, daysCovered] = ["not-covered", 0];
+    else if (input.days <= bandDays) [status, daysCovered] = ["covered", input.days];
+    else if (med.longerTrips === "first-days-only") [status, daysCovered] = ["partly", bandDays];
+    else [status, daysCovered] = ["not-covered", 0];
+    if (pay === "check" && status !== "not-covered") status = "check";
+    medical = { status, daysCovered, maxPerPerson: med.maxPerPerson };
+  }
+  const cancellation = planLimit(trip.cancellation, input);
+  const interruption = planLimit(trip.interruption, input);
+  const otherTravel = TRAVEL_SITUATIONS.filter((slug) => trip.otherTravel?.[slug]).map((slug) => ({
+    slug,
+    payment: checkPayment(trip.otherTravel[slug]!.payment, input.paidWith),
+  }));
+  const coversAllMedicalDays = medical.status === "covered";
+  return {
+    medical,
+    cancellation,
+    interruption,
+    otherTravel,
+    familyNote: trip.familyOnly && !input.allFamily,
+    coversAllMedicalDays,
+    coversWholeTrip: coversAllMedicalDays && (!(input.cost > 0) || cancellation.status === "covered"),
+  };
+}
+
+export function tripHeadline(daysCovered: number, days: number): string {
+  return `Your card's certificate covers ${daysCovered} of ${days} days`;
 }

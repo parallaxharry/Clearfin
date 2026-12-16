@@ -1,4 +1,4 @@
-import { SITUATIONS } from "@/lib/coverageModel";
+import { SITUATIONS, TRAVEL_SITUATIONS } from "@/lib/coverageModel";
 
 /*
  * Checks one parsed content/coverage/*.json file. Returns every problem found,
@@ -8,7 +8,7 @@ import { SITUATIONS } from "@/lib/coverageModel";
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
-const RESERVED_SLUGS = new Set(["situation"]);
+const RESERVED_SLUGS = new Set(["situation", "trip-planner"]);
 const SITUATION_SLUGS = new Set<string>(SITUATIONS.map((s) => s.slug));
 
 type Obj = Record<string, unknown>;
@@ -28,6 +28,75 @@ const isHttps = (v: unknown) => typeof v === "string" && /^https:\/\/\S+$/.test(
 function checkLabelValues(value: unknown, where: string, errors: string[]) {
   if (!Array.isArray(value) || value.some((x) => !isObj(x) || !isText(x.label) || !isText(x.value)))
     errors.push(`${where} must be a list of {label, value}`);
+}
+
+const POINTS_RULES = ["covered", "taxes-on-card", "not-covered", "unclear"];
+const isPositive = (v: unknown) => typeof v === "number" && Number.isFinite(v) && v > 0;
+
+function checkPayment(value: unknown, where: string, errors: string[]) {
+  const ok =
+    isObj(value) &&
+    (["none", "full", "partial"].includes(value.card as string) ||
+      (isObj(value.card) && typeof value.card.minShare === "number" && value.card.minShare > 0 && value.card.minShare <= 1)) &&
+    POINTS_RULES.includes(value.ownPoints as string) &&
+    POINTS_RULES.includes(value.otherPoints as string);
+  if (!ok) errors.push(`${where} must be {card: none|full|partial|{minShare}, ownPoints, otherPoints: ${POINTS_RULES.join("|")}}`);
+}
+
+function checkTrip(trip: unknown, errors: string[]) {
+  if (!isObj(trip)) {
+    errors.push("trip must be an object");
+    return;
+  }
+  if (!isText(trip.refs)) errors.push("trip.refs is required");
+  if (typeof trip.familyOnly !== "boolean") errors.push("trip.familyOnly must be true or false");
+  const med = trip.medical;
+  if (med !== null) {
+    if (!isObj(med)) errors.push("trip.medical must be an object or null");
+    else {
+      if (!isPositive(med.maxPerPerson)) errors.push("trip.medical.maxPerPerson must be a positive number");
+      const bands = med.daysByAge;
+      const bandsOk =
+        Array.isArray(bands) &&
+        bands.length > 0 &&
+        bands.every((b, i) =>
+          isObj(b) && Number.isInteger(b.days) && (b.days as number) >= 0 && Number.isInteger(b.maxAge) &&
+          (i === 0 || (b.maxAge as number) > ((bands[i - 1] as Obj).maxAge as number)));
+      if (!bandsOk) errors.push("trip.medical.daysByAge must be bands with strictly ascending maxAge and days ≥ 0");
+      if (!["first-days-only", "not-covered"].includes(med.longerTrips as string))
+        errors.push("trip.medical.longerTrips must be first-days-only|not-covered");
+      if (!Array.isArray(med.conditions) || med.conditions.some((x) => !isText(x)))
+        errors.push("trip.medical.conditions must be a list of text");
+      checkPayment(med.payment, "trip.medical.payment", errors);
+      if (!isText(med.refs)) errors.push("trip.medical.refs is required");
+    }
+  }
+  for (const part of ["cancellation", "interruption"] as const) {
+    const lim = trip[part];
+    if (lim === null) continue;
+    if (!isObj(lim)) {
+      errors.push(`trip.${part} must be an object or null`);
+      continue;
+    }
+    for (const k of ["perPerson", "perTrip"]) if (!isPositive(lim[k])) errors.push(`trip.${part}.${k} must be a positive number`);
+    checkPayment(lim.payment, `trip.${part}.payment`, errors);
+    if (!isText(lim.refs)) errors.push(`trip.${part}.refs is required`);
+  }
+  if (!isObj(trip.otherTravel)) errors.push("trip.otherTravel must be an object");
+  else
+    for (const [slug, entry] of Object.entries(trip.otherTravel)) {
+      const where = `trip.otherTravel.${slug}`;
+      if (!(TRAVEL_SITUATIONS as readonly string[]).includes(slug)) {
+        errors.push(`${where} is not a travel coverage the planner shows`);
+        continue;
+      }
+      if (!isObj(entry)) {
+        errors.push(`${where} must be an object`);
+        continue;
+      }
+      checkPayment(entry.payment, `${where}.payment`, errors);
+      if (!isText(entry.refs)) errors.push(`${where}.refs is required`);
+    }
 }
 
 function checkIncluded(entry: Obj, where: string, errors: string[]) {
@@ -98,6 +167,8 @@ export function validateCoverageFile(raw: unknown, fileName: string, today: Date
     if (cert.quebecUrl !== null && cert.quebecUrl !== undefined && !isHttps(cert.quebecUrl))
       errors.push("certificate.quebecUrl must be an https URL or null");
   }
+
+  if (raw.trip !== undefined) checkTrip(raw.trip, errors);
 
   const coverages = raw.coverages;
   if (!isObj(coverages) || Object.keys(coverages).length === 0) {
