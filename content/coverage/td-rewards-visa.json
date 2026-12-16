@@ -1,0 +1,375 @@
+{
+  "slug": "td-rewards-visa",
+  "cardId": "td-rewards-visa",
+  "checkedAt": "2026-12-16",
+  "certificate": {
+    "url": "https://www.td.com/content/dam/tdct/document/pdf/personal-banking/12281-9a-rewards-roc_e-05-a2-final-en.pdf",
+    "title": "Benefit Coverages Guide — TD Rewards Visa",
+    "version": "Downloaded December 16, 2026",
+    "insurer": "TD Life Insurance Company and TD Home and Auto Insurance Company",
+    "quebecUrl": null
+  },
+  "coverages": {
+    "emergency-medical": {
+      "status": "not-included",
+      "refs": "Not in this card's Benefit Coverages Guide (contents, p. 1)"
+    },
+    "trip-cancellation": {
+      "status": "not-included",
+      "refs": "Not in this card's Benefit Coverages Guide (contents, p. 1)"
+    },
+    "trip-interruption": {
+      "status": "not-included",
+      "refs": "Not in this card's Benefit Coverages Guide (contents, p. 1)"
+    },
+    "flight-delay": {
+      "status": "not-included",
+      "refs": "Not in this card's Benefit Coverages Guide (contents, p. 1)"
+    },
+    "baggage-delay": {
+      "status": "not-included",
+      "refs": "Not in this card's Benefit Coverages Guide (contents, p. 1)"
+    },
+    "lost-baggage": {
+      "status": "not-included",
+      "refs": "Not in this card's Benefit Coverages Guide (contents, p. 1)"
+    },
+    "rental-car": {
+      "status": "not-included",
+      "refs": "Not in this card's Benefit Coverages Guide (contents, p. 1)"
+    },
+    "mobile-device": {
+      "status": "included",
+      "summary": "Up to $1,000 if your phone or tablet is lost, stolen or accidentally damaged, when it was paid for with the card.",
+      "headlineLimit": 1000,
+      "limits": [
+        {
+          "label": "Per claim",
+          "value": "$1,000"
+        }
+      ],
+      "whoIsCovered": "The cardmember",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the phone?",
+          "options": [
+            {
+              "label": "All of it on my TD Rewards card",
+              "result": "ok"
+            },
+            {
+              "label": "At least 75% on my TD Rewards card, the rest another way",
+              "result": "ok"
+            },
+            {
+              "label": "Less than 75% on my TD Rewards card",
+              "result": "fail",
+              "why": "At least 75% of the cost must be charged to the card (p. 6)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "At least 75% of the cost must be charged to the card (p. 6)."
+            }
+          ]
+        },
+        {
+          "id": "c0",
+          "ask": "When did you buy the device?",
+          "options": [
+            {
+              "label": "More than 30 days ago and less than 2 years ago",
+              "result": "ok"
+            },
+            {
+              "label": "Less than 30 days ago, or more than 2 years ago",
+              "result": "fail",
+              "why": "Coverage starts 30 days after purchase (or the first wireless bill on the card) and ends 2 years after purchase (p. 7, p. 7)."
+            }
+          ]
+        },
+        {
+          "id": "c1",
+          "ask": "Was it new when you bought it?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No, used or refurbished",
+              "result": "fail",
+              "why": "Used and most refurbished devices are excluded (p. 8)."
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "ask": "Have you made a phone claim on a TD card in the last 12 months?",
+          "options": [
+            {
+              "label": "No",
+              "result": "ok"
+            },
+            {
+              "label": "Yes",
+              "result": "fail",
+              "why": "One claim in 12 months and two in 48 months across all your cards (p. 7)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Devices bought for business",
+        "Cosmetic damage",
+        "Mysterious disappearance"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-374-1129"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-416-977-4425"
+          }
+        ],
+        "reportWithin": "File within the certificate's deadline (usually 90 days).",
+        "keep": [
+          "Receipt for the device",
+          "Card statement",
+          "Police report for theft",
+          "Repair estimate"
+        ]
+      },
+      "refs": "Mobile Device Insurance Certificate, pp. 5–11"
+    },
+    "purchase-protection": {
+      "status": "included",
+      "summary": "Covers most new items against theft or accidental damage for 90 days after purchase, up to $60,000 lifetime total (with extended warranty).",
+      "headlineLimit": 60000,
+      "limits": [
+        {
+          "label": "Covered for",
+          "value": "90 days from purchase"
+        },
+        {
+          "label": "Lifetime total (with extended warranty)",
+          "value": "$60,000"
+        }
+      ],
+      "whoIsCovered": "The cardmember, including items given as gifts",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the item?",
+          "options": [
+            {
+              "label": "All of it on my TD Rewards card",
+              "result": "ok"
+            },
+            {
+              "label": "Partly on my TD Rewards card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 2)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 2)."
+            }
+          ]
+        },
+        {
+          "id": "when",
+          "ask": "When did you buy it?",
+          "options": [
+            {
+              "label": "Within the last 90 days",
+              "result": "ok"
+            },
+            {
+              "label": "More than 90 days ago",
+              "result": "fail",
+              "why": "Coverage ends 90 days after purchase (p. 2)."
+            }
+          ]
+        },
+        {
+          "id": "what-happened",
+          "ask": "What happened?",
+          "options": [
+            {
+              "label": "Stolen, or accidentally damaged",
+              "result": "ok"
+            },
+            {
+              "label": "It went missing and I can't explain how",
+              "result": "fail",
+              "why": "Mysterious disappearance is excluded (pp. 1–5)."
+            },
+            {
+              "label": "It wore out or has a defect",
+              "result": "fail",
+              "why": "Wear and tear and defects are excluded (pp. 1–5)."
+            }
+          ]
+        },
+        {
+          "id": "item",
+          "ask": "What kind of item?",
+          "options": [
+            {
+              "label": "A new personal item",
+              "result": "ok"
+            },
+            {
+              "label": "Used, for business, or a vehicle or vehicle part",
+              "result": "fail",
+              "why": "These items are excluded (pp. 1–5)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Used items",
+        "Business items",
+        "Vehicles and their parts",
+        "Mysterious disappearance",
+        "Wear and tear and defects"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-374-1129"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-416-977-4425"
+          }
+        ],
+        "reportWithin": "Call within 90 days of the loss.",
+        "keep": [
+          "Original store receipt",
+          "Card statement",
+          "Police report for theft"
+        ]
+      },
+      "refs": "Purchase Security and Extended Warranty Protection Certificate, pp. 1–5"
+    },
+    "extended-warranty": {
+      "status": "included",
+      "summary": "Adds the original warranty period again, up to 1 extra year to the manufacturer's warranty on most new items paid with the card.",
+      "limits": [
+        {
+          "label": "Extra time",
+          "value": "the original warranty period again, up to 1 extra year"
+        }
+      ],
+      "whoIsCovered": "The cardmember",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the item?",
+          "options": [
+            {
+              "label": "All of it on my TD Rewards card",
+              "result": "ok"
+            },
+            {
+              "label": "Partly on my TD Rewards card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 2)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 2)."
+            }
+          ]
+        },
+        {
+          "id": "warranty",
+          "ask": "Does it have a manufacturer's warranty valid in Canada?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No, or only a store or third-party warranty",
+              "result": "fail",
+              "why": "The plan extends an original manufacturer's warranty (p. 2)."
+            }
+          ]
+        },
+        {
+          "id": "expired",
+          "ask": "Has the original warranty ended?",
+          "options": [
+            {
+              "label": "Yes, within the extension period",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "fail",
+              "why": "Claim with the manufacturer first; the extension starts when it ends (p. 2)."
+            }
+          ]
+        },
+        {
+          "id": "registered",
+          "ask": "If the original warranty is longer than 5 years, did you register it within a year of buying?",
+          "options": [
+            {
+              "label": "Yes, or not needed",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "check",
+              "why": "Warranties over 5 years are only covered if registered within the first year (p. 2)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Used items",
+        "Business items",
+        "Vehicles and their parts",
+        "Dealer and third-party warranties"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-374-1129"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-416-977-4425"
+          }
+        ],
+        "reportWithin": "Call before any repairs.",
+        "keep": [
+          "Original store receipt",
+          "Card statement",
+          "The manufacturer's warranty"
+        ]
+      },
+      "refs": "Purchase Security and Extended Warranty Protection Certificate, pp. 1–5"
+    },
+    "hotel-burglary": {
+      "status": "not-included",
+      "refs": "Not in this card's Benefit Coverages Guide (contents, p. 1)"
+    },
+    "travel-accident": {
+      "status": "not-included",
+      "refs": "Not in this card's Benefit Coverages Guide (contents, p. 1)"
+    }
+  }
+}
