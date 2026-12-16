@@ -1,0 +1,1043 @@
+{
+  "slug": "amex-aeroplan-card",
+  "cardId": "amex-aeroplan-card",
+  "checkedAt": "2026-12-16",
+  "certificate": {
+    "url": "https://www.americanexpress.com/content/dam/amex/en-ca/insurance/pdfs/certificates-of-insurance/Aeroplan-Card-COI-EN.pdf",
+    "title": "Certificates of Insurance — American Express Aeroplan Card",
+    "version": "Amended and restated July 1, 2025 (50437963 07/25)",
+    "insurer": "Belair Insurance Company Inc.; travel accident by Chubb Life Insurance Company of Canada",
+    "quebecUrl": null
+  },
+  "coverages": {
+    "emergency-medical": {
+      "status": "not-included",
+      "refs": "Not listed in the certificate's table of contents (July 1, 2025)"
+    },
+    "trip-cancellation": {
+      "status": "not-included",
+      "refs": "Not listed in the certificate's table of contents (July 1, 2025)"
+    },
+    "trip-interruption": {
+      "status": "not-included",
+      "refs": "Not listed in the certificate's table of contents (July 1, 2025)"
+    },
+    "flight-delay": {
+      "status": "included",
+      "summary": "Up to $500 per delay for meals, hotel, local taxi or rideshare and small essentials when your flight is delayed 4 hours or more, you're bumped, or you miss a connection.",
+      "headlineLimit": 500,
+      "limits": [
+        {
+          "label": "Per incident",
+          "value": "$500, shared with missed connection and delayed baggage"
+        },
+        {
+          "label": "Delay needed",
+          "value": "4 hours or more with no other flight offered within 4 hours"
+        }
+      ],
+      "waitingPeriod": "4 hours",
+      "whoIsCovered": "Cardmember, spouse and dependent children (under 21, or under 25 if full-time students), whether travelling together or not",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the flight?",
+          "options": [
+            {
+              "label": "All of it, including taxes, on my Aeroplan card",
+              "result": "ok"
+            },
+            {
+              "label": "Aeroplan points, with any taxes on my Aeroplan card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "There is no coverage when the ticket or stay is bought with points from any program other than Aeroplan (p. 3, p. 5)."
+            },
+            {
+              "label": "Partly on my Aeroplan card, partly another way",
+              "result": "fail",
+              "why": "The full fare, including taxes, must be charged to the Aeroplan card, or paid with Aeroplan points with any taxes charged to the Aeroplan card (definition of full fare, p. 3)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full fare, including taxes, must be charged to the Aeroplan card, or paid with Aeroplan points with any taxes charged to the Aeroplan card (definition of full fare, p. 3)."
+            }
+          ]
+        },
+        {
+          "id": "delay",
+          "ask": "How long is the delay?",
+          "options": [
+            {
+              "label": "4 hours or more, with no alternative flight offered within 4 hours",
+              "result": "ok"
+            },
+            {
+              "label": "Denied boarding (overbooked), no alternative within 4 hours",
+              "result": "ok"
+            },
+            {
+              "label": "Missed my connection, no alternative within 4 hours",
+              "result": "ok"
+            },
+            {
+              "label": "Under 4 hours, or the airline rebooked me within 4 hours",
+              "result": "fail",
+              "why": "Coverage starts after a 4-hour delay with no alternative transportation offered within 4 hours (Coverage A and B, p. 4)."
+            }
+          ]
+        },
+        {
+          "id": "spend",
+          "ask": "What did you spend money on?",
+          "options": [
+            {
+              "label": "Meals, a hotel, local taxi or rideshare, small essentials",
+              "result": "ok"
+            },
+            {
+              "label": "A new flight, rental car, limo or intercity bus",
+              "result": "fail",
+              "why": "Alternate travel arrangements other than local taxi and rideshare are excluded (exclusion 1, p. 5)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "New flights, rental cars, limos or intercity buses you book yourself",
+        "Tickets bought with points from a program other than Aeroplan",
+        "War, terrorism or illegal activity"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-800-243-0198"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-475-4822"
+          }
+        ],
+        "reportWithin": "As soon as reasonably possible. Written notice within 90 days where possible; documents within 90 days.",
+        "keep": [
+          "Itemized original receipts",
+          "Itinerary and the card statement showing the fare (or the Aeroplan redemption)",
+          "Alternate boarding pass or the airline's delay report",
+          "A copy of the airline ticket"
+        ]
+      },
+      "refs": "Certificate pp. 2–9 (Flight and Baggage Delay, Coverage A and B)"
+    },
+    "baggage-delay": {
+      "status": "included",
+      "summary": "Up to $500 for essential clothing and toiletries when your checked bag is more than 6 hours late on the way to your destination.",
+      "headlineLimit": 500,
+      "limits": [
+        {
+          "label": "Per incident",
+          "value": "$500, shared with flight delay and missed connection"
+        },
+        {
+          "label": "Delay needed",
+          "value": "Bag not delivered within 6 hours of arrival"
+        },
+        {
+          "label": "Buying window",
+          "value": "Within 4 days of arrival and before the bag comes back"
+        }
+      ],
+      "waitingPeriod": "6 hours",
+      "whoIsCovered": "Cardmember, spouse and dependent children (under 21, or under 25 if full-time students), whether travelling together or not",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the flight?",
+          "options": [
+            {
+              "label": "All of it, including taxes, on my Aeroplan card",
+              "result": "ok"
+            },
+            {
+              "label": "Aeroplan points, with any taxes on my Aeroplan card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "There is no coverage when the ticket or stay is bought with points from any program other than Aeroplan (p. 3, p. 5)."
+            },
+            {
+              "label": "Partly on my Aeroplan card, partly another way",
+              "result": "fail",
+              "why": "The full fare, including taxes, must be charged to the Aeroplan card, or paid with Aeroplan points with any taxes charged to the Aeroplan card (definition of full fare, p. 3)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full fare, including taxes, must be charged to the Aeroplan card, or paid with Aeroplan points with any taxes charged to the Aeroplan card (definition of full fare, p. 3)."
+            }
+          ]
+        },
+        {
+          "id": "direction",
+          "ask": "Which flight was it?",
+          "options": [
+            {
+              "label": "On the way to my destination",
+              "result": "ok"
+            },
+            {
+              "label": "My flight home",
+              "result": "fail",
+              "why": "Delayed baggage on a flight returning to your place of residence is excluded (exclusion 2, p. 5)."
+            }
+          ]
+        },
+        {
+          "id": "hours",
+          "ask": "How late is the bag?",
+          "options": [
+            {
+              "label": "6 hours or more after I landed",
+              "result": "ok"
+            },
+            {
+              "label": "Less than 6 hours",
+              "result": "fail",
+              "why": "Coverage applies when checked baggage isn't delivered within 6 hours of arrival (Coverage C, p. 5)."
+            }
+          ]
+        },
+        {
+          "id": "when",
+          "ask": "When did you buy the items?",
+          "options": [
+            {
+              "label": "Within 4 days of landing, before the bag arrived",
+              "result": "ok"
+            },
+            {
+              "label": "After the bag arrived, or more than 4 days after landing",
+              "result": "fail",
+              "why": "Purchases must be made within 4 days of arrival and before the bag is returned (Coverage C, p. 5)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Delays on your flight home",
+        "Tickets bought with points from a program other than Aeroplan",
+        "Items beyond essential clothing and small sundries"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-800-243-0198"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-475-4822"
+          }
+        ],
+        "reportWithin": "As soon as reasonably possible. Written notice within 90 days where possible; documents within 90 days.",
+        "keep": [
+          "Itemized original receipts for what you bought",
+          "Itinerary and the card statement showing the fare",
+          "The airline's confirmation of the delay, its reason and length, and any compensation",
+          "Proof of the date and time the bag was delivered",
+          "A copy of the airline ticket"
+        ]
+      },
+      "refs": "Certificate pp. 2–9 (Flight and Baggage Delay, Coverage C)"
+    },
+    "hotel-burglary": {
+      "status": "included",
+      "summary": "Up to $500 per burglary for personal items stolen or damaged in a break-in at your hotel or vacation rental, when the stay was paid with the card.",
+      "headlineLimit": 500,
+      "limits": [
+        {
+          "label": "Per burglary",
+          "value": "$500"
+        }
+      ],
+      "whoIsCovered": "Cardmember, spouse and dependent children (under 21, or under 25 if full-time students), whether travelling together or not",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the stay?",
+          "options": [
+            {
+              "label": "All of it, including taxes, on my Aeroplan card",
+              "result": "ok"
+            },
+            {
+              "label": "Aeroplan points, with any taxes on my Aeroplan card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "There is no coverage when the ticket or stay is bought with points from any program other than Aeroplan (p. 3, p. 5)."
+            },
+            {
+              "label": "Partly on my Aeroplan card, partly another way",
+              "result": "fail",
+              "why": "The full fare, including taxes, must be charged to the Aeroplan card, or paid with Aeroplan points with any taxes charged to the Aeroplan card (definition of full fare, p. 3)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full fare, including taxes, must be charged to the Aeroplan card, or paid with Aeroplan points with any taxes charged to the Aeroplan card (definition of full fare, p. 3)."
+            }
+          ]
+        },
+        {
+          "id": "forced",
+          "ask": "Were there visible signs of forced entry?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "fail",
+              "why": "Burglary means unlawful entry with visible signs of force (definition, p. 3)."
+            }
+          ]
+        },
+        {
+          "id": "what",
+          "ask": "What was taken or damaged?",
+          "options": [
+            {
+              "label": "Personal items such as clothing, bags or electronics",
+              "result": "ok"
+            },
+            {
+              "label": "Cash, gift cards, tickets or documents",
+              "result": "fail",
+              "why": "Cash, gift cards, tickets and documents are excluded (exclusion 9, p. 5)."
+            },
+            {
+              "label": "Art, antiques, china or glass",
+              "result": "fail",
+              "why": "Fragile items, art and antiques are excluded (exclusion 8, p. 5)."
+            }
+          ]
+        },
+        {
+          "id": "police",
+          "ask": "Have you reported it to the police?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "Not yet",
+              "result": "check",
+              "why": "You must notify the police promptly. A police report and a letter from the accommodation are required (p. 9)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Cash, gift cards, tickets and documents",
+        "Art, antiques, china and fragile items",
+        "Burglary of your own rental property",
+        "Not taking reasonable care to lock up"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-800-243-0198"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-475-4822"
+          }
+        ],
+        "reportWithin": "Notify the police right away. Documents within 90 days of the loss.",
+        "keep": [
+          "The accommodation's invoice",
+          "The card statement showing the stay was paid with the card",
+          "The police report confirming forced entry and the accommodation's burglary report",
+          "Receipts for repairs or replacements"
+        ]
+      },
+      "refs": "Certificate pp. 2–9 (Hotel Burglary, Coverage D)"
+    },
+    "lost-baggage": {
+      "status": "included",
+      "summary": "Up to $500 per incident for bags and personal items lost or damaged while checked in or carried on a flight, for everyone covered combined.",
+      "headlineLimit": 500,
+      "limits": [
+        {
+          "label": "Per incident (all travellers combined)",
+          "value": "$500"
+        },
+        {
+          "label": "Jewellery",
+          "value": "$300 within the $500"
+        },
+        {
+          "label": "Golf clubs and bag",
+          "value": "$250 within the $500"
+        }
+      ],
+      "whoIsCovered": "Cardmember, spouse and dependent children (under 21, or under 25 if full-time students), whether travelling together or not",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the flight?",
+          "options": [
+            {
+              "label": "All of it, including taxes, on my Aeroplan card",
+              "result": "ok"
+            },
+            {
+              "label": "Aeroplan points, with any taxes on my Aeroplan card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program (e.g. Aeroplan)",
+              "result": "fail",
+              "why": "There is no coverage when the ticket or stay is bought with points from any program other than Aeroplan (p. 3, p. 5)."
+            },
+            {
+              "label": "Partly on my Aeroplan card, partly another way",
+              "result": "fail",
+              "why": "The full fare, including taxes, must be charged to the Aeroplan card, or paid with Aeroplan points with any taxes charged to the Aeroplan card (definition of full fare, p. 3)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full fare, including taxes, must be charged to the Aeroplan card, or paid with Aeroplan points with any taxes charged to the Aeroplan card (definition of full fare, p. 3)."
+            }
+          ]
+        },
+        {
+          "id": "where",
+          "ask": "Where were the bags when it happened?",
+          "options": [
+            {
+              "label": "Checked in with the airline, or carried on the plane",
+              "result": "ok"
+            },
+            {
+              "label": "Somewhere else (hotel, car, train, airport before check-in)",
+              "result": "fail",
+              "why": "Coverage runs only while bags are in the airline's custody or carried on board (Section 5, p. 11)."
+            }
+          ]
+        },
+        {
+          "id": "what",
+          "ask": "What was lost or damaged?",
+          "options": [
+            {
+              "label": "Clothing, toiletries, luggage or other personal items",
+              "result": "ok"
+            },
+            {
+              "label": "Jewellery",
+              "result": "check",
+              "why": "Jewellery is capped at $300 of the $500 limit (p. 12)."
+            },
+            {
+              "label": "A phone, laptop, camera or other electronics",
+              "result": "fail",
+              "why": "Electronics, cameras and cell phones are excluded (exclusion 1, p. 12)."
+            },
+            {
+              "label": "Cash, tickets or documents",
+              "result": "fail",
+              "why": "Cash, gift cards, tickets and documents are excluded (exclusion 2, p. 12)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Phones, laptops, cameras and other electronics",
+        "Eyeglasses, contact lenses and sunglasses",
+        "Cash, gift cards, tickets and documents",
+        "Business items and perishables",
+        "Items confiscated by customs or officials"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-800-243-0198"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-475-4822"
+          }
+        ],
+        "reportWithin": "As soon as reasonably possible. Written notice within 90 days where possible.",
+        "keep": [
+          "The lost or damaged baggage report filed with the airline, listing the contents",
+          "Itinerary and the card statement showing the fare",
+          "A copy of the airline ticket",
+          "Any settlement from the airline or your home insurer",
+          "Repair estimate, or receipts for replacements"
+        ]
+      },
+      "refs": "Certificate pp. 10–15 (Lost or Stolen Baggage Insurance)"
+    },
+    "travel-accident": {
+      "status": "included",
+      "summary": "Up to $500,000 for accidental death or dismemberment while riding on a plane, train, bus or ship whose fare was charged to an American Express card.",
+      "headlineLimit": 500000,
+      "limits": [
+        {
+          "label": "Accidental death",
+          "value": "$500,000"
+        },
+        {
+          "label": "Loss of one hand, foot or eye",
+          "value": "$250,000"
+        },
+        {
+          "label": "Time limit",
+          "value": "The loss must happen within 100 days of the accident"
+        }
+      ],
+      "whoIsCovered": "Basic and supplementary cardmembers, their spouse, and dependent children under 23",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "Was the fare for this trip charged to an American Express card before the accident?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "fail",
+              "why": "A covered trip requires the fare to be charged to an American Express Card before the injury (definition of Covered Trip, p. 16)."
+            },
+            {
+              "label": "I paid with points",
+              "result": "check",
+              "why": "The certificate doesn't say whether points redemptions count. Ask Chubb at 1-877-777-1544."
+            }
+          ]
+        },
+        {
+          "id": "how",
+          "ask": "How were you travelling?",
+          "options": [
+            {
+              "label": "As a passenger on a plane, train, bus or ship with a ticket",
+              "result": "ok"
+            },
+            {
+              "label": "In a rental car",
+              "result": "fail",
+              "why": "Injuries in a rental vehicle are excluded (exclusion 5, p. 18)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Injuries in a rental vehicle",
+        "Working as crew on the conveyance",
+        "Self-inflicted injury",
+        "Drugs or alcohol not taken as prescribed",
+        "War"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Chubb Life (travel accident)",
+            "value": "1-877-777-1544"
+          }
+        ],
+        "reportWithin": "Written notice to Chubb within 30 days of the loss, or as soon as reasonably possible.",
+        "keep": [
+          "The ticket",
+          "The card statement showing the fare",
+          "Written proof of the loss"
+        ]
+      },
+      "refs": "Certificate pp. 16–20 (Travel Accident Insurance)"
+    },
+    "rental-car": {
+      "status": "included",
+      "summary": "Covers theft of and damage to a rental car up to its actual cash value, with no deductible, for cars, SUVs and minivans with an MSRP under $85,000 rented for 48 days or less.",
+      "limits": [
+        {
+          "label": "Maximum",
+          "value": "Actual cash value of the car, plus loss-of-use charges"
+        },
+        {
+          "label": "Deductible",
+          "value": "None"
+        },
+        {
+          "label": "Vehicle value",
+          "value": "MSRP under $85,000 before taxes"
+        },
+        {
+          "label": "Rental length",
+          "value": "48 consecutive days or less"
+        }
+      ],
+      "whoIsCovered": "The cardmember who rents the car, and other drivers they allow who are licensed and permitted under the rental agreement",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the rental?",
+          "options": [
+            {
+              "label": "All of it, including taxes, on my Aeroplan card",
+              "result": "ok"
+            },
+            {
+              "label": "Aeroplan points, with any taxes and remaining cost on my Aeroplan card",
+              "result": "ok"
+            },
+            {
+              "label": "Points from another program",
+              "result": "fail",
+              "why": "Rentals paid with points from a program other than Aeroplan are not covered (condition 2, p. 25)."
+            },
+            {
+              "label": "Partly or fully another way",
+              "result": "fail",
+              "why": "The whole rental, including taxes, must be charged to the Aeroplan card (condition 1, p. 24)."
+            }
+          ]
+        },
+        {
+          "id": "cdw",
+          "ask": "Did you decline the rental company's collision damage waiver (CDW/LDW)?",
+          "options": [
+            {
+              "label": "Yes, I declined it",
+              "result": "ok"
+            },
+            {
+              "label": "No, I accepted it",
+              "result": "fail",
+              "why": "The cardmember must decline the rental agency's CDW on the rental contract (condition 5, p. 25)."
+            },
+            {
+              "label": "Declining it wasn't allowed",
+              "result": "check",
+              "why": "If you couldn't decline the CDW, the insurer pays only up to the deductible of the CDW you bought (condition 5, p. 25)."
+            }
+          ]
+        },
+        {
+          "id": "signer",
+          "ask": "Who signed the rental agreement?",
+          "options": [
+            {
+              "label": "The cardmember",
+              "result": "ok"
+            },
+            {
+              "label": "Someone else",
+              "result": "fail",
+              "why": "Only the cardmember can rent the car and decline the CDW; anyone else doing so voids coverage (condition 5, p. 25)."
+            }
+          ]
+        },
+        {
+          "id": "vehicle",
+          "ask": "What did you rent?",
+          "options": [
+            {
+              "label": "A car, SUV or minivan with an MSRP under $85,000",
+              "result": "ok"
+            },
+            {
+              "label": "Over $85,000 MSRP, or a pickup, cargo van, motorcycle, RV, limo or exotic car",
+              "result": "fail",
+              "why": "These vehicles are excluded (excluded vehicles, p. 27)."
+            }
+          ]
+        },
+        {
+          "id": "length",
+          "ask": "How long is the rental?",
+          "options": [
+            {
+              "label": "48 days or fewer",
+              "result": "ok"
+            },
+            {
+              "label": "More than 48 consecutive days",
+              "result": "fail",
+              "why": "Rentals over 48 consecutive days have no coverage, not even for the first 48 days (condition 8, p. 25)."
+            }
+          ]
+        },
+        {
+          "id": "company",
+          "ask": "Who did you rent from?",
+          "options": [
+            {
+              "label": "A rental company or car-sharing club",
+              "result": "ok"
+            },
+            {
+              "label": "A peer-to-peer app or a car dealership",
+              "result": "fail",
+              "why": "Peer-to-peer carsharing companies and car dealerships are not rental agencies under the certificate (definition, p. 23)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Third-party liability and injuries (check your own auto insurance)",
+        "Pickups, cargo vans, motorcycles, RVs, limos and cars over $85,000 MSRP",
+        "Rentals longer than 48 consecutive days",
+        "Driving while impaired, racing, or breaking the rental agreement",
+        "Lost keys and remotes",
+        "Wear and tear or mechanical breakdown"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-800-243-0198"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-475-4822"
+          }
+        ],
+        "reportWithin": "Report within 48 hours of the theft or damage. Send documents within 45 days.",
+        "keep": [
+          "Both sides of the rental agreement",
+          "The receipt showing the rental was paid with the card",
+          "The accident or damage report, if any",
+          "The itemized repair bill and receipt for paid repairs",
+          "The police report, if there was one",
+          "Don't sign a blank or estimated charge slip for the damage"
+        ]
+      },
+      "refs": "Certificate pp. 21–30 (Car Rental Theft and Damage Insurance)"
+    },
+    "extended-warranty": {
+      "status": "included",
+      "summary": "Adds the length of the manufacturer's warranty again, up to 1 extra year, on new items paid in full with the card. Up to $10,000 per item.",
+      "headlineLimit": 10000,
+      "limits": [
+        {
+          "label": "Extra coverage",
+          "value": "Same length as the original warranty, up to 1 extra year"
+        },
+        {
+          "label": "Per item",
+          "value": "$10,000"
+        },
+        {
+          "label": "Per year (all items)",
+          "value": "$25,000"
+        },
+        {
+          "label": "Eligible warranties",
+          "value": "5 years or less, valid in Canada or the US"
+        }
+      ],
+      "whoIsCovered": "The cardmember only",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "Did you charge the full price to your Aeroplan card?",
+          "options": [
+            {
+              "label": "Yes (or financed with the card through Buy Now Pay Later)",
+              "result": "ok"
+            },
+            {
+              "label": "No, only part of it or none",
+              "result": "fail",
+              "why": "The entire purchase price must be charged to the card (Section 6, p. 32)."
+            }
+          ]
+        },
+        {
+          "id": "warranty",
+          "ask": "How long was the manufacturer's original warranty?",
+          "options": [
+            {
+              "label": "5 years or less",
+              "result": "ok"
+            },
+            {
+              "label": "More than 5 years",
+              "result": "fail",
+              "why": "Products with warranties over five years are excluded (exclusion 2n, p. 34)."
+            },
+            {
+              "label": "It had no manufacturer's warranty",
+              "result": "fail",
+              "why": "The plan extends an original manufacturer's warranty; without one there is nothing to extend (Section 6, p. 32)."
+            }
+          ]
+        },
+        {
+          "id": "timing",
+          "ask": "Where are you in the warranty?",
+          "options": [
+            {
+              "label": "The original warranty has ended, and I'm within the extra period",
+              "result": "ok"
+            },
+            {
+              "label": "Still under the original warranty",
+              "result": "fail",
+              "why": "The plan starts only after the original warranty ends. Claim with the manufacturer first (Section 5, p. 32)."
+            },
+            {
+              "label": "Past the extra period too",
+              "result": "fail",
+              "why": "Coverage lasts only for the extension period (Section 5, p. 32)."
+            }
+          ]
+        },
+        {
+          "id": "new",
+          "ask": "Was it new, for personal use?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "Used, refurbished, or bought for a business",
+              "result": "fail",
+              "why": "Used or refurbished products and business property are excluded (exclusions 2a, 2l, pp. 33–34)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Used, refurbished or demo items",
+        "Jewellery",
+        "Vehicles, e-bikes, drones and their parts",
+        "Warranties longer than 5 years",
+        "Product recalls and inherent defects",
+        "Damage the manufacturer's warranty wouldn't cover"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-800-243-0198"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-475-4822"
+          }
+        ],
+        "reportWithin": "Report within 45 days of the problem. Send documents within 60 days.",
+        "keep": [
+          "The original sales receipt",
+          "The Amex statement showing the purchase",
+          "The original manufacturer's warranty",
+          "A repair estimate, if asked"
+        ]
+      },
+      "refs": "Certificate pp. 31–37 (Buyer's Assurance Protection Plan)"
+    },
+    "purchase-protection": {
+      "status": "included",
+      "summary": "Covers new items against theft or accidental damage for 90 days after purchase, up to $1,000 per incident, when at least part of the price is charged to the card.",
+      "headlineLimit": 1000,
+      "limits": [
+        {
+          "label": "Per incident",
+          "value": "$1,000"
+        },
+        {
+          "label": "Covered for",
+          "value": "90 days from purchase"
+        },
+        {
+          "label": "Paid out",
+          "value": "Repair cost, or the portion of the price charged to the card"
+        }
+      ],
+      "whoIsCovered": "The cardmember, and people who receive gifts bought with the card",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for it?",
+          "options": [
+            {
+              "label": "All or part of it on my Aeroplan card",
+              "result": "ok"
+            },
+            {
+              "label": "None of it on my Aeroplan card",
+              "result": "fail",
+              "why": "At least a portion of the purchase price must be charged to the card (p. 39)."
+            }
+          ]
+        },
+        {
+          "id": "when",
+          "ask": "When did you buy it?",
+          "options": [
+            {
+              "label": "Within the last 90 days",
+              "result": "ok"
+            },
+            {
+              "label": "More than 90 days ago",
+              "result": "fail",
+              "why": "Coverage ends 90 days after purchase (Section 5B, p. 39)."
+            }
+          ]
+        },
+        {
+          "id": "happened",
+          "ask": "What happened?",
+          "options": [
+            {
+              "label": "Stolen or accidentally damaged",
+              "result": "ok"
+            },
+            {
+              "label": "Lost or disappeared",
+              "result": "fail",
+              "why": "Mysterious disappearance and lost items are excluded (exclusion 1c, p. 40)."
+            },
+            {
+              "label": "Stolen from a car",
+              "result": "fail",
+              "why": "Theft of items in or carried by a motor vehicle is excluded (exclusion 1b, p. 40)."
+            },
+            {
+              "label": "Wear and tear or a defect",
+              "result": "fail",
+              "why": "Wear and tear and product defects are excluded (exclusions 1a, 1d, p. 40)."
+            }
+          ]
+        },
+        {
+          "id": "new",
+          "ask": "Was it new when you bought it?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "Used, refurbished or a demo",
+              "result": "fail",
+              "why": "Used, refurbished and demo products are excluded (exclusion 2a, p. 40)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Lost items and mysterious disappearance",
+        "Theft from a vehicle",
+        "Wear and tear, defects, flood and earthquake",
+        "Used or refurbished items",
+        "Cash, gift cards, perishables and consumables",
+        "Vehicles, e-bikes and drones"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-800-243-0198"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-905-475-4822"
+          }
+        ],
+        "reportWithin": "Report within 48 hours of the theft or damage. Written notice within 45 days where possible; all documents within 90 days.",
+        "keep": [
+          "The original purchase receipt",
+          "The card statement showing the purchase",
+          "A repair estimate and photos (for damage)",
+          "The police report or report number (for theft)",
+          "Your home or tenant insurance details, if any"
+        ]
+      },
+      "refs": "Certificate pp. 38–44 (Purchase Protection Plan)"
+    },
+    "mobile-device": {
+      "status": "not-included",
+      "refs": "Not listed in the certificate's table of contents (July 1, 2025)"
+    }
+  },
+  "trip": {
+    "medical": null,
+    "cancellation": null,
+    "interruption": null,
+    "familyOnly": true,
+    "transferUnclear": true,
+    "otherTravel": {
+      "flight-delay": {
+        "payment": {
+          "card": "full",
+          "ownPoints": "covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "pp. 3–5 (full fare definition; points note)"
+      },
+      "baggage-delay": {
+        "payment": {
+          "card": "full",
+          "ownPoints": "covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "pp. 3–5"
+      },
+      "hotel-burglary": {
+        "payment": {
+          "card": "full",
+          "ownPoints": "covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "pp. 3–5"
+      },
+      "lost-baggage": {
+        "payment": {
+          "card": "full",
+          "ownPoints": "covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "p. 11"
+      },
+      "rental-car": {
+        "payment": {
+          "card": "full",
+          "ownPoints": "covered",
+          "otherPoints": "not-covered"
+        },
+        "refs": "pp. 24–25 (Section B, conditions 1–2)"
+      },
+      "travel-accident": {
+        "payment": {
+          "card": "full",
+          "ownPoints": "unclear",
+          "otherPoints": "unclear"
+        },
+        "refs": "p. 16 (Covered Trip: fare charged to an American Express Card; points not mentioned)"
+      }
+    },
+    "refs": "Certificate 50437963 07/25"
+  }
+}
