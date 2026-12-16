@@ -299,7 +299,9 @@ export function assertCardIdsExist(files: CoverageFile[], activeIds: string[]): 
   Screenshot both card pages.
 - [ ] **Step 6: Commit:** `feat(coverage): card pages read coverage files; nav, sitemap, blog link`.
 
-### Task 8: Owner review checkpoint (Cobalt end to end)
+### Task 8: Owner review checkpoint (Cobalt end to end, checker + trip planner)
+
+**Order (added 2026-12-15):** run Tasks 12–14 before this task so the owner reviews both tools and all Cobalt facts at once.
 
 - [ ] **Step 1:** Run dev from the branch. Send the owner the links (index, Cobalt hub, 3 tool pages including one not-included, the mobile-device hub, the Cobalt card page) and phone and desktop screenshots.
 - [ ] **Step 2:** Apply the owner's changes, then re-run `npm test && npm run build`.
@@ -337,3 +339,115 @@ Each card follows **Task 4, Steps 1–4 exactly**: one download approval per cer
 amex-aeroplan, amex-aeroplan-card (first confirm it exists in the live `card_catalog`, else skip it and tell the owner), cibc-aventura-gold, rbc-westjet-world-elite, bmo-ascend-world-elite, nbc-world-elite, wealthsimple, rogers-world-elite, mbna-rewards-world-elite, desjardins-odyssey-world.
 
 - [ ] Same per-batch loop as Task 9. After launch each batch ships with its own push, once the owner approves.
+
+
+---
+
+## Trip planner (added 2026-12-15, spec section "Trip planner")
+
+Global Constraints apply. In addition:
+- One card per trip.
+- Results headline wording: `Your card's certificate covers {d} of {n} days`. Never "you are covered".
+- Recommendations are merit-ordered: annual fee, then `medical.maxPerPerson`, then name. Max 3.
+- `trip-planner` is a reserved slug.
+
+**Review Focus additions:**
+6. **A trip longer than the medical band.** Cobalt, 21 days, age 40 → 15 of 21 days covered, marked "partly". If the card's `longerTrips` is `not-covered` → 0 days. Owner: Task 12.
+7. **Oldest traveller older than the last band.** Cobalt at 65 → 0 days, "not covered". It must never fall back to the last band. Owner: Task 12.
+8. **Trip cost 0 or blank.** Cancellation and interruption show "Enter the trip cost", and recommendations ignore cancellation. Owner: Task 12.
+
+### Task 12: Trip model, calculation and validation
+
+**Files:**
+- Modify: `src/lib/coverageModel.ts`, `src/lib/coverageValidate.ts`
+- Test: `scripts/coverage-model.test.cjs`, `scripts/coverage-validate.test.cjs`
+
+**Interfaces:**
+- Produces, in `coverageModel.ts`:
+
+```ts
+export type PaymentRule = "none" | "full" | { minShare: number };
+export interface MedicalTrip { maxPerPerson: number; daysByAge: { maxAge: number; days: number }[];
+  longerTrips: "first-days-only" | "not-covered"; payment: PaymentRule; pointsCount?: boolean; refs: string }
+export interface TripLimit { perPerson: number; perTrip: number; payment: PaymentRule; pointsCount: boolean; refs: string }
+export interface TripBlock { medical: MedicalTrip | null; cancellation: TripLimit | null; interruption: TripLimit | null; familyOnly: boolean; refs: string }
+// CoverageFile gains: trip?: TripBlock
+export type PaidWith = "card" | "points" | "partly" | "other" | "not-booked";
+export interface TripInput { paidWith: PaidWith; cost: number; travellers: number; allFamily: boolean; days: number; oldestAge: number }
+export type PartStatus = "covered" | "partly" | "not-covered" | "not-included" | "payment-not-met" | "needs-cost";
+export interface TripResult {
+  medical: { status: PartStatus; daysCovered: number; maxPerPerson: number | null };
+  cancellation: { status: PartStatus; amountCovered: number; shortBy: number };
+  interruption: { status: PartStatus; amountCovered: number; shortBy: number };
+  familyNote: boolean; coversWholeTrip: boolean; coversAllMedicalDays: boolean;
+}
+export function planTrip(trip: TripBlock, input: TripInput): TripResult;
+```
+
+- **Payment rule:**
+  - `none` → always met.
+  - `full` → met if `paidWith === "card"`, or `"points"` when `pointsCount`.
+  - `{minShare}` → treat "partly" as "check": status `payment-not-met`, with the share named in the copy layer, since v1 doesn't ask for percentages.
+  - `not-booked` → evaluated as if it will be paid on the card. The result copy says "if you pay with the card".
+- `coversWholeTrip` = medical `covered` AND (cost ≤ 0 OR cancellation `covered`).
+- **Validator additions:** if a `trip` block is present, check it is the shape above:
+  - `daysByAge` has strictly ascending `maxAge` and days ≥ 0;
+  - limits > 0;
+  - each non-null part has `refs` and a valid `payment`.
+- **Validator:** `trip-planner` is a reserved slug.
+
+- [ ] **Step 1: Write failing tests.** Use Cobalt-like numbers: medical 15 days to age 64, $5M, payment none, cancellation and interruption null.
+  - 10 days, age 40, paid other → medical `covered`, 10 days (payment none).
+  - 21 days, age 40 → `partly`, 15 days.
+  - Same with `longerTrips: "not-covered"` → `not-covered`, 0 days (Review Focus 6).
+  - Age 65 → `not-covered`, 0 days (Review Focus 7).
+  - Cancellation null → `not-included`.
+  - **Limit cases** (perPerson 1500, perTrip 5000, payment full, pointsCount true):
+    - cost 3000, 2 travellers, paid card → `covered`, 3000.
+    - cost 8000, 4 travellers → `partly`, 5000, shortBy 3000.
+    - paid points → covered.
+    - paid other → `payment-not-met`.
+    - cost 0 → `needs-cost` (Review Focus 8).
+  - `allFamily=false` and `familyOnly` → `familyNote` true.
+  - `coversWholeTrip` true only when medical is covered and cancellation is covered (or cost 0).
+  - Validator rejects descending bands, negative days, a missing `refs` and slug `trip-planner`.
+- [ ] **Step 2:** `npm test`. Expected: the new tests FAIL.
+- [ ] **Step 3:** Implement.
+- [ ] **Step 4:** `npm test`. Expected: all pass.
+- [ ] **Step 5:** Commit `feat(coverage): trip planner model and validation`.
+
+### Task 13: Cobalt `trip` block (owner in the loop)
+
+- [ ] Add `trip` to `content/coverage/amex-cobalt.json` from the certificate already read:
+  - `medical`: $5,000,000, `[{maxAge:64, days:15}]`, `first-days-only` (coverage ends after 15 days, and the first 15 are covered; p. 6), payment `none`, refs.
+  - `cancellation: null`, `interruption: null` (not in the table of contents, p. 1).
+  - `familyOnly: true` (p. 5).
+- [ ] Check the file loads without errors. It is included in the Task 8 spot-check list and is not committed until the owner says OK.
+
+### Task 14: Trip planner page and card-hub embed
+
+**Files:**
+- Create: `src/app/coverage/trip-planner/page.tsx`, `src/components/coverage/TripPlanner.tsx` (`"use client"`)
+- Modify: `src/app/coverage/[card]/page.tsx`, `src/app/coverage/page.tsx`, `src/app/coverage/[card]/[situation]/page.tsx` (link on travel situations), `src/app/sitemap.ts`, `coverage.module.css`
+
+**Interfaces:**
+- `PlannerCard = { slug; name; issuer; img; bankUrl; cardId; annualFee; stale: boolean; trip: TripBlock; otherTravel: { slug: SituationSlug; name: string; included: boolean }[] }`.
+- `getPlannerCards(): Promise<PlannerCard[]>` lives in `src/lib/coverageFiles.ts`'s server-only sibling `src/lib/coveragePlanner.ts`. It includes only files with a `trip` block.
+- `<TripPlanner cards={PlannerCard[]} initialSlug?: string compact?: boolean />`.
+  - Recommendations come from `rankAlternatives` over cards where `planTrip(...).coversWholeTrip`, falling back to `coversAllMedicalDays`, excluding the selected and stale cards. `headlineLimit` = `medical.maxPerPerson`.
+  - `AffiliateDisclosure` (compact) renders above them, and Apply goes via `TrackedApplyLink`.
+
+- [ ] **Step 1:** Write the page.
+  - Server-rendered intro, plus "How it works" and "What the planner checks".
+  - `<TripPlanner cards />`.
+  - Metadata: title "Credit card travel insurance checker: will my card cover my trip? | ClearFin", canonical `/coverage/trip-planner`.
+  - `BreadcrumbSchema` via `SeoLayout`.
+- [ ] **Step 2:** Card hub gets `<TripPlanner compact initialSlug={file.slug} />` when the file has a `trip` block. `/coverage` and the travel tool pages (emergency-medical, trip-cancellation, trip-interruption, flight-delay, baggage-delay, lost-baggage) link to the planner. The sitemap adds `/coverage/trip-planner`.
+- [ ] **Step 3:** Run dev and check in Chrome, with screenshots at desktop and phone width (CDP):
+  - **Cobalt, 21 days, age 40:** "15 of 21 days", cancellation not included, other coverages listed.
+  - **Age 66:** 0 days.
+  - **Cost blank:** "Enter the trip cost".
+  - **Changing an input** updates the result immediately.
+  - **With only Cobalt,** the recommendations block doesn't render.
+- [ ] **Step 4:** Run `npm run lint && npm test && npm run build`. Expected: pass, and `/coverage/trip-planner` is listed.
+- [ ] **Step 5:** Commit `feat(coverage): trip planner page and card-hub embed`.

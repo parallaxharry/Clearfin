@@ -1,7 +1,7 @@
 # Card Coverage Checker — Design
 
 **Date:** 2026-12-15
-**Status:** Draft, awaiting approval (owner decided launch = A, card pages = a on 2026-12-15)
+**Status:** Approved 2026-12-15 (launch = A, card pages = a). Trip planner added 2026-12-15, awaiting approval.
 
 ## Intent
 
@@ -270,12 +270,99 @@ One source per card, so the card page and the checker can't disagree.
 Apply clicks go through the existing `TrackedApplyLink`. Question answers are not
 tracked or stored.
 
+## Trip planner (second tool, added 2026-12-15)
+
+**Intent.** The owner looked at TD's Credit Card Travel Insurance Verification Tool and wants a "before you travel" tool next to the "something happened" checker. The planner asks about a trip, then shows how much of that trip the visitor's card covers, in days and dollars. Where the card falls short, it shows cards that cover the whole trip. The owner decided both tools run side by side and read the same card files.
+
+**How it differs from TD's tool.** It covers every issuer, not one bank. The shortfall leads to merit-ordered cards with Apply links, not to an insurance upsell. The design and wording are ClearFin's own, and nothing of TD's is copied.
+
+**Decided by the owner:** both tools; **one card per trip** in v1, with two-card support possibly later.
+
+**Approach (one sensible way):** add structured numbers to each card file and compute results in a pure, tested function. Rejected alternatives:
+- Deriving the numbers from the checker's questions: lossy and guess-prone.
+- Separate trip files: the same fact would sit in two places and drift.
+- Server-side computation per visit: slower, and no more accurate.
+
+### Inputs (in this order, one screen, all optional except card)
+
+1. **Card:** a searchable list of cards that have a coverage file.
+2. **How you paid:** all on the card / with the card's rewards points / partly on the card / not on this card / not booked yet.
+3. **Trip cost:** prepaid, non-refundable, including taxes.
+4. **Number of travellers.**
+5. **Are they all you, your spouse or your dependent children?** Yes / no.
+6. **Trip length** in days, counting the departure day.
+7. **Age of the oldest traveller** on the departure day. This is an exact age, not a 65+ yes/no, because some cards change coverage at other ages.
+
+### Data: a `trip` block in each card file
+
+Every number carries a `refs` string. The shape below is illustrative, using Cobalt's real values:
+
+```jsonc
+"trip": {
+  "medical": {
+    "maxPerPerson": 5000000,
+    "daysByAge": [{ "maxAge": 64, "days": 15 }],   // older than the last band → 0 days
+    "longerTrips": "first-days-only",               // or "not-covered" (whole trip void)
+    "payment": "none",                               // none | full | { "minShare": 0.75 }
+    "refs": "pp. 5–7"
+  },
+  "cancellation": null,                              // null = not included
+  "interruption": null,
+  // when included: { "perPerson": 1500, "perTrip": 5000, "payment": "full", "pointsCount": true, "refs": "…" }
+  "familyOnly": true,   // only cardmember, spouse, dependent children are covered
+  "refs": "…"
+}
+```
+
+- `pointsCount` says whether paying with the card's own rewards points meets the payment rule. Points from other programs never count unless the certificate says they do.
+- The validator checks the following, and an invalid file fails the build:
+  - age bands are ascending;
+  - day counts are 0 or more;
+  - every limit is positive;
+  - every included part has `refs`;
+  - a `payment` rule is present.
+
+### Calculation (pure function, tested)
+
+`planTrip(trip, input)` returns, for each of medical, cancellation and interruption:
+- `status`: covered / partly / not covered / not included / payment not met;
+- **Medical:** `daysCovered` = the band's days for the oldest traveller's age, capped at the trip length. If the trip is longer than the band and `longerTrips` is `not-covered`, days covered is 0. Payment is checked against `payment` and the visitor's answer to "how you paid".
+- **Cancellation and interruption:** `amountCovered` = the smallest of trip cost, `perPerson × travellers`, and `perTrip`. `shortBy` = trip cost minus `amountCovered`.
+- **Not all travellers are family and `familyOnly` is set:** the result carries the note "Only you, your spouse and your dependent children are covered".
+
+### Result screen
+
+1. A trip-length bar showing covered days against the trip.
+2. Three result rows: medical, cancellation, interruption.
+3. A row for each other travel coverage (flight delay, baggage, rental car, hotel burglary, travel accident), marked included or not and linking to the checker's tool page.
+4. The certificate link and checked date.
+5. The fixed footer line: *"The insurance certificate decides coverage…"*.
+6. **Cards that cover this whole trip.** These are cards whose `planTrip` result is fully covered for medical, plus cancellation when the trip cost is above 0. They're merit-ordered (annual fee, then medical maximum, then name), max 3, with `AffiliateDisclosure` above them. If none cover everything, show cards that cover all the medical days, labelled as such. If none of those either, show nothing.
+7. **Wording:** never "you are covered". The headline is "Your card's certificate covers X of N days" (or similar), plus the footer line.
+
+### Pages
+
+- **`/coverage/trip-planner`:** the full tool. `trip-planner` joins `situation` as a reserved card slug, and the validator enforces it.
+  - Static explanatory copy and an FAQ-style section are server-rendered, so the page ranks for "credit card travel insurance checker".
+  - The planner runs client-side. All answers stay in the browser.
+- **A compact planner on each card hub** (`/coverage/<card>`), with the card preselected.
+- **Entry points:** a link from `/coverage`, from every travel-situation tool page, and from the Nav "Coverage Checker" item's landing page. Added to `sitemap.ts`.
+
+### Data sent to the browser
+
+The planner page renders a compact list built server-side: slug, name, annual fee, image, apply link, issuer, `trip` block, and which other travel situations are included. Certificate text never goes to the browser beyond these numbers.
+
+### Freshness and launch
+
+- A card whose `checkedAt` is stale (over 12 months) is excluded from the planner's results and recommendations. Selecting it shows "Being rechecked".
+- The planner goes live with the checker, under the same 10-card gate.
+
 ## Data workflow (how a card gets added)
 
 1. Claude finds the current certificate on the issuer's official site. The owner
    approves each PDF download.
-2. Claude reads it, fills the card's JSON file, and records page references for
-   every fact.
+2. Claude reads it, fills the card's JSON file (checker entries **and** the `trip`
+   block), and records page references for every fact.
 3. The owner spot-checks the file against the certificate before it's committed.
    This follows the standing rule that nothing is committed before the owner's
    review.
