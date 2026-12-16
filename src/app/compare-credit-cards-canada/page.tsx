@@ -37,6 +37,9 @@ const webPageJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   name: "ClearFin Credit Card Comparison Tool",
+  "@id": "https://www.clearfin.ca/compare-credit-cards-canada#tool",
+  isAccessibleForFree: true,
+  inLanguage: "en-CA",
   applicationCategory: "FinanceApplication",
   operatingSystem: "Web",
   url: "https://www.clearfin.ca/compare-credit-cards-canada",
@@ -71,20 +74,19 @@ export default async function CompareCreditCardsPage() {
             <div>
               <p className={styles.eyebrow}>How the comparison works</p>
               <h2 id="how-clearfin-compares" className={styles.heading}>
-                Canadian credit card comparison built around your spending.
+                When is a higher annual fee worth paying?
               </h2>
               <div className={styles.body}>
                 <p>
-                  ClearFin compares cards using the spending profile in the calculator rather than
-                  ranking every card by one headline earn rate. A grocery-heavy household can get a
-                  very different result from someone who spends more on dining, travel or general
-                  purchases.
+                  <strong>A higher fee pays off when the extra rewards and benefits you use exceed the fee difference.</strong>{" "}
+                  For two cash back cards, divide the extra annual fee by the difference in rates.
+                  A $60 fee for 2% instead of a free 1.5% card breaks even at $60 ÷ 0.005 = $12,000 a year,
+                  or $1,000 a month. This assumes both rates apply to every dollar, you pay in full and there are no other benefits.
                 </p>
                 <p>
-                  For each selected card, the comparison estimates category earnings over a year and
-                  subtracts the card&apos;s annual fee. The result is an estimated net annual value that
-                  makes it easier to see whether a higher-fee card actually earns enough for your
-                  spending to justify that cost.
+                  Use the <Link href="/credit-card-calculator-canada">free rewards calculator</Link> to enter your spending,
+                  then compare two Canadian credit cards here. ClearFin estimates a year of rewards by category and subtracts
+                  each annual fee. If a bonus resets every statement, check the <Link href="/best-grocery-credit-cards-canada#grocery-study">grocery spending example</Link> before relying on an average.
                 </p>
                 <p>
                   Reward values are estimates, not guaranteed cash returns. Merchant coding, earning

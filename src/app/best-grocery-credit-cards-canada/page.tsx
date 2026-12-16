@@ -87,7 +87,23 @@ export default function BestGroceryCreditCardsCanada() {
     mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
     headline: pageTitle,
     description: pageDescription,
-    author: { "@type": "Organization", name: "ClearFin" },
+    author: { "@type": "Organization", "@id": "https://www.clearfin.ca/#organization", name: "ClearFin" },
+    hasPart: {
+      "@type": "Dataset",
+      "@id": pageUrl + "#grocery-study",
+      url: pageUrl + "#grocery-study",
+      name: "ClearFin Canadian grocery rewards study",
+      description: "Twenty hypothetical calculations for four Canadian credit cards and five grocery spending patterns over 12 statement cycles. Amounts in CAD include gross rewards, regular annual fees and net cash back.",
+      creator: { "@id": "https://www.clearfin.ca/#organization", "@type": "Organization", name: "ClearFin" },
+      datePublished: "2026-12-15",
+      isAccessibleForFree: true,
+      variableMeasured: ["Grocery spending per statement (CAD)", "Annual spending (CAD)", "Gross cash back (CAD)", "Annual fee (CAD)", "Net cash back (CAD)"],
+      distribution: {
+        "@type": "DataDownload",
+        encodingFormat: "text/csv",
+        contentUrl: "https://www.clearfin.ca/ClearFin-Grocery-Scenarios.csv",
+      },
+    },
     publisher: {
       "@type": "Organization",
       name: "ClearFin",
@@ -128,7 +144,7 @@ export default function BestGroceryCreditCardsCanada() {
         </p>
 
         <AffiliateDisclosure rebates />
-        <h2 id="grocery-study" style={{ scrollMarginTop: "112px" }}>Can the same $6,000 grocery bill earn less cash back?</h2>
+        <h2 id="grocery-study" style={{ scrollMarginTop: "112px" }}>How do statement caps change cash back on $6,000 in groceries?</h2>
         <p>
           <strong>Yes. In our four-card comparison, uneven spending cost up to $72 in annual rewards.</strong>{" "}
           We compared $500 every statement with six statements of $200 alternating with six of $800.
@@ -158,7 +174,14 @@ export default function BestGroceryCreditCardsCanada() {
           Both have no annual fee.
         </p>
         <p>
-          <strong>How we calculated it.</strong> These are hypothetical purchases across 12 billing cycles at qualifying Canadian grocery stores that accept each card.
+          <strong>ClearFin Canadian grocery rewards study · December 15, 2026</strong><br />
+          For each statement, multiply the amount up to the cap by the bonus rate and the excess by the base rate.
+          Add all 12 results, then subtract the annual fee once. The CSV covers four cards and five budgets, including
+          steady spending of $300, $500, $800 or $1,000 per cycle and the alternating pattern above.
+          See <Link href="/about#editorial">our editorial method</Link>.
+        </p>
+        <p>
+          <strong>Study assumptions.</strong> These are hypothetical purchases across 12 billing cycles at qualifying Canadian grocery stores that accept each card.
           We assume payment in full and exclude promotions, fee rebates, other purchases and insurance.
           Check your own statements against the <Link href="/blog/credit-card-earn-rate-caps-canada">spending caps</Link> before using a monthly average.
         </p>
