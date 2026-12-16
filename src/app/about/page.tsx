@@ -120,6 +120,12 @@ export default async function AboutPage() {
         <section className="info-section" id="editorial" style={{ scrollMarginTop: 110 }}>
           <h2>How ClearFin compares cards</h2>
           <p>
+            Our <Link href="/best-grocery-credit-cards-canada#grocery-study">Canadian grocery rewards study</Link> shows how we test a spending assumption.
+            We held annual spending at $6,000 and changed the amount on each statement. The study links to issuer terms and includes
+            a downloadable table of spending, gross rewards, fees and net rewards so readers can check the calculations.
+            The examples use hypothetical budgets and contain no customer transactions.
+          </p>
+          <p>
             ClearFin Digital Inc. publishes the reviews and guides on this site. Articles
             credited to the ClearFin Team or ClearFin Editorial Team are published collectively.
             Our comparisons are educational. The issuer makes the application decision.

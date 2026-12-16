@@ -37,6 +37,9 @@ const softwareApplicationSchema = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   name: "ClearFin Credit Card Rewards Calculator Canada",
+  "@id": "https://www.clearfin.ca/credit-card-calculator-canada#tool",
+  isAccessibleForFree: true,
+  inLanguage: "en-CA",
   applicationCategory: "FinanceApplication",
   operatingSystem: "Web",
   url: "https://www.clearfin.ca/credit-card-calculator-canada",
@@ -114,13 +117,13 @@ export default async function CalculatorPage() {
             <div>
               <p className={styles.eyebrow}>What the calculator actually does</p>
               <h2 id="calculator-method" className={styles.heading}>
-                Use a cash back calculator for your Canadian spending.
+                How do I calculate annual credit card rewards after fees?
               </h2>
               <div className={styles.body}>
                 <p>
-                  Use this cash back and rewards calculator to compare estimated annual value after
-                  fees. For a worked example, read <Link href="/blog/cash-back-calculator-canada">how to calculate credit card cash back</Link>.
-                  Still choosing a starting point? See <Link href="/blog/which-credit-card-should-i-use-canada">which credit card to use in Canada</Link>.
+                  <strong>Add up the rewards for each spending category and subtract the annual fee.</strong>{" "}
+                  ClearFin’s free Canadian credit card calculator estimates this for you using monthly spending.
+                  You can try a sample budget without signing up or entering a card number.
                 </p>
                 <p>
                   ClearFin starts with five monthly spending categories: dining, groceries, gas,
@@ -129,10 +132,10 @@ export default async function CalculatorPage() {
                   an income requirement.
                 </p>
                 <p>
-                  The calculator estimates how much each card could earn across those categories over
-                  a year and subtracts the annual fee. That creates an estimated net annual value you
-                  can use as a starting point when comparing cards with very different fee structures
-                  and reward programs.
+                  <strong>Example using $750 a month.</strong> At a flat 2% cash back, $750 × 12 × 0.02 earns $180.
+                  After a $60 annual fee, you keep $120. A no-fee card earning 1.5% would return $135,
+                  or $15 more. Both examples assume eligible purchases, no caps or bonuses and payment in full.
+                  See <Link href="/blog/cash-back-calculator-canada">how to calculate cash back by category</Link>.
                 </p>
                 <p>
                   The calculation is an estimate, not a promise of rewards or approval. Merchant

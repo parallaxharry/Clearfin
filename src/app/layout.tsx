@@ -75,7 +75,9 @@ const organizationSchema = {
     addressRegion: "AB",
     addressCountry: "CA",
   },
-  sameAs: [] as string[],
+  legalName: "ClearFin Digital Inc.",
+  publishingPrinciples: "https://www.clearfin.ca/about#editorial",
+  sameAs: ["https://ecosystem.startalberta.ca/companies/clearfin_1"],
 };
 
 const websiteSchema = {
