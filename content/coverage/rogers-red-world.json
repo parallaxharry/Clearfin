@@ -1,0 +1,256 @@
+{
+  "slug": "rogers-red-world",
+  "cardId": "rogers-red-world",
+  "checkedAt": "2026-12-16",
+  "certificate": {
+    "url": "https://www.cooperators.ca/cumis/-/media/cumis/quebec-summaries/english/rogers-bank-credit-card-plans/rogers-red-world-mc-certificate.pdf",
+    "title": "Certificate of Insurance — Rogers Red World Mastercard",
+    "version": "Downloaded December 16, 2026",
+    "insurer": "CUMIS General Insurance Company",
+    "quebecUrl": null
+  },
+  "coverages": {
+    "emergency-medical": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate (purchase protection and extended warranty only)"
+    },
+    "trip-cancellation": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate (purchase protection and extended warranty only)"
+    },
+    "trip-interruption": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate (purchase protection and extended warranty only)"
+    },
+    "flight-delay": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate (purchase protection and extended warranty only)"
+    },
+    "baggage-delay": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate (purchase protection and extended warranty only)"
+    },
+    "lost-baggage": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate (purchase protection and extended warranty only)"
+    },
+    "rental-car": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate (purchase protection and extended warranty only)"
+    },
+    "mobile-device": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate (purchase protection and extended warranty only)"
+    },
+    "purchase-protection": {
+      "status": "included",
+      "summary": "Covers most new items against theft or accidental damage for 90 days after purchase, up to $60,000 lifetime total per account (with extended warranty).",
+      "headlineLimit": 60000,
+      "limits": [
+        {
+          "label": "Covered for",
+          "value": "90 days from purchase"
+        },
+        {
+          "label": "Lifetime total per account (with extended warranty)",
+          "value": "$60,000"
+        }
+      ],
+      "whoIsCovered": "The cardmember, including items given as gifts",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the item?",
+          "options": [
+            {
+              "label": "All of it on my Rogers Red World card",
+              "result": "ok"
+            },
+            {
+              "label": "Partly on my Rogers Red World card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 5)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 5)."
+            }
+          ]
+        },
+        {
+          "id": "when",
+          "ask": "When did you buy it?",
+          "options": [
+            {
+              "label": "Within the last 90 days",
+              "result": "ok"
+            },
+            {
+              "label": "More than 90 days ago",
+              "result": "fail",
+              "why": "Coverage ends 90 days after purchase (p. 5)."
+            }
+          ]
+        },
+        {
+          "id": "what-happened",
+          "ask": "What happened?",
+          "options": [
+            {
+              "label": "Stolen, or accidentally damaged",
+              "result": "ok"
+            },
+            {
+              "label": "It went missing and I can't explain how",
+              "result": "fail",
+              "why": "Mysterious disappearance is excluded (Purchase Protection and Extended Warranty certificate, pp. 4–9)."
+            },
+            {
+              "label": "It wore out or has a defect",
+              "result": "fail",
+              "why": "Wear and tear and defects are excluded (Purchase Protection and Extended Warranty certificate, pp. 4–9)."
+            }
+          ]
+        },
+        {
+          "id": "item",
+          "ask": "What kind of item?",
+          "options": [
+            {
+              "label": "A new personal item",
+              "result": "ok"
+            },
+            {
+              "label": "Used, for business, or a vehicle or vehicle part",
+              "result": "fail",
+              "why": "These items are excluded (Purchase Protection and Extended Warranty certificate, pp. 4–9)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Used items",
+        "Business items",
+        "Vehicles and their parts",
+        "Mysterious disappearance",
+        "Wear and tear and defects"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-856-7323"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-519-742-1723"
+          }
+        ],
+        "reportWithin": "Call within 90 days of the loss.",
+        "keep": [
+          "Original store receipt",
+          "Card statement",
+          "Police report for theft"
+        ]
+      },
+      "refs": "Purchase Protection and Extended Warranty certificate, pp. 4–9"
+    },
+    "extended-warranty": {
+      "status": "included",
+      "summary": "Adds the original warranty period again, up to 1 extra year to the manufacturer's warranty on most new items paid with the card.",
+      "limits": [
+        {
+          "label": "Extra time",
+          "value": "the original warranty period again, up to 1 extra year"
+        }
+      ],
+      "whoIsCovered": "The cardmember",
+      "questions": [
+        {
+          "id": "paid",
+          "ask": "How did you pay for the item?",
+          "options": [
+            {
+              "label": "All of it on my Rogers Red World card",
+              "result": "ok"
+            },
+            {
+              "label": "Partly on my Rogers Red World card, partly another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 5)."
+            },
+            {
+              "label": "Another card or another way",
+              "result": "fail",
+              "why": "The full cost must be charged to the card (p. 5)."
+            }
+          ]
+        },
+        {
+          "id": "warranty",
+          "ask": "Does it have a manufacturer's warranty valid in Canada?",
+          "options": [
+            {
+              "label": "Yes",
+              "result": "ok"
+            },
+            {
+              "label": "No, or only a store or third-party warranty",
+              "result": "fail",
+              "why": "The plan extends an original manufacturer's warranty (p. 5)."
+            }
+          ]
+        },
+        {
+          "id": "expired",
+          "ask": "Has the original warranty ended?",
+          "options": [
+            {
+              "label": "Yes, within the extension period",
+              "result": "ok"
+            },
+            {
+              "label": "No",
+              "result": "fail",
+              "why": "Claim with the manufacturer first; the extension starts when it ends (p. 5)."
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Used items",
+        "Business items",
+        "Vehicles and their parts",
+        "Dealer and third-party warranties"
+      ],
+      "claims": {
+        "phone": [
+          {
+            "label": "Canada & US (toll-free)",
+            "value": "1-866-856-7323"
+          },
+          {
+            "label": "Anywhere else (collect)",
+            "value": "+1-519-742-1723"
+          }
+        ],
+        "reportWithin": "Call before any repairs.",
+        "keep": [
+          "Original store receipt",
+          "Card statement",
+          "The manufacturer's warranty"
+        ]
+      },
+      "refs": "Purchase Protection and Extended Warranty certificate, pp. 4–9"
+    },
+    "hotel-burglary": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate (purchase protection and extended warranty only)"
+    },
+    "travel-accident": {
+      "status": "not-included",
+      "refs": "Not in this card's certificate (purchase protection and extended warranty only)"
+    }
+  }
+}
