@@ -1,0 +1,81 @@
+"use client";
+
+import Link from "next/link";
+import { useRef, useState } from "react";
+import { trackGa } from "@/lib/gaEvents";
+import { stores, rank } from "./model";
+import s from "../tools.module.css";
+import p from "./finder.module.css";
+
+const sample = ["200",null,"400","150",null,null,null,null];
+const money = (n:number) => (n/100).toLocaleString("en-CA",{style:"currency",currency:"CAD"});
+const valid = (v:string) => /^(?:\d+\.?\d{0,2}|\.\d{1,2})$/.test(v) && Number(v) <= 1000000;
+
+export default function Finder() {
+  const [values,setValues] = useState<(string|null)[]>(sample);
+  const [walmart,setWalmart] = useState(false);
+  const [points,setPoints] = useState(true);
+  const [paid,setPaid] = useState(true);
+  const started = useRef(false);
+  function edit() {
+    if (!started.current) { started.current = true; trackGa("grocery_start","grocery"); }
+  }
+  function update(i:number, value:string|null) {
+    edit();
+    setValues(values.map((v,j) => i === j ? value : v));
+    if (i === 1 && value === null) setWalmart(false);
+  }
+  function reset(clear:boolean) {
+    setValues(clear ? stores.map(() => null) : sample);
+    setWalmart(false); setPoints(true); setPaid(true);
+  }
+  const ok = values.every(v => v === null || valid(v));
+  const {total,grocery,results} = rank(values.map(v => v && valid(v) ? Math.round(Number(v)*100) : 0), walmart, points, paid);
+  const top = results[0];
+  const free = results.find(card => !card.fee)!;
+  const winners = results.filter(card => card.net === top.net);
+  return <div className={s.grid}>
+    <div className={s.panel}>
+      <div className={s.line}><h2>Where do you shop?</h2><button type="button" onClick={() => reset(true)}>Clear all</button></div>
+      <a className={p.jump} href="#grocery-results">Jump to results ↓</a>
+      <div className={p.choices} role="group" aria-label="Select stores">
+        {stores.map((name,i) => <button type="button" key={name} aria-pressed={values[i] !== null}
+          onClick={() => update(i, values[i] === null ? "0" : null)}>
+          <span aria-hidden="true">{values[i] === null ? "+" : "✓"}</span> {name}</button>)}
+      </div>
+      {values.some(v => v !== null) && <div className={p.fields}>
+        {values.map((v,i) => v === null ? null : <label key={stores[i]}>{stores[i]} ($/month)
+          <input inputMode="decimal" value={v} onFocus={e=>e.target.select()} aria-invalid={!valid(v)}
+            onChange={e=>update(i,e.target.value)} />
+          {!valid(v) && <small>Enter 0 to 1000000 with up to two decimals and no commas.</small>}
+        </label>)}
+      </div>}
+      <div className={p.options} onChange={edit}>
+        {values[1] !== null && <label><input type="checkbox" checked={walmart} onChange={e=>setWalmart(e.target.checked)} />Count Walmart as grocery on Mastercard</label>}
+        <label><input type="checkbox" checked={points} onChange={e=>setPoints(e.target.checked)} />Include PC Optimum points</label>
+        <label><input type="checkbox" checked={paid} onChange={e=>setPaid(e.target.checked)} />Include cards with annual fees</label>
+      </div>
+      <button type="button" className={s.sample} onClick={()=>reset(false)}>Restore sample budget</button>
+    </div>
+    <div id="grocery-results" className={s.result} style={{scrollMarginTop:100}}>
+      <div aria-live="polite">
+        <span className={s.label}>Estimated annual value after fees</span>
+        {ok && total > 0 ? <>
+          <div className={s.amount}>{money(top.net)}</div>
+          <h2>{winners.length > 1 ? winners.length + " cards tie for first" : top.name}</h2>
+          {top.fee > 0 && <p><strong>{money(top.net - free.net)} more per year</strong> than the top no-fee option, {free.name}.</p>}
+          <p>{money(total)} a month in stores, including {money(grocery)} coded as groceries for BMO and Tangerine.</p>
+          <div className={p.ranks}>
+            {results.map(card => <div key={card.id}>
+              <Link href={"/credit-cards/"+card.id} onClick={()=>trackGa("grocery_review","grocery")}>{card.name} →</Link>
+              <strong>{money(card.net)}</strong>
+              <small>{card.id === "pc-world-elite" ? "Points value" : "Cash back"} · {card.fee ? "$120 fee deducted" : "No annual fee"}</small>
+            </div>)}
+          </div>
+        </> : <p>{ok ? "Select a store and enter your monthly spending to compare cards." : "Check the highlighted amounts."}</p>}
+      </div>
+      {ok && total > 0 && <details className={p.info}><summary>How each card earns</summary>
+        {results.map(card => <p key={card.id}><strong>{card.name}</strong> · {card.note}</p>)}</details>}
+    </div>
+  </div>;
+}

@@ -144,6 +144,7 @@ export default function BestGroceryCreditCardsCanada() {
         </p>
 
         <AffiliateDisclosure rebates />
+        <p>Shop at more than one store? <Link href="/tools/grocery-card-finder">Compare grocery card rewards by store</Link> using your monthly budget.</p>
         <h2 id="grocery-study" style={{ scrollMarginTop: "112px" }}>How do statement caps change cash back on $6,000 in groceries?</h2>
         <p>
           <strong>Yes. In our four-card comparison, uneven spending cost up to $72 in annual rewards.</strong>{" "}
