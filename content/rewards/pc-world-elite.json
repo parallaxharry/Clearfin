@@ -1,0 +1,35 @@
+{
+  "id": "pc-world-elite",
+  "name": "PC World Elite Mastercard",
+  "issuer": "PC Financial",
+  "network": "mastercard",
+  "reward": "points",
+  "pointValueCents": 0.1,
+  "fee": {
+    "annual": 0
+  },
+  "earn": [
+    {
+      "points": 30,
+      "stores": [
+        "superstore",
+        "no-frills",
+        "loblaws"
+      ],
+      "note": "PC Optimum grocery stores."
+    },
+    {
+      "points": 10,
+      "categories": [
+        "all"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.pcfinancial.ca/en/credit-cards/world-elite/",
+      "checked": "2026-12-17"
+    }
+  ],
+  "notes": "Also 45 points per $1 at Shoppers Drug Mart and Pharmaprix (not modelled yet: no Shoppers store line). Points valued at 10,000 = $10 in-store redemption (statement credit is 10,000 = $7). Esso/Mobil earn per litre, not modelled. Minimum income $80,000 personal or $150,000 household."
+}

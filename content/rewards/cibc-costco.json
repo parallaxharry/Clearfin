@@ -1,0 +1,58 @@
+{
+  "id": "cibc-costco",
+  "name": "CIBC Costco Mastercard",
+  "issuer": "CIBC",
+  "network": "mastercard",
+  "reward": "cash",
+  "fee": {
+    "annual": 0
+  },
+  "earn": [
+    {
+      "percent": 3,
+      "stores": [
+        "costco-gas"
+      ],
+      "note": "Costco gas."
+    },
+    {
+      "percent": 3,
+      "categories": [
+        "dining"
+      ],
+      "note": "Restaurants."
+    },
+    {
+      "percent": 2,
+      "stores": [
+        "costco-online"
+      ],
+      "note": "Costco.ca."
+    },
+    {
+      "percent": 2,
+      "categories": [
+        "gas"
+      ],
+      "note": "Other gas and EV charging."
+    },
+    {
+      "percent": 1,
+      "categories": [
+        "all"
+      ],
+      "note": "Everything else, including Costco warehouses."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.cibc.com/en/personal-banking/credit-cards/all-credit-cards/costco-mastercard.html",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.costco.ca/CIBC-Costco-Mastercard.html",
+      "checked": "2026-12-17"
+    }
+  ],
+  "notes": "Requires a Costco membership. Minimum income $15,000. Paid once a year as a Costco gift certificate. No cap stated."
+}

@@ -1,0 +1,52 @@
+{
+  "id": "amex-simply-cash",
+  "name": "SimplyCash Card from American Express",
+  "issuer": "American Express",
+  "network": "amex",
+  "reward": "cash",
+  "fee": {
+    "annual": 0
+  },
+  "earn": [
+    {
+      "percent": 2,
+      "categories": [
+        "grocery"
+      ],
+      "cap": {
+        "spend": 15000,
+        "per": "year"
+      },
+      "excludeStores": [
+        "walmart",
+        "costco",
+        "costco-gas",
+        "costco-online"
+      ],
+      "note": "Stand-alone grocery stores in Canada; $15,000 a year ($300 cash back)."
+    },
+    {
+      "percent": 2,
+      "categories": [
+        "gas"
+      ],
+      "excludeStores": [
+        "costco-gas"
+      ],
+      "note": "Stand-alone gas stations in Canada."
+    },
+    {
+      "percent": 1.25,
+      "categories": [
+        "all"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.americanexpress.com/en-ca/credit-cards/simply-cash/",
+      "checked": "2026-12-17"
+    }
+  ],
+  "notes": "Superstores, wholesale clubs, alcohol retailers and general merchandise retailers do not qualify for gas or grocery."
+}

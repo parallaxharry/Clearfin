@@ -1,0 +1,73 @@
+{
+  "id": "bmo-cashback-world-elite",
+  "name": "BMO CashBack World Elite Mastercard",
+  "issuer": "BMO",
+  "network": "mastercard",
+  "reward": "cash",
+  "fee": {
+    "annual": 139
+  },
+  "earn": [
+    {
+      "percent": 5,
+      "categories": [
+        "grocery"
+      ],
+      "cap": {
+        "spend": 500,
+        "per": "month"
+      },
+      "note": "MCC 5411 in Canada; $500 per statement period."
+    },
+    {
+      "percent": 4,
+      "categories": [
+        "transit"
+      ],
+      "cap": {
+        "spend": 300,
+        "per": "month"
+      },
+      "note": "Ground transportation incl. rideshare, taxis, public transit; $300 per statement period."
+    },
+    {
+      "percent": 3,
+      "categories": [
+        "gas"
+      ],
+      "cap": {
+        "spend": 300,
+        "per": "month"
+      },
+      "note": "Gas and EV charging; $300 per statement period."
+    },
+    {
+      "percent": 2,
+      "categories": [
+        "recurring"
+      ],
+      "cap": {
+        "spend": 500,
+        "per": "month"
+      },
+      "note": "Recurring bills; $500 per statement period."
+    },
+    {
+      "percent": 1,
+      "categories": [
+        "all"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.bmo.com/main/personal/credit-cards/bmo-cashback-world-elite-mastercard/",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.bmo.com/popups/main/personal/credit-cards/terms-and-conditions-en.html",
+      "checked": "2026-12-17"
+    }
+  ],
+  "notes": "Minimum income $80,000 personal or $150,000 household. First-year fee waived (welcome offer, not modelled)."
+}

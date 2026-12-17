@@ -1,0 +1,53 @@
+{
+  "id": "simplii-cashback",
+  "name": "Simplii Financial Cash Back Visa",
+  "issuer": "Simplii Financial",
+  "network": "visa",
+  "reward": "cash",
+  "fee": {
+    "annual": 0
+  },
+  "earn": [
+    {
+      "percent": 4,
+      "categories": [
+        "dining"
+      ],
+      "cap": {
+        "spend": 5000,
+        "per": "year"
+      },
+      "note": "Restaurants, bars, coffee shops; first $5,000 a year."
+    },
+    {
+      "percent": 1.5,
+      "categories": [
+        "gas",
+        "grocery",
+        "drugstore",
+        "recurring"
+      ],
+      "cap": {
+        "spend": 15000,
+        "per": "year"
+      },
+      "note": "First $15,000 a year combined across gas, grocery, drugstore and pre-authorized payments."
+    },
+    {
+      "percent": 0.5,
+      "categories": [
+        "all"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.simplii.com/en/credit-cards/cash-back-visa.html",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.simplii.com/content/dam/simplii-public-assets/documents/pdf/credit-cards/cash-back-visa-benefits-guide.pdf",
+      "checked": "2026-12-17"
+    }
+  ]
+}

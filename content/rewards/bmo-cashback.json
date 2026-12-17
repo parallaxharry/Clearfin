@@ -1,0 +1,51 @@
+{
+  "id": "bmo-cashback",
+  "name": "BMO CashBack Mastercard",
+  "issuer": "BMO",
+  "network": "mastercard",
+  "reward": "cash",
+  "fee": {
+    "annual": 0
+  },
+  "earn": [
+    {
+      "percent": 3,
+      "categories": [
+        "grocery"
+      ],
+      "cap": {
+        "spend": 500,
+        "per": "month"
+      },
+      "note": "Grocery stores and supermarkets (MCC 5411) in Canada; $500 per statement period."
+    },
+    {
+      "percent": 1,
+      "categories": [
+        "recurring"
+      ],
+      "cap": {
+        "spend": 500,
+        "per": "month"
+      },
+      "note": "Recurring bill payments; $500 per statement period."
+    },
+    {
+      "percent": 0.5,
+      "categories": [
+        "all"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.bmo.com/main/personal/credit-cards/bmo-cashback-mastercard/",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.bmo.com/popups/main/personal/credit-cards/terms-and-conditions-en.html",
+      "checked": "2026-12-17"
+    }
+  ],
+  "notes": "Convenience stores, general merchandise stores, bakeries, butchers and specialty shops earn the 0.5% base."
+}

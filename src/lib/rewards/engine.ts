@@ -1,0 +1,128 @@
+import { storeNetworks } from "./stores";
+import type { Allocation, CardRules, Category, EarnRule, SetResult, SpendLine } from "./types";
+
+/*
+ * Scores a set of cards against a yearly budget. Budgets are assumed even
+ * month to month, so a monthly cap becomes 12 x the cap per year. Each dollar
+ * goes to the best rate available in the set, highest rates first; when a
+ * capped rate covers several lines, the lines with the worst fallback get it
+ * first. Money is kept in hundredths of a cent and rounded once per set.
+ */
+
+export interface Options {
+  quebec?: boolean;
+}
+
+/** Cash value of a rule, in basis points (100 = 1%). */
+export function rateBps(card: CardRules, rule: EarnRule): number {
+  if (typeof rule.percent === "number") return Math.round(rule.percent * 100);
+  return Math.round((rule.points ?? 0) * (card.pointValueCents ?? 0) * 100);
+}
+
+function feeOf(card: CardRules, opts: Options): number {
+  return opts.quebec && typeof card.fee.quebec === "number" ? card.fee.quebec : card.fee.annual;
+}
+
+function matches(rule: EarnRule, line: SpendLine, picked: Category[] | undefined): boolean {
+  if (line.store && rule.excludeStores?.includes(line.store)) return false;
+  if (rule.stores) return Boolean(line.store && rule.stores.includes(line.store));
+  if (rule.choose) return Boolean(picked?.includes(line.category));
+  const cats = rule.categories ?? [];
+  return cats.includes("all") || cats.includes(line.category);
+}
+
+function combos<T>(items: T[], k: number): T[][] {
+  if (k <= 0) return [[]];
+  if (k >= items.length) return [items.slice()];
+  return items.flatMap((item, i) => combos(items.slice(i + 1), k - 1).map((rest) => [item, ...rest]));
+}
+
+interface Offer {
+  card: string;
+  bps: number;
+  capCents: number;
+  lines: number[];
+}
+
+function allocate(cards: CardRules[], spend: SpendLine[], choices: Record<string, Category[]>, opts: Options): SetResult {
+  const remaining = spend.map((l) => Math.max(0, Math.round(l.annual * 100)));
+  const offers: Offer[] = [];
+  for (const card of cards) {
+    for (const rule of card.earn) {
+      const lines = spend
+        .map((l, i) => i)
+        .filter((i) => storeNetworks(spend[i].store).includes(card.network) && matches(rule, spend[i], choices[card.id]));
+      if (!lines.length) continue;
+      const capCents = rule.cap ? rule.cap.spend * 100 * (rule.cap.per === "month" ? 12 : 1) : Infinity;
+      offers.push({ card: card.id, bps: rateBps(card, rule), capCents, lines });
+    }
+  }
+  // Stable: equal rates keep card order, so the first card listed wins ties.
+  offers.sort((a, b) => b.bps - a.bps);
+
+  const allocations: Allocation[] = [];
+  let earnedHundredths = 0; // cents x bps / 100 = hundredths of a cent
+  offers.forEach((offer, index) => {
+    const later = offers.slice(index + 1);
+    const fallback = (line: number) => Math.max(0, ...later.filter((o) => o.lines.includes(line)).map((o) => o.bps));
+    const order = offer.lines.slice().sort((a, b) => fallback(a) - fallback(b) || a - b);
+    let cap = offer.capCents;
+    for (const line of order) {
+      const cents = Math.min(remaining[line], cap);
+      if (cents <= 0) continue;
+      remaining[line] -= cents;
+      cap -= cents;
+      earnedHundredths += (cents * offer.bps) / 100;
+      allocations.push({ line, card: offer.card, spend: cents / 100, bps: offer.bps, reward: (cents * offer.bps) / 1000000 });
+    }
+  });
+
+  const gross = Math.round(earnedHundredths / 100) / 100;
+  const fee = Math.round(cards.reduce((sum, c) => sum + feeOf(c, opts), 0) * 100) / 100;
+  const unpaid = spend
+    .map((l, i) => i)
+    .filter((i) => remaining[i] > 0 && !cards.some((c) => storeNetworks(spend[i].store).includes(c.network)));
+  return {
+    ids: cards.map((c) => c.id),
+    gross,
+    fee,
+    net: Math.round((gross - fee) * 100) / 100,
+    lines: allocations.sort((a, b) => a.line - b.line || b.bps - a.bps),
+    unpaid,
+    choices,
+  };
+}
+
+/** Value one set of cards used together, trying every allowed pick for choose rules. */
+export function valueCards(cards: CardRules[], spend: SpendLine[], opts: Options = {}): SetResult {
+  let options: Record<string, Category[]>[] = [{}];
+  for (const card of cards) {
+    const rule = card.earn.find((r) => r.choose);
+    if (!rule) continue;
+    const picks = combos(rule.from ?? [], rule.choose ?? 0);
+    options = options.flatMap((o) => picks.map((p) => ({ ...o, [card.id]: p })));
+  }
+  let best: SetResult | null = null;
+  for (const choices of options) {
+    const result = allocate(cards, spend, choices, opts);
+    if (!best || result.net > best.net) best = result;
+  }
+  return best!;
+}
+
+/** Every single card, and every pair when size is 2, ranked by net value (lower fee breaks ties). */
+export function rankSets(
+  cards: CardRules[],
+  spend: SpendLine[],
+  opts: Options & { size?: 1 | 2; keep?: string } = {},
+): SetResult[] {
+  const sets: CardRules[][] = [];
+  cards.forEach((a, i) => {
+    sets.push([a]);
+    if (opts.size === 2) for (const b of cards.slice(i + 1)) sets.push([a, b]);
+  });
+  return sets
+    .filter((set) => !opts.keep || set.some((c) => c.id === opts.keep))
+    .map((set) => valueCards(set, spend, opts))
+    .sort((a, b) => b.net - a.net || a.fee - b.fee);
+}

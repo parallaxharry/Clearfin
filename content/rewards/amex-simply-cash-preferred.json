@@ -1,0 +1,53 @@
+{
+  "id": "amex-simply-cash-preferred",
+  "name": "SimplyCash Preferred Card from American Express",
+  "issuer": "American Express",
+  "network": "amex",
+  "reward": "cash",
+  "fee": {
+    "annual": 119.88,
+    "quebec": 119
+  },
+  "earn": [
+    {
+      "percent": 4,
+      "categories": [
+        "grocery"
+      ],
+      "cap": {
+        "spend": 30000,
+        "per": "year"
+      },
+      "excludeStores": [
+        "walmart",
+        "costco",
+        "costco-gas",
+        "costco-online"
+      ],
+      "note": "Stand-alone grocery stores in Canada; $30,000 a year ($1,200 cash back)."
+    },
+    {
+      "percent": 4,
+      "categories": [
+        "gas"
+      ],
+      "excludeStores": [
+        "costco-gas"
+      ],
+      "note": "Stand-alone gas stations in Canada."
+    },
+    {
+      "percent": 2,
+      "categories": [
+        "all"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.americanexpress.com/en-ca/credit-cards/simply-cash-preferred/",
+      "checked": "2026-12-17"
+    }
+  ],
+  "notes": "$9.99 a month outside Quebec; $119 a year in Quebec. Superstores, wholesale clubs and general merchandise retailers do not qualify."
+}

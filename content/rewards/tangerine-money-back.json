@@ -1,0 +1,47 @@
+{
+  "id": "tangerine-money-back",
+  "name": "Tangerine Money-Back Credit Card",
+  "issuer": "Tangerine",
+  "network": "mastercard",
+  "reward": "cash",
+  "fee": {
+    "annual": 0
+  },
+  "earn": [
+    {
+      "percent": 2,
+      "choose": 2,
+      "excludeStores": [
+        "costco",
+        "costco-gas",
+        "costco-online"
+      ],
+      "note": "2 categories of your choice (3 if rewards go to a Tangerine Savings Account). Grocery is MCC 5411/5462; wholesale clubs, general merchandise and convenience stores excluded.",
+      "from": [
+        "grocery",
+        "dining",
+        "gas",
+        "recurring",
+        "drugstore",
+        "entertainment",
+        "transit"
+      ]
+    },
+    {
+      "percent": 0.5,
+      "categories": [
+        "all"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.tangerine.ca/en/personal/spend/credit-cards/money-back-credit-card",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.tangerine.ca/en/legal/credit-card-cardholder-agreement",
+      "checked": "2026-12-17"
+    }
+  ]
+}
