@@ -1,0 +1,7 @@
+# ClearFin (ClearFin Digital Inc.)
+
+- What it is: a Canadian mobile app that connects a person's financial accounts and credit cards to track rewards, categorise spending, remind them about payments, subscriptions and spending limits, and recommend which card to use or get.
+- Who it is for: Canadian adults with one or more credit cards who want more rewards and fewer missed payments. Launching in Calgary first, then nationally. No narrower customer has been defined yet.
+- What it sells, at what price: no consumer price has been set. The waitlist page says "No credit card required". The existing business earns affiliate commission when a user is approved for a product through its links. Median listed payout is $65 per approved credit card, range $2 to $140 (92 card offers, FinlyWealth export 2026-11-06). Where the user is given a cash rebate, the median payout falls to $30 (50 offers), with a median customer rebate of $100.
+- Where and how: mobile app (iOS and Android), not yet built, advertised as "Mobile App · 2026". Customers are expected to come from the live website clearfin.ca (SEO pages, calculator, comparison tool, blog), organic social content and the waitlist.
+- Budget and constraints: no budget stated. Development is proposed in exchange for 15% to 25% equity, four-year vesting, one-year cliff, no development fees. Founders pay hosting, third-party API, AI, marketing, legal, compliance, accounting and insurance costs.
