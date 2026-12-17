@@ -1,0 +1,11 @@
+.options {display:grid;gap:10px;margin-top:18px}
+.options.options label {display:flex;align-items:center;gap:10px;cursor:pointer}
+.options.options input {width:18px;height:18px;margin:0;accent-color:#0071dc;flex:none}
+.picks {display:grid;gap:8px;margin-top:18px}
+.picks a {display:block;border-radius:14px;background:white;border:1px solid #d6e6fa;font-weight:650;padding:12px 14px}
+.picks a:hover {border-color:#0071dc}
+.plan {margin:20px 0}
+.plan div,.rank {display:flex;justify-content:space-between;align-items:center;padding:14px 0;gap:12px;border-top:1px solid #e2e9ef}
+.plan div {display:grid;grid-template-columns:1fr 1.45fr auto}
+.plan b,.rank strong {font-variant-numeric:tabular-nums;color:#075fb2}
+@media(max-width:720px){.plan div {grid-template-columns:1fr;gap:3px}.rank{flex-wrap:wrap}.options.options label{min-height:36px}}
