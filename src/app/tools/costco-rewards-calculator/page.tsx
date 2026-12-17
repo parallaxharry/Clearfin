@@ -2,6 +2,7 @@ import Link from "next/link";
 import Nav from "@/components/Nav";
 import SiteFooter from "@/components/SiteFooter";
 import Costco from "./Costco";
+import { loadRewardCards } from "@/lib/rewards/files";
 import s from "../tools.module.css";
 
 const title = "Costco Rewards Calculator Canada | CIBC Costco Mastercard";
@@ -18,8 +19,8 @@ export default function CostcoPage() {
     }) }} />
     <Link href="/tools" className={s.label}>← All tools</Link>
     <h1>Costco rewards calculator</h1>
-    <p>Estimate your CIBC Costco Mastercard cash back in Canada and compare it with a flat-rate card.</p>
-    <Costco />
+    <p>Estimate your CIBC Costco Mastercard cash back in Canada and compare it with the card you already have, or with a flat-rate card.</p>
+    <Costco cards={loadRewardCards()} />
     <div className={s.notes}>
       <h2>How much does $500 a month at Costco earn?</h2>
       <p>At a Canadian warehouse, $500 a month earns $60 a year at 1%. The same spending at Costco.ca earns $120 at 2%. A flat 1.5% card would earn $90 in either example if accepted and eligible.</p>

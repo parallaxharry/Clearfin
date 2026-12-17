@@ -13,35 +13,49 @@
       "stores": [
         "costco-gas"
       ],
-      "note": "Costco gas."
+      "cap": {
+        "spend": 5000,
+        "per": "year"
+      },
+      "pool": "fuel",
+      "note": "Costco gas in Canada; shares the $5,000 yearly fuel limit."
     },
     {
       "percent": 3,
       "categories": [
         "dining"
       ],
-      "note": "Restaurants."
+      "note": "Restaurants, no limit."
     },
     {
       "percent": 2,
       "stores": [
         "costco-online"
       ],
-      "note": "Costco.ca."
+      "cap": {
+        "spend": 8000,
+        "per": "year"
+      },
+      "note": "Costco.ca, first $8,000 a year."
     },
     {
       "percent": 2,
       "categories": [
         "gas"
       ],
-      "note": "Other gas and EV charging."
+      "cap": {
+        "spend": 5000,
+        "per": "year"
+      },
+      "pool": "fuel",
+      "note": "Other gas and EV charging (MCC 5552); shares the $5,000 yearly fuel limit."
     },
     {
       "percent": 1,
       "categories": [
         "all"
       ],
-      "note": "Everything else, including Costco warehouses."
+      "note": "Everything else, including Costco warehouses and gas or Costco.ca above the limits."
     }
   ],
   "sources": [
@@ -54,5 +68,5 @@
       "checked": "2026-12-17"
     }
   ],
-  "notes": "Requires a Costco membership. Minimum income $15,000. Paid once a year as a Costco gift certificate. No cap stated."
+  "notes": "Requires a Costco membership. Minimum income $15,000. Limits reset January 1. Paid once a year in January as a Costco gift certificate."
 }

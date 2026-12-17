@@ -33,6 +33,8 @@ export interface EarnRule {
   excludeStores?: string[];
   /** One spending cap shared by everything this rule covers; after it, purchases fall to the next best rule. */
   cap?: { spend: number; per: "month" | "year" };
+  /** Rules on the same card with the same pool name share one cap (each states the same cap). */
+  pool?: string;
   note?: string;
 }
 

@@ -40,7 +40,8 @@ function combos<T>(items: T[], k: number): T[][] {
 interface Offer {
   card: string;
   bps: number;
-  capCents: number;
+  /** Shared by every offer from the same card and pool. */
+  cap: { cents: number };
   lines: number[];
 }
 
@@ -48,13 +49,19 @@ function allocate(cards: CardRules[], spend: SpendLine[], choices: Record<string
   const remaining = spend.map((l) => Math.max(0, Math.round(l.annual * 100)));
   const offers: Offer[] = [];
   for (const card of cards) {
+    const pools = new Map<string, { cents: number }>();
     for (const rule of card.earn) {
       const lines = spend
         .map((l, i) => i)
         .filter((i) => storeNetworks(spend[i].store).includes(card.network) && matches(rule, spend[i], choices[card.id]));
       if (!lines.length) continue;
       const capCents = rule.cap ? rule.cap.spend * 100 * (rule.cap.per === "month" ? 12 : 1) : Infinity;
-      offers.push({ card: card.id, bps: rateBps(card, rule), capCents, lines });
+      let cap = { cents: capCents };
+      if (rule.pool) {
+        cap = pools.get(rule.pool) ?? cap;
+        pools.set(rule.pool, cap);
+      }
+      offers.push({ card: card.id, bps: rateBps(card, rule), cap, lines });
     }
   }
   // Stable: equal rates keep card order, so the first card listed wins ties.
@@ -66,12 +73,11 @@ function allocate(cards: CardRules[], spend: SpendLine[], choices: Record<string
     const later = offers.slice(index + 1);
     const fallback = (line: number) => Math.max(0, ...later.filter((o) => o.lines.includes(line)).map((o) => o.bps));
     const order = offer.lines.slice().sort((a, b) => fallback(a) - fallback(b) || a - b);
-    let cap = offer.capCents;
     for (const line of order) {
-      const cents = Math.min(remaining[line], cap);
+      const cents = Math.min(remaining[line], offer.cap.cents);
       if (cents <= 0) continue;
       remaining[line] -= cents;
-      cap -= cents;
+      offer.cap.cents -= cents;
       earnedHundredths += (cents * offer.bps) / 100;
       allocations.push({ line, card: offer.card, spend: cents / 100, bps: offer.bps, reward: (cents * offer.bps) / 1000000 });
     }

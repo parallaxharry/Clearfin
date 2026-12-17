@@ -129,3 +129,14 @@ test("merit order: the engine never reads affiliate or payout data", () => {
     assert.doesNotMatch(fs.readFileSync(path.join(dir, f), "utf8").replace(/^\s*(\*|\/\/).*$/gm, ""), /payout|affiliate|finly|bankUrl|rebate/i, f);
   }
 });
+
+test("rules with the same pool share one cap even at different rates", () => {
+  const pooled = card("pooled", [
+    { percent: 3, stores: ["costco-gas"], cap: { spend: 5000, per: "year" }, pool: "fuel" },
+    { percent: 2, categories: ["gas"], cap: { spend: 5000, per: "year" }, pool: "fuel" },
+    { percent: 1, categories: ["all"] },
+  ]);
+  // $4,000 Costco gas at 3% takes the pool first, then $1,000 of the $3,000 other gas at 2%, rest 1%.
+  const r = e.valueCards([pooled], [line("gas", 4000, "costco-gas"), line("gas", 3000)]);
+  assert.equal(r.gross, 120 + 20 + 20);
+});

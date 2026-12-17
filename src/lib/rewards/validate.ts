@@ -31,6 +31,14 @@ export function validateRules(raw: unknown, fileName: string): string[] {
     for (const s of [...(r.stores ?? []), ...(r.excludeStores ?? [])]) if (!STORES[s]) bad(`${at}: unknown store "${s}"`);
     if (r.cap !== undefined && !(num(r.cap.spend) && r.cap.spend > 0 && (r.cap.per === "month" || r.cap.per === "year"))) bad(`${at}: cap needs spend dollars and per month or year`);
   });
+  const pools = new Map<string, string>();
+  earn.forEach((r: Record<string, any>, i: number) => {
+    if (r.pool === undefined) return;
+    const cap = JSON.stringify(r.cap ?? null);
+    if (typeof r.pool !== "string" || !r.cap) bad(`earn[${i}]: pool needs a name and a cap`);
+    else if (pools.has(r.pool) && pools.get(r.pool) !== cap) bad(`earn[${i}]: every rule in pool "${r.pool}" must state the same cap`);
+    else pools.set(r.pool, cap);
+  });
   if (!earn.some((r: Record<string, any>) => r.categories?.includes("all") && !r.cap)) bad('needs an uncapped rule with categories ["all"] for everything else');
 
   const sources = Array.isArray(f.sources) ? f.sources : [];

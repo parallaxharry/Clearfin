@@ -54,3 +54,8 @@ test("Simplii: one $15,000 cap shared by gas, grocery, drugstore and recurring",
   const r = e.valueCards([by("simplii-cashback")], [line("grocery", 10000), line("gas", 10000)]);
   assert.equal(r.gross, 15000 * 0.015 + 5000 * 0.005);
 });
+
+test("CIBC Costco caps: gas shares $5,000 a year, Costco.ca 2% on the first $8,000", () => {
+  const r = e.valueCards([by("cibc-costco")], [line("gas", 6000, "costco-gas"), line("other", 10000, "costco-online")]);
+  assert.equal(r.gross, 5000 * 0.03 + 1000 * 0.01 + 8000 * 0.02 + 2000 * 0.01);
+});

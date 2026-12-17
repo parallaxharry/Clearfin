@@ -53,3 +53,14 @@ test("every committed rule file is valid", () => {
     assert.deepEqual(plain(v.validateRules(JSON.parse(fs.readFileSync(path.join(dir, n), "utf8")), n)), [], n);
   }
 });
+
+test("pooled rules must state the same cap", () => {
+  const msg = errs((f) => {
+    f.earn = [
+      { percent: 3, categories: ["gas"], cap: { spend: 5000, per: "year" }, pool: "fuel" },
+      { percent: 2, categories: ["grocery"], cap: { spend: 4000, per: "year" }, pool: "fuel" },
+      { percent: 1, categories: ["all"] },
+    ];
+  }).join();
+  assert.match(msg, /pool/);
+});
