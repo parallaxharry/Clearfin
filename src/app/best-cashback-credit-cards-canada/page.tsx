@@ -147,7 +147,8 @@ export default function BestCashbackCreditCardsCanada() {
         <p>
           Compared with a free 2% card, you break even at $500 a month in eligible groceries.
           The extra 2% on $6,000 a year covers the $120 fee. At $600 a month you come out $24 ahead per year.
-          This assumes both rates apply to every dollar, you pay in full and you use no other benefits or rebates.
+          This assumes both rates apply to every dollar, you pay in full and you use no other benefits or rebates.{" "}
+          <Link href="/tools/annual-fee-calculator">Try the annual fee calculator with your own spending and monthly cap.</Link>
         </p>
         <h2>Five cash back cards worth comparing</h2>
         <p>We grouped these five cards by spending habits and excluded temporary welcome bonuses. Confirm current fees and eligibility with each issuer before applying.</p>
