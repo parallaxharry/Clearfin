@@ -24,6 +24,7 @@ export default function SiteFooter() {
         <div className="footer-nav-group">
           <div className="footer-guides-title">Explore</div>
           <div className="footer-guides-grid">
+            <Link href="/tools">Credit Card Tools</Link>
             <Link href="/best-credit-cards-canada">Best Credit Cards</Link>
             <Link href="/best-cashback-credit-cards-canada">Cashback Cards</Link>
             <Link href="/best-travel-credit-cards-canada">Travel Cards</Link>

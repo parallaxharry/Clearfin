@@ -142,7 +142,7 @@ export default function Nav() {
           )}
         </div>
         <Link href="/compare-credit-cards-canada"><NavIcon type="compare" />Compare</Link>
-        <Link href="/credit-card-calculator-canada"><NavIcon type="calculator" />Calculator</Link>
+        <Link href="/tools"><NavIcon type="calculator" />Tools</Link>
         <Link href="/coverage"><NavIcon type="shield" />Coverage Checker</Link>
         <Link href="/blog"><NavIcon type="learn" />Blogs</Link>
       </nav>
@@ -187,6 +187,7 @@ export default function Nav() {
           </div>
         )}
         <Link href="/compare-credit-cards-canada" onClick={() => setMenuOpen(false)}><NavIcon type="compare" />Compare</Link>
+        <Link href="/tools" onClick={() => setMenuOpen(false)}><NavIcon type="calculator" />All tools</Link>
         <Link href="/credit-card-calculator-canada" onClick={() => setMenuOpen(false)}><NavIcon type="calculator" />Calculator</Link>
         <Link href="/coverage" onClick={() => setMenuOpen(false)}><NavIcon type="shield" />Coverage Checker</Link>
         <Link href="/blog" onClick={() => setMenuOpen(false)}><NavIcon type="learn" />Blogs</Link>

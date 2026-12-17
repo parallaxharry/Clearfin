@@ -1,7 +1,7 @@
 import { ANALYTICS_CONSENT_KEY, readConsent } from "./trackingConsent";
 
-type Action = "calculator_start" | "calculator_complete" | "comparison_complete" | "issuer_click" | "generate_lead";
-type Placement = "calculator" | "comparison" | "card_review" | "guide" | "top_picks" | "waitlist";
+type Action = "annual_fee_start" | "annual_fee_compare" | "calculator_start" | "calculator_complete" | "comparison_complete" | "issuer_click" | "generate_lead";
+type Placement = "annual_fee" | "calculator" | "comparison" | "card_review" | "guide" | "top_picks" | "waitlist";
 
 // One command reaches both GA4 destinations. Never include form values or URLs.
 export function trackGa(action: Action, placement: Placement) {

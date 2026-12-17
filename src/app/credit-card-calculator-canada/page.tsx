@@ -166,6 +166,7 @@ export default async function CalculatorPage() {
           </div>
 
           <div className={styles.foot}>
+            <Link href="/tools/annual-fee-calculator">Check when an annual fee pays off</Link>.{" "}
             If your grocery spending varies, check <Link href="/best-grocery-credit-cards-canada#grocery-study">how billing cycles affect cash back</Link> before using a monthly average.{" "}
             Already deciding between two specific cards? Open the{" "}
             <Link href="/compare-credit-cards-canada">
