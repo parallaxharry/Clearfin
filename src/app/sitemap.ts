@@ -79,6 +79,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.85,
     },
+    { url: `${baseUrl}/tools/costco-rewards-calculator`, changeFrequency: "monthly", priority: 0.85 },
     { url: `${baseUrl}/tools`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/tools/annual-fee-calculator`, changeFrequency: "monthly", priority: 0.85 },
     {

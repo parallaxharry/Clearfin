@@ -1,0 +1,13 @@
+@media (min-width: 1001px) and (max-width: 1450px) {
+  header :global(.nav-links).links {
+    gap: clamp(2px, calc(3vw - 30px), 12px);
+    font-size: clamp(14px, 1.25vw, 16px);
+  }
+  header .links.links > a, header .links.links :global(.nav-dd-trigger) {
+    padding-inline: clamp(5px, calc(2.4vw - 23px), 14px);
+    gap: 5px;
+  }
+}
+@media (min-width: 1001px) and (max-width: 1240px) {
+  header .links.links > a > svg { display: none; }
+}
