@@ -64,7 +64,7 @@ const PROFILE_STEPS = [
 ];
 const TOTAL_STEPS = STEPS.length + PROFILE_STEPS.length;
 
-export default function InteractiveTool() {
+export default function InteractiveTool({ standalone = false }: { standalone?: boolean }) {
   const { spend, setSpend: onSpendChange } = useSpend();
   const [toolState, setToolState] = useState<ToolState>("gate");
   const [currentStep, setCurrentStep] = useState(0);
@@ -112,7 +112,22 @@ export default function InteractiveTool() {
 
   const handlePreset = (val: number) => setStepValue(val);
 
+  const start = (budget?: Record<SpendKey, number>) => {
+    if (budget) onSpendChange({ ...budget });
+    setCurrentStep(budget ? STEPS.length : 0);
+    trackGa("calculator_start", "calculator");
+    setToolState("step");
+    requestAnimationFrame(() => {
+      document.getElementById("tool")?.scrollIntoView({ block: "start" });
+    });
+  };
+
+  useEffect(() => {
+    if (toolState === "step") document.getElementById("calculator-question")?.focus({ preventScroll: true });
+  }, [currentStep, toolState]);
+
   const handleNext = () => {
+    if (!visible) return;
     // Spend steps persist their slider value; profile steps bind their own income state.
     if (currentStep < STEPS.length) {
       const key = STEPS[currentStep].key;
@@ -139,6 +154,7 @@ export default function InteractiveTool() {
   };
 
   const handleBack = () => {
+    if (!visible) return;
     if (currentStep > 0) {
       transition(() => setCurrentStep((s) => s - 1));
     } else {
@@ -181,7 +197,7 @@ export default function InteractiveTool() {
   const pct = isSpendStep
     ? Math.min((stepValue / step.max) * 100, 100)
     : Math.min(((profileValue - profile.min) / (profile.max - profile.min)) * 100, 100);
-  const progress = (currentStep / TOTAL_STEPS) * 100;
+  const progress = ((currentStep + 1) / TOTAL_STEPS) * 100;
 
   return (
     <>
@@ -196,22 +212,15 @@ export default function InteractiveTool() {
           {toolState === "gate" && (
             <div className="tool-gate">
               <div className="gate-copy">
-                <div className="gate-eyebrow"><span>Live calculator</span> · Built for Canada</div>
+                <div className="gate-eyebrow">{standalone ? <><span>Credit card rewards calculator</span> · Canada</> : <><span>Live calculator</span> · Built for Canada</>}</div>
                 <h2 className="gate-title">
                   See what your spending<br />could <span className="ital">earn.</span>
                 </h2>
                 <p className="gate-sub">
-                  Tell us how you spend and we&apos;ll rank eligible Canadian cards by estimated
-                  annual rewards after fees. Your assumptions stay visible.
+                  {standalone ? "Enter your monthly spending and income estimates to compare cash back and points after annual fees." : "Tell us how you spend and we'll rank eligible Canadian cards by estimated annual rewards after fees. Your assumptions stay visible."}
                 </p>
-                <button className="gate-btn" onClick={() => {
-                  trackGa("calculator_start", "calculator");
-                  setToolState("step");
-                  setTimeout(() => {
-                    document.getElementById("tool")?.scrollIntoView({ behavior: "smooth", block: "start" });
-                  }, 100);
-                }}>
-                  <span className="gate-btn-text">Build my card profile</span>
+                <button className="gate-btn" onClick={() => start()}>
+                  <span className="gate-btn-text">{standalone ? "Calculate my rewards" : "Build my card profile"}</span>
                   <span className="gate-btn-arrow">→</span>
                 </button>
                 <div className="gate-foot">
@@ -222,7 +231,7 @@ export default function InteractiveTool() {
               </div>
 
               <div className="gate-visual" style={{ minWidth: 0, width: "100%", transform: "none", margin: 0 }}>
-                <CalculatorPreview />
+                <CalculatorPreview onUseBudget={standalone ? start : undefined} />
               </div>
             </div>
           )}
@@ -246,8 +255,8 @@ export default function InteractiveTool() {
 
               {/* Icon + Question */}
               <div className="step-icon">{String(currentStep + 1).padStart(2, "0")}</div>
-              <h2 className="step-question">{isSpendStep ? step.question : profile.question}</h2>
-              <p className="step-hint">{isSpendStep ? step.hint : profile.hint}</p>
+              <h2 className="step-question" id="calculator-question" tabIndex={-1}>{isSpendStep ? step.question : profile.question}</h2>
+              <p className="step-hint">{isSpendStep ? step.hint : profile.hint}{currentStep === TOTAL_STEPS - 1 && " Viewing results saves your profile in this browser."}</p>
 
               {/* Current value display */}
               <div className="step-amount-display">
@@ -261,6 +270,7 @@ export default function InteractiveTool() {
               <div className="step-slider-wrap">
                 <input
                   type="range"
+                  aria-labelledby="calculator-question"
                   className="step-slider"
                   min={isSpendStep ? 0 : profile.min}
                   max={isSpendStep ? step.max : profile.max}
@@ -296,10 +306,10 @@ export default function InteractiveTool() {
 
               {/* Nav buttons */}
               <div className="step-nav">
-                <button className="step-back" onClick={handleBack}>
+                <button className="step-back" disabled={!visible} onClick={handleBack}>
                   ← Back
                 </button>
-                <button className="step-next" onClick={handleNext}>
+                <button className="step-next" disabled={!visible} onClick={handleNext}>
                   {currentStep < TOTAL_STEPS - 1 ? "Next →" : "See Results →"}
                 </button>
               </div>

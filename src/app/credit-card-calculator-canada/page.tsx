@@ -12,9 +12,9 @@ import styles from "../ToolSeoSupport.module.css";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "Cash Back & Credit Card Rewards Calculator Canada | ClearFin",
+  title: "Credit Card Rewards Calculator Canada | Cash Back & Points",
   description:
-    "Answer 7 questions about your spending plus personal and household income. ClearFin ranks eligible Canadian cards by estimated annual rewards after fees.",
+    "Compare cash back and points on Canadian credit cards after annual fees. Enter your monthly spending or use a sample budget. Free, with no signup.",
   keywords: [
     "credit card calculator Canada",
     "credit card rewards calculator Canada",
@@ -23,9 +23,9 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/credit-card-calculator-canada" },
   openGraph: {
-    title: "Cash Back & Credit Card Rewards Calculator Canada | ClearFin",
+    title: "Credit Card Rewards Calculator Canada | Cash Back & Points",
     description:
-      "Answer 7 questions and compare Canadian credit cards based on your actual spending, annual fees and issuer-published income requirements.",
+      "Compare cash back and points on Canadian credit cards after annual fees. Enter your monthly spending or use a sample budget. Free, with no signup.",
     url: "https://www.clearfin.ca/credit-card-calculator-canada",
     siteName: "ClearFin",
     type: "website",
@@ -71,7 +71,7 @@ const howToSchema = {
       "@type": "HowToStep",
       position: 2,
       name: "Enter your monthly spending",
-      text: "Answer five spending questions covering dining, groceries, gas, travel and other purchases.",
+      text: "Choose a sample budget or enter five monthly amounts for dining, groceries, gas, travel and other purchases.",
     },
     {
       "@type": "HowToStep",
@@ -104,18 +104,18 @@ export default async function CalculatorPage() {
       <Nav />
 
       <main>
-        <h1 className="sr-only">Cash back and credit card rewards calculator for Canada</h1>
+        <h1 className="sr-only">Credit card rewards calculator for Canada</h1>
 
         <SpendProvider>
           <CatalogProvider map={catalog}>
-            <InteractiveTool />
+            <InteractiveTool standalone />
           </CatalogProvider>
         </SpendProvider>
 
         <div className={styles.support} aria-labelledby="calculator-method">
           <div className={styles.grid}>
             <div>
-              <p className={styles.eyebrow}>What the calculator actually does</p>
+              <p className={styles.eyebrow}>Cash back and points</p>
               <h2 id="calculator-method" className={styles.heading}>
                 How do I calculate annual credit card rewards after fees?
               </h2>
@@ -126,19 +126,19 @@ export default async function CalculatorPage() {
                   You can try a sample budget without signing up or entering a card number.
                 </p>
                 <p>
-                  ClearFin starts with five monthly spending categories: dining, groceries, gas,
-                  travel and other purchases. It then uses your approximate personal and household
-                  income to avoid presenting every card as equally realistic when an issuer publishes
-                  an income requirement.
+                  Enter monthly amounts for dining, groceries, gas, travel and other purchases, or choose a sample budget. We use personal and household income to check published income thresholds.
                 </p>
                 <p>
                   <strong>Example using $750 a month.</strong> At a flat 2% cash back, $750 × 12 × 0.02 earns $180.
                   After a $60 annual fee, you keep $120. A no-fee card earning 1.5% would return $135,
-                  or $15 more. Both examples assume eligible purchases, no caps or bonuses and payment in full.
+                  or $15 more. The two cards break even at $1,000 a month. Both examples assume eligible purchases, no caps or bonuses and payment in full.
                   See <Link href="/blog/cash-back-calculator-canada">how to calculate cash back by category</Link>.
                 </p>
                 <p>
-                  The calculation is an estimate, not a promise of rewards or approval. Merchant
+                  <strong>How much are 10,000 points worth?</strong> Divide the redemption value by the number of points. If 10,000 points buy $100 of travel, each point is worth 1 cent. If the same points buy a $70 gift card, each is worth 0.7 cents.
+                </p>
+                <p>
+                  Results are estimates. Merchant
                   category coding, reward caps, point valuations, redemption choices and issuer terms
                   can change the final result. ClearFin does not use estimated credit-score ranges as
                   hard approval cutoffs; the card issuer makes the actual approval decision.
