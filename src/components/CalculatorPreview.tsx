@@ -7,7 +7,7 @@ import { rankCards } from "@/lib/rewardModel";
 import { fmt, type SpendKey } from "@/lib/cards";
 import styles from "./CalculatorPreview.module.css";
 
-// Illustrative profiles only: changing these never changes calculator answers.
+// Illustrative profiles only: only the explicit use button copies amounts into the calculator.
 const PROFILES: { label: string; spend: Record<SpendKey, number> }[] = [
   { label: "Everyday", spend: { grocery: 600, dining: 400, gas: 150, travel: 300, other: 500 } },
   { label: "Food lover", spend: { grocery: 800, dining: 700, gas: 100, travel: 100, other: 250 } },
@@ -15,7 +15,7 @@ const PROFILES: { label: string; spend: Record<SpendKey, number> }[] = [
 ];
 const CATEGORIES: [SpendKey, string][] = [["grocery", "Groceries"], ["dining", "Dining"], ["travel", "Travel"], ["gas", "Gas"], ["other", "Other"]];
 
-export default function CalculatorPreview() {
+export default function CalculatorPreview({ onUseBudget }: { onUseBudget?: (budget: Record<SpendKey, number>) => void }) {
   const [active, setActive] = useState(0);
   const catalog = useCatalog();
   const profile = PROFILES[active];
@@ -62,6 +62,12 @@ export default function CalculatorPreview() {
         <div className={styles.budgetTitle}><span>Monthly spending</span><strong>{fmt(monthly)}</strong></div>
         <div className={styles.chips}>{CATEGORIES.map(([key, label]) => <span key={key}>{label} <b>{fmt(profile.spend[key])}</b></span>)}</div>
       </div>
+      {onUseBudget && (
+        <div className={styles.action}>
+          <button type="button" onClick={() => onUseBudget(profile.spend)}>Use this budget <span aria-hidden="true">→</span></button>
+          <span>2 income questions left. Use Back to edit spending.</span>
+        </div>
+      )}
       <p className={styles.note}>Illustrative profile, not a personalized recommendation. Eligibility not checked. Estimates exclude welcome offers, fee waivers and reward caps.</p>
     </div>
   );

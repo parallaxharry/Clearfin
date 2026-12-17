@@ -40,3 +40,8 @@
   .value > strong { font-size: 44px; }
   .profiles button { font-size: 13px; }
 }
+
+.action { display: grid; justify-items: center; gap: 8px; margin-top: 18px; color: #51647a; font-size: 13px; line-height: 1.45; text-align: center; }
+.action button { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 10px 20px; border: 1px solid #b6d6fa; border-radius: 14px; background: #edf6ff; color: #005dbd; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.action button:hover { background: #dceeff; }
+.action button:focus-visible { outline: 3px solid #0066cc; outline-offset: 3px; }
