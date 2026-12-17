@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import layout from "./NavSpacing.module.css";
 import { useEffect, useRef, useState } from "react";
 import SearchTrigger from "@/components/SearchTrigger";
 import ClearFinWordmark from "@/components/ClearFinWordmark";
@@ -107,7 +108,7 @@ export default function Nav() {
         <ClearFinWordmark className="logo-word" />
       </HomeLogoLink>
 
-      <nav className="nav-links" aria-label="Main navigation">
+      <nav className={`nav-links ${layout.links}`} aria-label="Main navigation">
         <div
           className={`nav-dd${ddOpen ? " open" : ""}`}
           ref={ddRef}
@@ -142,7 +143,8 @@ export default function Nav() {
           )}
         </div>
         <Link href="/compare-credit-cards-canada"><NavIcon type="compare" />Compare</Link>
-        <Link href="/tools"><NavIcon type="calculator" />Tools</Link>
+        <Link href="/credit-card-calculator-canada"><NavIcon type="calculator" />Calculator</Link>
+        <Link href="/tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Tools</Link>
         <Link href="/coverage"><NavIcon type="shield" />Coverage Checker</Link>
         <Link href="/blog"><NavIcon type="learn" />Blogs</Link>
       </nav>
