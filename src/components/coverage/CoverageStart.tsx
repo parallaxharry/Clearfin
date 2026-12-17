@@ -1,99 +1,149 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import styles from "./start.module.css";
 
 /*
- * Start of the coverage checker: two big choices (by card / by what happened),
- * the list for the chosen one, then a full-width bar to the trip planner.
- * Both lists are in the HTML (hidden until chosen) so their links are crawlable;
- * <noscript> shows them to visitors without JavaScript.
+ * Start of the coverage checker: two quick picks on one screen
+ * (what went wrong + which card), then straight to that card's answer.
+ * Every choice is a real link in the HTML, so the pages stay crawlable;
+ * with JavaScript a click selects instead of navigating.
  */
 
-type Item = { href: string; label: string; img?: string };
+type Item = { href: string; label: string; img?: string; slug?: string };
 type Provider = { name: string; items: Item[] };
-type Choice = "card" | "situation";
+type Situation = { slug: string; label: string; href: string };
 
-const CardIcon = () => (
-  <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="11" width="38" height="26" rx="4" /><path d="M5 19h38" strokeWidth="5" /><path d="M11 30h9" /></svg>
-);
-const TripIcon = () => (
-  <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 7h22a3 3 0 0 1 3 3v30a3 3 0 0 1-3 3H12z" /><path d="M12 7l20-3v3" /><path d="M20.5 30.5l4-4m0 0l6.5-6.5m-6.5 6.5l-6-2.5 2-2 6.5 1m-2.5 3.5l2.5 6-2 2-1-6.5" /></svg>
-);
+const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 
-function List({ items, id, hidden, label }: { items: Item[]; id: string; hidden: boolean; label: string }) {
-  return (
-    <ul id={id} className={styles.list} hidden={hidden} aria-label={label}>
-      {items.map((it) => (
-        <li key={it.href}>
-          <Link href={it.href} className={styles.item}>
-            {it.img ? <span className={styles.itemArt}><Image src={it.img} alt="" fill sizes="96px" style={{ objectFit: "contain" }} /></span> : null}
-            <span>{it.label}</span>
-            <span aria-hidden="true" className={styles.arrow}>→</span>
-          </Link>
-        </li>
-      ))}
-    </ul>
-  );
-}
+export default function CoverageStart({ providers, situations, showTrip }: { providers: Provider[]; situations: Situation[]; showTrip: boolean }) {
+  const router = useRouter();
+  const [situation, setSituation] = useState<Situation | null>(null);
+  const [card, setCard] = useState<Item | null>(null);
+  const [provider, setProvider] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
 
-/* Cards grouped by provider: each provider is a native <details>, so every card link stays in the HTML. */
-function Providers({ providers, id, hidden }: { providers: Provider[]; id: string; hidden: boolean }) {
-  return (
-    <div id={id} className={styles.providers} hidden={hidden} role="group" aria-label="Card providers">
-      {providers.map((p) => (
-        <details key={p.name} className={styles.provider}>
-          <summary className={styles.providerHead}>
-            <span>{p.name}</span>
-            <small>{p.items.length} card{p.items.length === 1 ? "" : "s"}</small>
-            <span aria-hidden="true" className={styles.caret}>
-              <svg viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6" /></svg>
-            </span>
-          </summary>
-          <List items={p.items} id={`${id}-${p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} hidden={false} label={`${p.name} cards`} />
-        </details>
-      ))}
-    </div>
-  );
-}
+  const allCards = useMemo(() => providers.flatMap((p) => p.items.map((it) => ({ ...it, issuer: p.name }))), [providers]);
+  const matches = useMemo(() => {
+    const words = norm(query).split(/\s+/).filter(Boolean);
+    if (!words.length) return [];
+    return allCards.filter((c) => words.every((w) => norm(`${c.issuer} ${c.label}`).includes(w))).slice(0, 8);
+  }, [query, allCards]);
 
-export default function CoverageStart({ providers, situations, showTrip }: { providers: Provider[]; situations: Item[]; showTrip: boolean }) {
-  const [open, setOpen] = useState<Choice | null>(null);
-  const box = (choice: Choice, title: string, sub: string, icon: React.ReactNode) => (
-    <button
-      type="button"
-      className={open === choice ? `${styles.box} ${styles.boxOn}` : styles.box}
-      aria-expanded={open === choice}
-      aria-controls={`start-${choice}`}
-      onClick={() => setOpen(open === choice ? null : choice)}
-    >
-      <span className={styles.icon}>{icon}</span>
-      <strong>{title}</strong>
-      <small>{sub}</small>
-    </button>
+  const go = (s: Situation | null, c: Item | null) => {
+    if (s && c) router.push(`/coverage/${c.slug}/${s.slug}`);
+  };
+  const pickSituation = (e: React.MouseEvent, s: Situation) => {
+    e.preventDefault();
+    setSituation(s);
+    go(s, card);
+  };
+  const pickCard = (e: React.MouseEvent, c: Item) => {
+    e.preventDefault();
+    setCard(c);
+    setQuery("");
+    go(situation, c);
+  };
+
+  const cardButton = (c: Item) => (
+    <Link key={c.href} href={c.href} className={styles.cardPick} onClick={(e) => pickCard(e, c)}>
+      {c.img ? <span className={styles.cardArt}><Image src={c.img} alt="" fill sizes="64px" style={{ objectFit: "contain" }} /></span> : null}
+      <span>{c.label}</span>
+    </Link>
   );
 
   return (
     <div className={styles.start}>
-      <div className={styles.boxes}>
-        {box("card", "Pick your card", "See every coverage on it", <CardIcon />)}
-        {box("situation", "What went wrong", "Delay, lost bag, medical, phone…", <TripIcon />)}
-      </div>
+      <section className={styles.step} aria-labelledby="step-what">
+        <h2 id="step-what" className={styles.stepTitle}><span className={styles.num}>1</span>What went wrong?</h2>
+        <div className={styles.chips}>
+          {situations.map((s) => (
+            <Link
+              key={s.slug}
+              href={s.href}
+              className={situation?.slug === s.slug ? `${styles.chip} ${styles.chipOn}` : styles.chip}
+              aria-pressed={situation?.slug === s.slug}
+              onClick={(e) => pickSituation(e, s)}
+            >
+              {s.label}
+            </Link>
+          ))}
+        </div>
+      </section>
 
-      <Providers providers={providers} id="start-card" hidden={open !== "card"} />
-      <List items={situations} id="start-situation" hidden={open !== "situation"} label="What went wrong" />
-      <noscript>
-        <Providers providers={providers} id="start-card-nojs" hidden={false} />
-        <List items={situations} id="start-situation-nojs" hidden={false} label="What went wrong" />
-      </noscript>
+      <section className={styles.step} aria-labelledby="step-card">
+        <h2 id="step-card" className={styles.stepTitle}><span className={styles.num}>2</span>Which card do you have?</h2>
+
+        {card ? (
+          <div className={styles.chosen}>
+            {card.img ? <span className={styles.cardArt}><Image src={card.img} alt="" fill sizes="64px" style={{ objectFit: "contain" }} /></span> : null}
+            <strong>{card.label}</strong>
+            <button type="button" className={styles.change} onClick={() => setCard(null)}>Change</button>
+          </div>
+        ) : (
+          <>
+            <label className={styles.search}>
+              <span className="sr-only">Search for your card</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
+              <input
+                type="search"
+                placeholder="Type your card, e.g. Cobalt or Avion"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                autoComplete="off"
+              />
+            </label>
+            {query.trim() ? (
+              <div className={styles.cardGrid} aria-live="polite">
+                {matches.length ? matches.map(cardButton) : <p className={styles.none}>No card matches &ldquo;{query}&rdquo;. Try the bank name instead.</p>}
+              </div>
+            ) : null}
+
+            <p className={styles.or}>or tap your bank</p>
+            <div className={styles.chips}>
+              {providers.map((p) => (
+                <button
+                  key={p.name}
+                  type="button"
+                  className={provider === p.name ? `${styles.chip} ${styles.chipOn}` : styles.chip}
+                  aria-expanded={provider === p.name}
+                  aria-controls={`bank-${p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+                  onClick={() => setProvider(provider === p.name ? null : p.name)}
+                >
+                  {p.name}
+                </button>
+              ))}
+            </div>
+            {providers.map((p) => (
+              <div
+                key={p.name}
+                id={`bank-${p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+                className={styles.cardGrid}
+                hidden={provider !== p.name}
+              >
+                {p.items.map(cardButton)}
+              </div>
+            ))}
+          </>
+        )}
+      </section>
+
+      {card && !situation ? (
+        <p className={styles.hint}>
+          Now pick what went wrong above, or{" "}
+          <Link href={card.href}>see everything the {card.label} covers →</Link>
+        </p>
+      ) : null}
+      {situation && !card ? <p className={styles.hint}>Now pick your card and you&rsquo;ll go straight to the answer.</p> : null}
 
       {showTrip ? (
         <Link href="/coverage/trip-planner" className={styles.tripBar}>
           <span>
-            <strong>Check my trip</strong>
-            <small>Planning travel? See how many days and dollars your card covers.</small>
+            <strong>Planning a trip instead?</strong>
+            <small>See how many days and dollars your card covers before you go.</small>
           </span>
           <span className={styles.tripArrow} aria-hidden="true">→</span>
         </Link>

@@ -57,14 +57,18 @@ export default async function CoverageToolPage({ params }: { params: Promise<Par
   const { file, situation, entry, card } = await load(params);
   const included = entry.status === "included";
   const { stale } = freshness(file.checkedAt, new Date());
+  // Short amounts ("$1,000", "No dollar maximum") get the large type; long wording goes with the other facts.
+  const limits = included ? entry.limits : [];
+  const big = limits[0] && limits[0].value.length <= 24 ? limits[0] : null;
+  const facts = (big ? limits.slice(1) : limits).slice(0, 4);
   const checked = formatCheckedDate(file.checkedAt);
   const others = SITUATIONS.filter((s) => s.slug !== situation.slug && file.coverages[s.slug]);
 
   return (
     <SeoLayout
       eyebrow="ClearFin coverage checker"
-      title={titleFor(card.name, situation.name, included)}
-      subtitle={included ? entry.summary : `No. ${card.name}'s insurance certificate doesn't include ${situation.name.toLowerCase()} coverage.`}
+      title={`Does the ${card.name} cover ${situation.name.toLowerCase()}?`}
+      subtitle={`Checked against the ${card.name} insurance certificate on ${checked}.`}
       breadcrumb={[
         { label: "Home", href: "/" },
         { label: "Coverage checker", href: "/coverage" },
@@ -72,16 +76,50 @@ export default async function CoverageToolPage({ params }: { params: Promise<Par
         { label: situation.name, href: `/coverage/${file.slug}/${situation.slug}` },
       ]}
       lastUpdated={checked}
-      heroImage={card.img}
-      heroImageAlt={card.name}
+      plainHeader
+      toc={false}
     >
-      <p className={included ? styles.verdictLine : `${styles.verdictLine} ${styles.verdictLineNo}`}>
-        {included ? `✓ Included with the ${card.name}` : `✗ Not included with the ${card.name}`}
-      </p>
+      {included ? (
+        <section className={styles.answer} aria-label="Short answer">
+          <p className={styles.answerVerdict}>
+            <span aria-hidden="true">✓</span> Yes. The {card.name} covers {situation.name.toLowerCase()}.
+          </p>
+          {big ? (
+            <p className={styles.answerBig}>
+              <strong>{big.value}</strong>
+              <span>{big.label}</span>
+            </p>
+          ) : null}
+          <p className={styles.answerSummary}>{entry.summary}</p>
+          {facts.length ? (
+            <dl className={styles.answerFacts}>
+              {facts.map((l) => (
+                <div key={l.label}><dt>{l.label}</dt><dd>{l.value}</dd></div>
+              ))}
+            </dl>
+          ) : null}
+          {entry.claims.phone[0] ? (
+            <p className={styles.answerCall}>
+              Call <a href={`tel:${entry.claims.phone[0].value.replace(/[^+\d]/g, "")}`}>{entry.claims.phone[0].value}</a>
+              {" "}({entry.claims.phone[0].label}). {entry.claims.reportWithin}
+            </p>
+          ) : null}
+          <a href="#check" className={styles.answerBtn}>Check if your situation qualifies ↓</a>
+        </section>
+      ) : (
+        <section className={`${styles.answer} ${styles.answerNo}`} aria-label="Short answer">
+          <p className={styles.answerVerdict}>
+            <span aria-hidden="true">✗</span> No. The {card.name} doesn&rsquo;t include {situation.name.toLowerCase()} coverage.
+          </p>
+          <p className={styles.answerSummary}>Its insurance certificate has no {situation.name.toLowerCase()} section. Your home, travel or other insurance may still help.</p>
+          <a href="#alternatives" className={styles.answerBtn}>See cards that include it ↓</a>
+          <Link href={`/coverage/${file.slug}`} className={styles.answerAlt}>See everything the {card.name} covers →</Link>
+        </section>
+      )}
 
       {included ? (
         <>
-          <h2>Check your situation</h2>
+          <h2 id="check">Check your situation</h2>
           {file.certificate.quebecUrl ? (
             <p className={styles.quebec}>
               {COPY.quebec} <a href={file.certificate.quebecUrl} target="_blank" rel="noopener noreferrer">Quebec certificate</a>
@@ -138,6 +176,7 @@ export default async function CoverageToolPage({ params }: { params: Promise<Par
         {" "}Insurer: {file.certificate.insurer}. {entry.refs}. Checked by ClearFin on {checked}. {COPY.footer}
       </p>
 
+      <div id="alternatives" />
       <CoverageAlternatives
         situation={situation.slug}
         excludeSlug={file.slug}

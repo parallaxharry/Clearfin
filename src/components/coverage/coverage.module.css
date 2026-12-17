@@ -83,3 +83,30 @@ ul.phones a { border: 0; color: #57a6ff; font-size: clamp(18px, 2.2vw, 22px); fo
 :global(.seo-page) :global(.seo-content) a.hubItem strong { color: #191b18; }
 :global(.seo-page) :global(.seo-content) ul.phones a { border: 0; color: #57a6ff; }
 :global(.seo-page) :global(.seo-content) .vReasons li { color: #3f443d; font-size: 15px; }
+
+/* Short answer at the top of a card + situation page */
+.answer { display: grid; gap: 14px; margin: 4px 0 28px; padding: 26px 28px; border: 1px solid #cfe2fb; border-radius: 22px; background: linear-gradient(160deg, #f0f6ff 0%, #fff 65%); box-shadow: 0 18px 48px -30px rgba(23,57,101,.3); }
+.answerNo { border-color: #f1d3ce; background: linear-gradient(160deg, #fdf3f1 0%, #fff 65%); }
+.answerVerdict { display: flex; gap: 10px; align-items: baseline; margin: 0; color: #0b3f7a; font-size: clamp(20px, 2.4vw, 26px); font-weight: 800; letter-spacing: -.03em; line-height: 1.25; text-wrap: balance; }
+.answerNo .answerVerdict { color: #8f3129; }
+.answerBig { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; }
+.answerBig strong { color: #191b18; font-size: clamp(34px, 5vw, 48px); font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+.answerBig span { color: #4a4f48; font-size: 15px; font-weight: 650; }
+.answerSummary { margin: 0; color: #343934; font-size: 16px; line-height: 1.55; max-width: 68ch; }
+.answerFacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; margin: 0; }
+.answerFacts > div { padding: 12px 14px; border: 1px solid #e1e2dc; border-radius: 12px; background: #fff; }
+.answerFacts dt { margin: 0 0 2px; color: #5d625b; font-size: 13px; font-weight: 650; }
+.answerFacts dd { margin: 0; color: #191b18; font-size: 15px; font-weight: 700; }
+.answerCall { margin: 0; padding: 12px 14px; border-radius: 12px; background: #fff; border: 1px solid #e1e2dc; color: #343934; font-size: 15px; }
+.answerCall a { color: #0058b0; font-weight: 800; }
+.answerBtn { justify-self: start; display: inline-flex; align-items: center; min-height: 48px; padding: 12px 20px; border-radius: 12px; background: #0071e3; color: #fff; font-size: 15px; font-weight: 750; text-decoration: none; transition: background .2s; }
+.answerBtn:hover { background: #0066cc; }
+.answerBtn:focus-visible { outline: 3px solid #152c49; outline-offset: 3px; }
+.answerAlt { justify-self: start; color: #0058b0; font-size: 15px; font-weight: 700; }
+:global(.seo-page) :global(.seo-content) a.answerBtn { border: 0; color: #fff; }
+:global(.seo-page) :global(.seo-content) p.answerVerdict { font-size: clamp(20px, 2.4vw, 26px); line-height: 1.25; color: #0b3f7a; }
+:global(.seo-page) :global(.seo-content) .answerNo p.answerVerdict { color: #8f3129; }
+:global(.seo-page) :global(.seo-content) p.answerSummary { font-size: 16px; line-height: 1.55; }
+:global(.seo-page) :global(.seo-content) p.answerVerdict, :global(.seo-page) :global(.seo-content) p.answerBig, :global(.seo-page) :global(.seo-content) p.answerSummary, :global(.seo-page) :global(.seo-content) p.answerCall { margin: 0; }
+@media (max-width: 560px) { .answer { padding: 20px 18px; border-radius: 18px; } }
+@media (prefers-reduced-motion: reduce) { .answerBtn { transition: none; } }

@@ -24,7 +24,7 @@ export default async function CoverageIndex() {
     <SeoLayout
       eyebrow="ClearFin coverage checker"
       title="Check your credit card's insurance coverage"
-      subtitle="Pick your card and what happened. Answer a few questions to see whether the certificate's conditions appear to be met, who to call and what to keep."
+      subtitle="Tell us what went wrong and which card you have. We'll show what it covers, how much, and who to call."
       breadcrumb={[{ label: "Home", href: "/" }, { label: "Coverage checker", href: "/coverage" }]}
       toc={false}
       plainHeader
@@ -33,14 +33,14 @@ export default async function CoverageIndex() {
     >
       <CoverageStart
         providers={Object.entries(
-          cards.reduce<Record<string, { href: string; label: string; img?: string }[]>>((acc, { file, card }) => {
-            (acc[card!.issuer] ??= []).push({ href: `/coverage/${file.slug}`, label: card!.name, img: card!.img || undefined });
+          cards.reduce<Record<string, { href: string; label: string; img?: string; slug: string }[]>>((acc, { file, card }) => {
+            (acc[card!.issuer] ??= []).push({ href: `/coverage/${file.slug}`, label: card!.name, img: card!.img || undefined, slug: file.slug });
             return acc;
           }, {}),
         )
           .sort(([a], [b]) => a.localeCompare(b))
           .map(([name, items]) => ({ name, items }))}
-        situations={situations.map((s) => ({ href: `/coverage/situation/${s.slug}`, label: s.name }))}
+        situations={situations.map((s) => ({ slug: s.slug, href: `/coverage/situation/${s.slug}`, label: s.name }))}
         showTrip={files.some((f) => f.trip)}
       />
       <p>ClearFin reads each card&rsquo;s insurance certificate and links it on every page. The certificate decides coverage.</p>
