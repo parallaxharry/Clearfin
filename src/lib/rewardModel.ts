@@ -1,7 +1,7 @@
 import { CARDS, scoreCard, type CardDef, type SpendKey } from "./cards";
 import type { CatalogDisplay } from "./cardDetail";
 
-export const REWARD_MODEL_VERSION = "reviewed-rules-v3";
+export const REWARD_MODEL_VERSION = "reviewed-rules-v4";
 type CatalogMap = Record<string, CatalogDisplay>;
 const KEYS: SpendKey[] = ["dining", "grocery", "gas", "travel", "other"];
 const valid = (value: unknown): value is number =>

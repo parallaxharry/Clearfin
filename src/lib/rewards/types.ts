@@ -46,6 +46,12 @@ export interface CardRules {
   reward: "cash" | "points";
   /** Cash value of one point, in cents (required when reward is "points"). */
   pointValueCents?: number;
+  /** Display the redemption assumption beside dollar estimates. */
+  valuation?: string;
+  /** When all purchases count toward the annual bonus threshold. */
+  accountCap?: number;
+  /** Published standard primary-card fee, applied on the issuer's effective date. */
+  nextFee?: { effective: string; annual: number };
   /** Dollars per year; quebec when the Quebec fee differs. */
   fee: { annual: number; quebec?: number };
   earn: EarnRule[];

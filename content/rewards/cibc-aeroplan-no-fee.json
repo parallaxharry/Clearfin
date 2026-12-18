@@ -1,0 +1,51 @@
+{
+  "id": "cibc-aeroplan-no-fee",
+  "name": "CIBC Aeroplan Visa",
+  "issuer": "CIBC",
+  "network": "visa",
+  "reward": "points",
+  "pointValueCents": 1,
+  "valuation": "Aeroplan · illustrative 1 cent per point. Flight prices and redemption values vary.",
+  "fee": {
+    "annual": 0
+  },
+  "earn": [
+    {
+      "points": 1,
+      "categories": [
+        "gas",
+        "grocery"
+      ],
+      "cap": {
+        "spend": 40000,
+        "per": "year"
+      }
+    },
+    {
+      "points": 0.6666666666666666,
+      "categories": [
+        "all"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.cibc.com/content/dam/cibc-public-assets/personal-banking/credit-cards/agreements-and-insurance/cibc-aeroplan-visa-benefits-guide-en.pdf#page=4",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.cibc.com/en/personal-banking/credit-cards/all-credit-cards/aeroplan-visa-card.html",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.cibc.com/en/personal-banking/credit-cards/aeroplan-cards.html",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.aircanada.com/us/en/aco/home/aeroplan/redeem/air-canada.html",
+      "checked": "2026-12-17"
+    }
+  ],
+  "notes": "1 point per dollar on eligible gas and groceries. All purchases count toward the $40,000 annual limit. Base rate is 1 point per $1.50. Above the limit we assume the same spending mix throughout the year. Direct airline bonuses excluded.",
+  "accountCap": 40000
+}

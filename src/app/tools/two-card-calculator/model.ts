@@ -7,9 +7,11 @@ export const categories: { key: Category; label: string }[] = [
   { key: "gas", label: "Gas" },
   { key: "recurring", label: "Recurring bills" },
   { key: "other", label: "Other purchases" },
+  { key: "travel", label: "Travel" },
 ];
 
 export interface PairOptions {
+  points?: boolean;
   amex: boolean;
   paid: boolean;
   quebec: boolean;
@@ -24,6 +26,7 @@ const NOT_IN_QUEBEC = ["simplii-cashback"];
 /** Monthly dollars per category (in categories order), every 1- and 2-card set ranked after fees. */
 export function comparePairs(cards: CardRules[], monthly: number[], opts: PairOptions) {
   const allowed = cards.filter((c) =>
+    (opts.points !== false || c.reward === "cash") &&
     (opts.amex || c.network !== "amex") &&
     (opts.paid || c.fee.annual === 0) &&
     (opts.costco || c.id !== "cibc-costco") &&

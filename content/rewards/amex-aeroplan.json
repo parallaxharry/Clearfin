@@ -1,0 +1,45 @@
+{
+  "id": "amex-aeroplan",
+  "name": "American Express Aeroplan Reserve Card",
+  "issuer": "American Express",
+  "network": "amex",
+  "reward": "points",
+  "pointValueCents": 1,
+  "valuation": "Aeroplan · illustrative 1 cent per point. Flight prices and redemption values vary.",
+  "fee": {
+    "annual": 599
+  },
+  "earn": [
+    {
+      "points": 2,
+      "categories": [
+        "dining"
+      ]
+    },
+    {
+      "points": 1.25,
+      "categories": [
+        "all"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.americanexpress.com/en-ca/membership-benefits/aeroplan-reserve-card/",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.americanexpress.com/en-ca/credit-cards/aeroplan-reserve/",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.aircanada.com/us/en/aco/home/aeroplan/redeem/air-canada.html",
+      "checked": "2026-12-17"
+    }
+  ],
+  "notes": "2 points per dollar on eligible Canadian dining. General travel uses the base rate. Direct airline bonuses excluded.",
+  "nextFee": {
+    "annual": 799,
+    "effective": "2027-01-12"
+  }
+}

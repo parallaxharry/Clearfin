@@ -41,6 +41,13 @@ export function validateRules(raw: unknown, fileName: string): string[] {
   });
   if (!earn.some((r: Record<string, any>) => r.categories?.includes("all") && !r.cap)) bad('needs an uncapped rule with categories ["all"] for everything else');
 
+  if (f.valuation !== undefined && (typeof f.valuation !== "string" || !f.valuation.trim())) bad("missing valuation explanation");
+  if (f.nextFee !== undefined && (!num(f.nextFee?.annual) || !DATE.test(f.nextFee?.effective ?? "") ||
+      !Number.isFinite(Date.parse(f.nextFee.effective)))) bad("invalid scheduled fee");
+  if (f.accountCap !== undefined && (!num(f.accountCap) || !f.accountCap ||
+      earn.length !== 2 || earn[0]?.cap?.spend !== f.accountCap || earn[0]?.cap?.per !== "year" ||
+      !earn[1]?.categories?.includes("all"))) bad("account cap needs a single annual bonus and base tier");
+
   const sources = Array.isArray(f.sources) ? f.sources : [];
   if (!sources.length || sources.some((s: Record<string, any>) => typeof s?.url !== "string" || !s.url.startsWith("https://") || !DATE.test(s?.checked ?? "")))
     bad("needs at least one source with an https url and a checked date (YYYY-MM-DD)");

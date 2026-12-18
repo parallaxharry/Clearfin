@@ -28,7 +28,14 @@ export function loadRewardDir(dir: string): CardRules[] {
   return cards;
 }
 
+export function feeAsOf(card: CardRules, day: string): CardRules {
+  if (!card.nextFee || day < card.nextFee.effective) return card;
+  const { nextFee, ...current } = card;
+  return { ...current, fee: { ...current.fee, annual: nextFee.annual } };
+}
+
 /** All rule files in content/rewards. */
 export function loadRewardCards(): CardRules[] {
-  return loadRewardDir(path.join(process.cwd(), "content/rewards"));
+  const day = new Intl.DateTimeFormat("sv-SE", { timeZone: "America/Toronto" }).format(new Date());
+  return loadRewardDir(path.join(process.cwd(), "content/rewards")).map(card => feeAsOf(card, day));
 }

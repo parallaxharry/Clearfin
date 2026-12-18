@@ -1,0 +1,83 @@
+{
+  "id": "td-first-class",
+  "name": "TD First Class Travel Visa Infinite",
+  "issuer": "TD",
+  "network": "visa",
+  "reward": "points",
+  "pointValueCents": 0.5,
+  "valuation": "TD Rewards · $1 per 200 points for eligible Expedia For TD bookings. Other redemption options can be worth less.",
+  "fee": {
+    "annual": 139
+  },
+  "earn": [
+    {
+      "points": 6,
+      "categories": [
+        "grocery"
+      ],
+      "cap": {
+        "spend": 25000,
+        "per": "year"
+      }
+    },
+    {
+      "points": 6,
+      "categories": [
+        "dining"
+      ],
+      "cap": {
+        "spend": 25000,
+        "per": "year"
+      }
+    },
+    {
+      "points": 6,
+      "categories": [
+        "transit"
+      ],
+      "cap": {
+        "spend": 25000,
+        "per": "year"
+      }
+    },
+    {
+      "points": 4,
+      "categories": [
+        "recurring"
+      ],
+      "cap": {
+        "spend": 25000,
+        "per": "year"
+      }
+    },
+    {
+      "points": 2,
+      "categories": [
+        "all"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.td.com/ca/en/personal-banking/products/credit-cards/travel-rewards/first-class-travel-visa-infinite-card",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.td.com/ca/en/personal-banking/products/credit-cards/credit-card-points",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.td.com/ca/en/personal-banking/products/credit-cards/td-rewards/earn-td-rewards-points",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.td.com/ca/en/personal-banking/products/credit-cards/travel-rewards",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.td.com/ca/en/personal-banking/products/credit-cards/td-rewards/redeem-td-rewards-points",
+      "checked": "2026-12-17"
+    }
+  ],
+  "notes": "6 points per dollar on groceries, dining and public transit. 4 on recurring bills. Each category has a separate $25,000 annual limit, then 2 per dollar. Eligible digital purchases share the recurring limit. Excludes booking and birthday bonuses."
+}

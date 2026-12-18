@@ -1,0 +1,54 @@
+{
+  "id": "amex-gold",
+  "name": "American Express Gold Rewards Card",
+  "issuer": "American Express",
+  "network": "amex",
+  "reward": "points",
+  "pointValueCents": 1,
+  "valuation": "Membership Rewards · $10 per 1,000 points toward eligible statement purchases.",
+  "fee": {
+    "annual": 250
+  },
+  "earn": [
+    {
+      "points": 2,
+      "categories": [
+        "gas",
+        "grocery",
+        "drugstore"
+      ],
+      "excludeStores": [
+        "walmart",
+        "costco",
+        "costco-online"
+      ]
+    },
+    {
+      "points": 2,
+      "categories": [
+        "travel"
+      ]
+    },
+    {
+      "points": 1,
+      "categories": [
+        "all"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.americanexpress.com/ca/en/benefits/gold-rewards-card/",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.americanexpress.com/en-ca/credit-cards/gold-rewards-card/",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.americanexpress.com/ca/en/benefits/membership-benefits/pay-with-points.html",
+      "checked": "2026-12-17"
+    }
+  ],
+  "notes": "2 points per dollar on eligible Canadian groceries, gas, drugstores and eligible travel. Other purchases earn 1. Excludes booking bonuses and travel credits."
+}
