@@ -135,7 +135,9 @@ export default async function CalculatorPage() {
                   See <Link href="/blog/cash-back-calculator-canada">how to calculate cash back by category</Link>.
                 </p>
                 <p>
-                  <strong>How much are 10,000 points worth?</strong> Divide the redemption value by the number of points. If 10,000 points buy $100 of travel, each point is worth 1 cent. If the same points buy a $70 gift card, each is worth 0.7 cents.
+                  <strong>How do you calculate the cash value of points?</strong> Multiply your annual points by the value per point in dollars.
+                  If 10,000 points buy $100 of travel, each point is worth 1 cent. If they buy a $70 gift card, each is worth 0.7 cents.
+                  See <Link href="/credit-card-rewards-canada-guide">how to calculate points from monthly spending</Link>.
                 </p>
                 <p>
                   Results are estimates. Merchant
@@ -168,7 +170,7 @@ export default async function CalculatorPage() {
           <div className={styles.foot}>
             <Link href="/tools/annual-fee-calculator">Check when an annual fee pays off</Link>.{" "}
             If your grocery spending varies, check <Link href="/best-grocery-credit-cards-canada#grocery-study">how billing cycles affect cash back</Link> before using a monthly average.{" "}
-            Already deciding between two specific cards? Open the{" "}
+            To split purchases across two cards, use the <Link href="/tools/two-card-calculator">two-card calculator</Link>. To choose one, open the{" "}
             <Link href="/compare-credit-cards-canada">
               side-by-side Canadian credit card comparison
             </Link>

@@ -248,6 +248,11 @@ export default async function CardPage({
   const avionOffer = isAvion && offerExpiryStatus("2027-02-24") === "current";
   const isPrivilege = card.id === "td-aeroplan-privilege";
   const isCostco = card.id === "cibc-costco";
+  const calculatorLink = isCostco
+    ? { href: "/tools/costco-rewards-calculator", label: "Calculate Costco rewards" }
+    : ["pc-world-elite", "pc-insiders", "pc-mastercard"].includes(card.id)
+      ? { href: "/tools/grocery-card-finder", label: "Compare grocery stores" }
+      : { href: "/credit-card-calculator-canada", label: "Calculate my rewards" };
   const capNote = details?.limits ?? card.earnCaps?.notes;
   const earnCaps = details?.limits ? [] : displayCaps(card.earnCaps?.reward_caps); // normalised; empty entries dropped
   const pagePhotos = new Set<string>(); // shared so no photo repeats between Benefits and Insurance
@@ -502,8 +507,8 @@ export default async function CardPage({
                   Compare other cards
                 </Link>
               ) : (
-                <Link href="/credit-card-calculator-canada" className="cardpg-cta-secondary">
-                  Calculate my rewards
+                <Link href={calculatorLink.href} className="cardpg-cta-secondary">
+                  {calculatorLink.label}
                 </Link>
               )}
             </div>
@@ -607,6 +612,9 @@ export default async function CardPage({
                   </div>
                 ) : (
                   <p><Link href={review.related}>{review.linkText}</Link></p>
+                )}
+                {isPrivilege && (
+                  <p><Link href="/compare-credit-cards-canada?compare=td-aeroplan-privilege,td-aeroplan">Compare both TD Aeroplan cards with your spending</Link>. The estimate excludes lounge visits and checked bags.</p>
                 )}
                 {isAvion ? null : review.application ? (
                   <p><Link href={review.application.href}>{review.application.label}</Link></p>

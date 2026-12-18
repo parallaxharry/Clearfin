@@ -196,7 +196,7 @@ export default function BestTravelCreditCardsCanada() {
           At 0.8 cents, they buy $160. A 1% cash back card returns $200. With equal fees, the break-even value is one cent per point.
           If the travel card costs $100 more a year, you need 1.5 cents per point to break even before counting perks.
         </p>
-        <p>Use the fare you would pay, then <Link href="/compare-credit-cards-canada">compare two cards</Link> or check the <Link href="/best-cashback-credit-cards-canada">cash back alternatives</Link>.</p>
+        <p>Use the <Link href="/credit-card-calculator-canada">credit card rewards calculator</Link> to estimate what you could earn in a year. Then <Link href="/compare-credit-cards-canada">compare two cards</Link> using the same budget, or check the <Link href="/best-cashback-credit-cards-canada">cash back alternatives</Link>.</p>
         <h2>Five travel cards with annual fees</h2>
         <div className="seo-card-grid">
           {cards.map((card) => (
