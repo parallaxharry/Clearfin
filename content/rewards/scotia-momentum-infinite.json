@@ -1,0 +1,51 @@
+{
+  "id": "scotia-momentum-infinite",
+  "name": "Scotia Momentum Visa Infinite +",
+  "issuer": "Scotiabank",
+  "network": "visa",
+  "reward": "cash",
+  "fee": {
+    "annual": 120
+  },
+  "earn": [
+    {
+      "percent": 4,
+      "categories": [
+        "grocery",
+        "recurring"
+      ],
+      "cap": {
+        "spend": 25000,
+        "per": "year"
+      }
+    },
+    {
+      "percent": 2,
+      "categories": [
+        "gas",
+        "transit"
+      ],
+      "cap": {
+        "spend": 25000,
+        "per": "year"
+      }
+    },
+    {
+      "percent": 1,
+      "categories": [
+        "all"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.scotiabank.com/ca/en/personal/credit-cards/visa/momentum-infinite-card.html",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.scotiabank.com/ca/en/personal/credit-cards/visa/momentum-infinite-card/welcome-kit/terms-conditions-momentum-infinite.html",
+      "checked": "2026-12-17"
+    }
+  ],
+  "notes": "4% on groceries and recurring bills, 2% on gas and transit. Each group has a separate $25,000 annual limit. Eligible food delivery shares the second limit. Other purchases and overflow earn 1%."
+}

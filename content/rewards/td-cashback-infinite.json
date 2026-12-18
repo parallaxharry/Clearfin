@@ -1,0 +1,73 @@
+{
+  "id": "td-cashback-infinite",
+  "name": "TD Cash Back Visa Infinite",
+  "issuer": "TD",
+  "network": "visa",
+  "reward": "cash",
+  "fee": {
+    "annual": 139
+  },
+  "earn": [
+    {
+      "percent": 3,
+      "categories": [
+        "grocery"
+      ],
+      "cap": {
+        "spend": 15000,
+        "per": "year"
+      }
+    },
+    {
+      "percent": 3,
+      "categories": [
+        "gas"
+      ],
+      "cap": {
+        "spend": 15000,
+        "per": "year"
+      }
+    },
+    {
+      "percent": 3,
+      "categories": [
+        "transit"
+      ],
+      "cap": {
+        "spend": 15000,
+        "per": "year"
+      }
+    },
+    {
+      "percent": 3,
+      "categories": [
+        "recurring"
+      ],
+      "cap": {
+        "spend": 15000,
+        "per": "year"
+      }
+    },
+    {
+      "percent": 1,
+      "categories": [
+        "all"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.td.com/ca/en/personal-banking/products/credit-cards/cash-back/cash-back-visa-infinite-card",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.td.com/ca/en/personal-banking/products/credit-cards/cash-back/cash-back-visa-infinite-card/welcome-guide",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.td.com/content/dam/tdct/document/pdf/personal-banking/cbi-roc-en.pdf#page=2",
+      "checked": "2026-12-17"
+    }
+  ],
+  "notes": "3% on groceries, gas, transit and recurring bills. Each has a separate $15,000 annual limit. Streaming and digital purchases can use the recurring limit. Other purchases and overflow earn 1%."
+}

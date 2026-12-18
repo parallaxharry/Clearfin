@@ -120,12 +120,14 @@ export function valueCards(cards: CardRules[], spend: SpendLine[], opts: Options
 export function rankSets(
   cards: CardRules[],
   spend: SpendLine[],
-  opts: Options & { size?: 1 | 2; keep?: string } = {},
+  opts: Options & { size?: 1 | 2; keep?: string; allowPair?: (a: CardRules, b: CardRules) => boolean } = {},
 ): SetResult[] {
   const sets: CardRules[][] = [];
   cards.forEach((a, i) => {
     sets.push([a]);
-    if (opts.size === 2) for (const b of cards.slice(i + 1)) sets.push([a, b]);
+    if (opts.size === 2) for (const b of cards.slice(i + 1)) {
+      if (!opts.allowPair || opts.allowPair(a,b)) sets.push([a,b]);
+    }
   });
   return sets
     .filter((set) => !opts.keep || set.some((c) => c.id === opts.keep))

@@ -1,0 +1,43 @@
+{
+  "id": "tangerine-world",
+  "name": "Tangerine Money-Back World Mastercard",
+  "issuer": "Tangerine",
+  "network": "mastercard",
+  "reward": "cash",
+  "fee": {
+    "annual": 0
+  },
+  "earn": [
+    {
+      "percent": 2,
+      "choose": 2,
+      "from": [
+        "grocery",
+        "dining",
+        "gas",
+        "recurring",
+        "drugstore",
+        "entertainment",
+        "transit"
+      ],
+      "excludeStores": [
+        "costco",
+        "costco-gas",
+        "costco-online"
+      ]
+    },
+    {
+      "percent": 0.5,
+      "categories": [
+        "all"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.tangerine.ca/en/personal/spend/credit-cards/world-credit-card",
+      "checked": "2026-12-17"
+    }
+  ],
+  "notes": "2% in two selected categories and 0.5% elsewhere. Excludes the optional third category with a savings account."
+}

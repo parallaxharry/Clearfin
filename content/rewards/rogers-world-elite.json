@@ -1,0 +1,29 @@
+{
+  "id": "rogers-world-elite",
+  "name": "Rogers Red World Elite Mastercard",
+  "issuer": "Rogers Bank",
+  "network": "mastercard",
+  "reward": "cash",
+  "fee": {
+    "annual": 0
+  },
+  "earn": [
+    {
+      "percent": 1.5,
+      "categories": [
+        "all"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.rogersbank.com/en/rogers_red_worldelite_mastercard_details/",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.rogersbank.com/legaldocs/en/notification.pdf#page=2",
+      "checked": "2026-12-17"
+    }
+  ],
+  "notes": "1.5% on ordinary Canadian purchases without a linked service. Excludes telecom purchases, subscriber bonuses, USD rates and redemption boosts."
+}

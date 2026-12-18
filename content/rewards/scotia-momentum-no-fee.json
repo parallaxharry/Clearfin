@@ -1,0 +1,43 @@
+{
+  "id": "scotia-momentum-no-fee",
+  "name": "Scotia Momentum No-Fee Visa",
+  "issuer": "Scotiabank",
+  "network": "visa",
+  "reward": "cash",
+  "fee": {
+    "annual": 0
+  },
+  "earn": [
+    {
+      "percent": 1,
+      "categories": [
+        "grocery",
+        "gas",
+        "transit",
+        "recurring",
+        "drugstore"
+      ],
+      "cap": {
+        "spend": 15000,
+        "per": "year"
+      }
+    },
+    {
+      "percent": 0.5,
+      "categories": [
+        "all"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.scotiabank.com/ca/en/personal/credit-cards/visa/momentum-no-fee-card/welcome-kit/terms-conditions-momentum-no-fee.html",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.scotiabank.com/ca/en/personal/credit-cards/visa/momentum-no-fee-card.html",
+      "checked": "2026-12-17"
+    }
+  ],
+  "notes": "1% on a shared $15,000 per year across groceries, gas, transit, drugstores and recurring bills. Eligible food delivery also uses this limit. Other spending and overflow earn 0.5%."
+}

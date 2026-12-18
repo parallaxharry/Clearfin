@@ -1,0 +1,36 @@
+{
+  "id": "mbna-smart-cash",
+  "name": "MBNA Smart Cash Platinum Plus Mastercard",
+  "issuer": "MBNA",
+  "network": "mastercard",
+  "reward": "cash",
+  "fee": {
+    "annual": 0
+  },
+  "earn": [
+    {
+      "percent": 2,
+      "categories": [
+        "gas",
+        "grocery"
+      ],
+      "cap": {
+        "spend": 500,
+        "per": "month"
+      }
+    },
+    {
+      "percent": 0.5,
+      "categories": [
+        "all"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.mbna.ca/en/credit-cards/cash-back/smart-cash-mastercard",
+      "checked": "2026-12-17"
+    }
+  ],
+  "notes": "2% on the first $500 of gas and groceries combined each month, then 0.5% on the rest and other eligible purchases. Introductory rates excluded."
+}

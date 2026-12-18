@@ -30,7 +30,11 @@ export function comparePairs(cards: CardRules[], monthly: number[], opts: PairOp
     !(opts.quebec && NOT_IN_QUEBEC.includes(c.id)));
   const keep = allowed.some((c) => c.id === opts.keep) ? opts.keep : undefined;
   const spend: SpendLine[] = categories.map((c, i) => ({ category: c.key, annual: Math.round((monthly[i] ?? 0) * 1200) / 100 }));
-  const ranked: SetResult[] = rankSets(allowed, spend, { size: 2, keep, quebec: opts.quebec });
+  // Compare one tier per family so upgrades cannot stack selected categories.
+  const families = ["tangerine-", "pc-", "rogers-"];
+  const ranked: SetResult[] = rankSets(allowed, spend, { size: 2, keep, quebec: opts.quebec,
+    allowPair: (a,b) => !families.some(prefix => a.id.startsWith(prefix) && b.id.startsWith(prefix)),
+  });
   return {
     allowed,
     keep,

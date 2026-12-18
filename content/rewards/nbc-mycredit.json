@@ -1,0 +1,36 @@
+{
+  "id": "nbc-mycredit",
+  "name": "National Bank mycredit Mastercard",
+  "issuer": "National Bank",
+  "network": "mastercard",
+  "reward": "cash",
+  "fee": {
+    "annual": 0
+  },
+  "earn": [
+    {
+      "percent": 1,
+      "categories": [
+        "dining",
+        "recurring"
+      ]
+    },
+    {
+      "percent": 0.5,
+      "categories": [
+        "all"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.nbc.ca/personal/mastercard-credit-cards/my-credit.html",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.nbc.ca/personal/mastercard-credit-cards/no-fee.html",
+      "checked": "2026-12-17"
+    }
+  ],
+  "notes": "1% on restaurants and recurring pre-authorized payments, 0.5% on other eligible purchases."
+}

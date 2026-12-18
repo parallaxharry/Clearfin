@@ -223,9 +223,10 @@ export default function Fee({ cards }: { cards: CardRules[] }) {
         {usingCards ? (
           <p>
             Assumes eligible purchases at merchants accepting both cards.{" "}
+            {freeCard.id.startsWith("rogers-") && "Uses the standard rate without a linked Rogers service or redemption boost."}
             {freeCard.id === "cibc-costco" &&
               "Requires Costco membership. Use the Costco tool for Costco purchases."}
-            {freeCard.id === "tangerine-money-back" && "Assumes you select this category when available."}
+            {freeCard.id.startsWith("tangerine-") && "Assumes you select this category when available."}
           </p>
         ) : (
           <button

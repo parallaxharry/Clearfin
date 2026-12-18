@@ -1,0 +1,73 @@
+{
+  "id": "td-cashback-visa",
+  "name": "TD Cash Back Visa",
+  "issuer": "TD",
+  "network": "visa",
+  "reward": "cash",
+  "fee": {
+    "annual": 0
+  },
+  "earn": [
+    {
+      "percent": 1,
+      "categories": [
+        "grocery"
+      ],
+      "cap": {
+        "spend": 5000,
+        "per": "year"
+      }
+    },
+    {
+      "percent": 1,
+      "categories": [
+        "gas"
+      ],
+      "cap": {
+        "spend": 5000,
+        "per": "year"
+      }
+    },
+    {
+      "percent": 1,
+      "categories": [
+        "transit"
+      ],
+      "cap": {
+        "spend": 5000,
+        "per": "year"
+      }
+    },
+    {
+      "percent": 1,
+      "categories": [
+        "recurring"
+      ],
+      "cap": {
+        "spend": 5000,
+        "per": "year"
+      }
+    },
+    {
+      "percent": 0.5,
+      "categories": [
+        "all"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.td.com/ca/en/personal-banking/products/credit-cards/cash-back/cash-back-visa-card",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.td.com/ca/en/personal-banking/products/credit-cards/cash-back/cash-back-visa-card/welcome-guide",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.td.com/ca/en/personal-banking/products/credit-cards/cash-back",
+      "checked": "2026-12-17"
+    }
+  ],
+  "notes": "1% on groceries, gas, transit and recurring bills. Each has a separate $5,000 annual limit. Streaming and digital purchases can use the recurring limit. Other purchases and overflow earn 0.5%."
+}

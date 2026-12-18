@@ -70,6 +70,8 @@ export default function Costco({ cards }: { cards: CardRules[] }) {
           {choices.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
         </select>
       </label>
+      {rival.startsWith("rogers-") && <p>Uses the standard Canadian rate without a linked Rogers service or redemption bonus.</p>}
+      {choices.find(c=>c.id===rival)?.reward === "points" && <p>Estimated rewards value · {rival==="amex-green" ? "$10 per 1,000 points toward eligible purchases" : "$10 per 10,000 PC Optimum points in store"}.</p>}
       {rival === "flat" && <p>1.5% is an example for a separate card. Enter your own rate and fee, or select a card above.</p>}
       {rival === "flat" && <div className={s.fields}>
         {field("rate", "Flat cash back")}
