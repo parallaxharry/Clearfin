@@ -110,6 +110,9 @@ export default function BlogPostArticle({
         heroImage={BLOG_ARTWORK[post.slug]?.hero ?? coverImg}
         heroImageAlt={BLOG_ARTWORK[post.slug]?.alt ?? post.title}
       >
+        {post.slug === "best-credit-card-for-costco-canada" && !post.bodyMd?.includes("/tools/costco-rewards-calculator") && (
+          <p>How much of your Costco budget goes to the warehouse, Costco.ca and gas? Enter those three amounts in the <a href="/tools/costco-rewards-calculator">Costco rewards calculator</a> to compare a full year of rewards after fees.</p>
+        )}
         <ReactMarkdown
           remarkPlugins={[remarkGfm]}
           components={{

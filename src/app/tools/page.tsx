@@ -10,8 +10,8 @@ export const metadata = { title, description, alternates: { canonical: "/tools" 
 
 const tools = [
   ["/tools/grocery-card-finder", "Grocery store card finder", "Compare rewards after fees and spending caps at the stores where you buy groceries.", "M3 10h18l-2 11H5zM7 10l4-7M17 10l-4-7M9 14v3M15 14v3"],
-  ["/tools/two-card-calculator", "Two-card calculator", "See how much more a second card could earn after fees and which card to use for each purchase.", "M3 8h14v12H3zM3 12h14M7 5V3h14v12h-1"],
-  ["/tools/costco-rewards-calculator", "Costco rewards calculator", "Compare warehouse, online and gas rewards with a flat-rate card using your Costco budget.", "M2 4h3l3 12h11l3-9H6M10 20h.1M18 20h.1"],
+  ["/tools/two-card-calculator", "Two-card calculator", "Compare cash back and points after both annual fees. See which card to use for each category.", "M3 8h14v12H3zM3 12h14M7 5V3h14v12h-1"],
+  ["/tools/costco-rewards-calculator", "Costco rewards calculator", "Compare CIBC Costco with another card using your warehouse, online and fuel spending.", "M2 4h3l3 12h11l3-9H6M10 20h.1M18 20h.1"],
   ["/tools/annual-fee-calculator", "Annual fee calculator", "See how much you’d need to spend to cover a fee and how a monthly rewards cap changes the answer.", "M4 18h16M6 14l5-5 3 3 5-7M14 5h5v5"],
   ["/credit-card-calculator-canada", "Rewards calculator", "Use your monthly budget or try a sample to see which cards could earn you more after fees.", "M5 3h14v18H5zM8 7h8M8 12h2m4 0h2M8 16h2m4 0h2"],
   ["/compare-credit-cards-canada", "Compare cards", "Put cards side by side to compare fees, rewards and benefits.", "M7 20V4m-4 4 4-4 4 4M17 4v16m-4-4 4 4 4-4"],

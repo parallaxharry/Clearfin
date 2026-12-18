@@ -126,8 +126,8 @@ export const reviewAnswers: Partial<Record<string, ReviewAnswer>> = {
     source: td + "travel-rewards/platinum-travel-visa-card",
   },
   "triangle": {
-    title: "Canadian Tire Triangle Mastercard | How to Apply and Earn",
-    description: "See how to apply for the Canadian Tire Bank Triangle Mastercard, what earns $17 in CT Money in a month and when World Elite pays more.",
+    title: "Canadian Tire Triangle Mastercard | Rewards & How to Apply",
+    description: "See where the no-fee Triangle Mastercard earns 4% in CT Money, which groceries qualify for 1.5% and how to apply through Canadian Tire Bank.",
     lead: "The Triangle Mastercard from Canadian Tire Bank has no annual fee. It earns 4% in Canadian Tire Money on eligible purchases at Canadian Tire and participating partner stores. You redeem CT Money at participating retailers.",
     question: "How much CT Money would I earn in a typical month?",
     answer: "A $200 eligible pre-tax Canadian Tire purchase earns $8 in CT Money. Add $400 in eligible groceries at 1.5% and 60 litres at a participating Gas+ station at 5¢ per litre. That brings the total to $17. The grocery rate applies to the first $12,000 a year and excludes Costco and Walmart.",
@@ -142,7 +142,7 @@ export const reviewAnswers: Partial<Record<string, ReviewAnswer>> = {
     linkText: "Compare World Elite grocery rewards and income requirements",
   },
   "triangle-world-elite": {
-    title: "Triangle World Elite Mastercard | Income and How to Apply",
+    title: "Triangle World Elite Mastercard | Income & Grocery Rewards",
     description: "Check the $80,000 personal or $150,000 household income requirement, compare grocery rewards and find Canadian Tire Bank’s World Elite application.",
     lead: "Canadian Tire Bank accepts Triangle World Elite Mastercard applications online. You must be a Canadian resident of legal age with at least $80,000 in annual personal income or $150,000 in household income. Approval is subject to a credit assessment.",
     question: "How much more does World Elite earn on groceries?",
@@ -158,8 +158,8 @@ export const reviewAnswers: Partial<Record<string, ReviewAnswer>> = {
     linkText: "Review the standard Canadian Tire Triangle Mastercard",
   },
   "cibc-costco": {
-    title: "CIBC Costco Mastercard Canada Review | Warehouse, Gas & Online",
-    description: "What does the Costco credit card earn in Canada? Compare 1% in warehouses, 2% at Costco.ca and 3% at Costco Gas, plus annual limits and a $500 example.",
+    title: "CIBC Costco Mastercard Canada | Warehouse vs. Online Rewards",
+    description: "Compare 1% in Canadian warehouses, 2% at Costco.ca and 3% at Costco Gas. Check annual limits and calculate rewards from your own Costco spending.",
     lead: "The CIBC Costco Mastercard earns 1% in Canadian Costco warehouses, 2% on the first $8,000 spent at Costco.ca each year and 3% at Costco Gas in Canada within a shared $5,000 annual fuel and charging limit.",
     question: "Is the CIBC Costco Mastercard worth it for warehouse shopping?",
     answer: "If you mostly shop in the warehouse, a Mastercard earning more than 1% there can pay more. A $500 warehouse purchase earns $5 with CIBC versus $7.50 at 1.5%. A $500 Costco.ca order earns $10 within the online limit. Check the delivered price before ordering online for the extra $5.",
@@ -262,7 +262,7 @@ export const reviewAnswers: Partial<Record<string, ReviewAnswer>> = {
     linkText: "Review the no-fee Desjardins Cash Back Visa",
   },
   "td-emerald": {
-    title: "TD Emerald Flex Rate Visa Review | Interest Rate & Benefits",
+    title: "TD Emerald Flex Rate Visa | Closed to New Applicants",
     description: "TD Emerald Flex Rate Visa is closed to new applicants. Find your rate, see how TD Prime affects a $3,000 balance and check which benefits are included.",
     lead: "TD no longer accepts applications for the TD Emerald Flex Rate Visa. If you have the card, your variable annual interest rate is TD Prime plus the margin TD assigned to your account.",
     question: "Where can I find my TD Emerald Flex Rate Visa interest rate?",

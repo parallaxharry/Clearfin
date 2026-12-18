@@ -137,6 +137,13 @@ export default function CreditCardRewardsCanadaGuide() {
           near the cap.
         </p>
 
+        <h2>How do you calculate credit card reward points?</h2>
+        <p>
+          Multiply eligible spending in each category by the points earned per dollar, then add the results.
+          For example, $400 in groceries at 3 points per dollar earns 1,200 points. Another $600 at 1 point per dollar
+          brings the total to 1,800 points a month, or 21,600 a year. At 1 cent per point that is $216.
+          After a $120 annual fee, you keep $96 in value. This example assumes no spending caps.
+        </p>
         <h2>How to compare two rewards cards</h2>
         <ol>
           <li>
@@ -165,7 +172,7 @@ export default function CreditCardRewardsCanadaGuide() {
           <Link href="/credit-card-calculator-canada">
             credit card calculator
           </Link>{" "}
-          helps with the spending side of this comparison. The issuer&apos;s
+          estimates the value of a single card. To see which purchases to put on each card, try the <Link href="/tools/two-card-calculator">two-card rewards calculator</Link>. The issuer&apos;s
           current terms remain the final source for rates, caps and eligibility.
         </p>
 

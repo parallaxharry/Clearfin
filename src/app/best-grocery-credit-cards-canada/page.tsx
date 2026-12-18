@@ -267,6 +267,7 @@ export default function BestGroceryCreditCardsCanada() {
           may be easier to use.
         </p>
 
+        <p>For warehouse shopping, use the <Link href="/tools/costco-rewards-calculator">Costco calculator</Link> to separate in-store purchases, online orders and fuel.</p>
         <h2>Points and percentages are not interchangeable</h2>
         <p>
           Five points per dollar does not automatically mean 5% back. With
@@ -292,8 +293,7 @@ export default function BestGroceryCreditCardsCanada() {
           <Link href="/blog/best-credit-card-combination-canada">
             best credit card combinations in Canada
           </Link>{" "}
-          explains how to give each card a separate job without overcomplicating
-          your wallet.
+          explains how to split your purchases. If you already have a card, <Link href="/tools/two-card-calculator">select it and test a second card</Link> against your monthly spending.
         </p>
 
         <h2>Our bottom line</h2>

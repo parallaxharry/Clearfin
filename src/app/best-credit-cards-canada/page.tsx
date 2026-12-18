@@ -250,8 +250,7 @@ export default function BestCreditCardsCanadaPage() {
             side-by-side comparison tool
           </Link>{" "}
           to inspect the annual fee, category return and estimated net value.
-          The estimate is a starting point, so confirm merchant coding, caps and
-          issuer terms before applying.
+          Already have a card you like? <Link href="/tools/two-card-calculator">Check whether adding a second card pays off</Link> after both fees.
         </p>
 
         <h2>What about sign-up bonuses?</h2>

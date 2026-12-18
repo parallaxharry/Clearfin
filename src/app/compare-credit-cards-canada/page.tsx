@@ -117,7 +117,7 @@ export default async function CompareCreditCardsPage() {
           </div>
 
           <div className={styles.foot}>
-            Want a personalized starting point instead? Use the{" "}
+            Planning to keep both cards? The <Link href="/tools/two-card-calculator">two-card calculator</Link> shows which one to use for each category. To find a single card, use the{" "}
             <Link href="/credit-card-calculator-canada">
               Canadian credit card rewards calculator
             </Link>
