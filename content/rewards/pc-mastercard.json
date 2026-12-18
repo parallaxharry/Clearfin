@@ -1,0 +1,30 @@
+{
+  "id": "pc-mastercard",
+  "name": "PC Mastercard",
+  "issuer": "PC Financial",
+  "network": "mastercard",
+  "reward": "points",
+  "pointValueCents": 0.1,
+  "fee": {
+    "annual": 0
+  },
+  "earn": [
+    {
+      "points": 10,
+      "categories": [
+        "all"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.pcfinancial.ca/en/credit-cards/pc-mastercard/",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.pcfinancial.ca/en/learning-hub/faqs/pc-optimum/how-do-i-redeem-my-pc-optimum-points/",
+      "checked": "2026-12-17"
+    }
+  ],
+  "notes": "10 points per dollar at participating Loblaw grocery stores. Assumes 10 points per dollar elsewhere and $10 per 10,000 points. Excludes pharmacy and fuel partner bonuses."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "amex-green",
+  "name": "American Express Green Card",
+  "issuer": "American Express",
+  "network": "amex",
+  "reward": "points",
+  "pointValueCents": 1,
+  "fee": {
+    "annual": 0
+  },
+  "earn": [
+    {
+      "points": 1,
+      "categories": [
+        "all"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.americanexpress.com/ca/en/benefits/green-card/",
+      "checked": "2026-12-17"
+    }
+  ],
+  "notes": "1 Membership Rewards point per dollar, valued at $10 per 1,000 points toward eligible statement purchases. Excludes travel portal bonuses."
+}

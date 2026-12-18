@@ -65,10 +65,10 @@ export default function Pair({ cards }: { cards: CardRules[] }) {
             <h2>{gain > 0 ? "Your highest-earning pair" : "One card is enough"}</h2>
             <div className={p.picks}>{best.ids.map(id =>
               <Link key={id} href={"/credit-cards/"+id} onClick={() => trackGa("pair_review","pair")}>{name(id)} →</Link>)}</div>
-            <dl>{([["Cash back before fees",best.gross],["Annual fees", -best.fee || 0],["Net annual rewards",best.net]] as const).map(([name,value]) =>
+            <dl>{([["Rewards before fees",best.gross],["Annual fees", -best.fee || 0],["Net annual rewards",best.net]] as const).map(([name,value]) =>
               <div className={s.line} key={name}><dt>{name}</dt><dd>{money(value)}</dd></div>)}</dl>
             <p>{!fixed ? "Best single card" : "Your selected card"} · {names(single.ids)} earns {money(single.net)} after fees.</p>
-            <p>{pairs.length} {pairs.length === 1 ? "pair" : "pairs"} compared across {allowed.length} cards whose terms we have checked. Points are valued at their in-store or statement value. Assumes eligible purchases and card acceptance.</p>
+            <p>{pairs.length} {pairs.length === 1 ? "pair" : "pairs"} compared across {allowed.length} cards whose terms we have checked. Rogers rates assume no linked service. Points are valued at their in-store or statement value. Assumes eligible purchases and card acceptance.</p>
           </> : <p>{!single ? "No cards match. Try changing your filters." : values.every(valid) ? "Enter some monthly spending to see your result." : "Check the highlighted amounts."}</p>}
         </div>
         {ready && <a href="#spending-plan" className={s.cta}>See which card to use ↓</a>}

@@ -15,6 +15,7 @@ const valid = (v:string) => /^(?:\d+\.?\d{0,2}|\.\d{1,2})$/.test(v) && Number(v)
 export default function Finder({ cards }: { cards: CardRules[] }) {
   const [values,setValues] = useState<(string|null)[]>(sample);
   const [walmart,setWalmart] = useState(false);
+  const [expanded,setExpanded] = useState(false);
   const [points,setPoints] = useState(true);
   const [paid,setPaid] = useState(true);
   const started = useRef(false);
@@ -28,7 +29,7 @@ export default function Finder({ cards }: { cards: CardRules[] }) {
   }
   function reset(clear:boolean) {
     setValues(clear ? stores.map(() => null) : sample);
-    setWalmart(false); setPoints(true); setPaid(true);
+    setExpanded(false); setWalmart(false); setPoints(true); setPaid(true);
   }
   const ok = values.every(v => v === null || valid(v));
   const monthly = values.map(v => v && valid(v) ? Number(v) : 0);
@@ -55,7 +56,7 @@ export default function Finder({ cards }: { cards: CardRules[] }) {
       </div>}
       <div className={p.options} onChange={edit}>
         {values[1] !== null && <label><input type="checkbox" checked={walmart} onChange={e=>setWalmart(e.target.checked)} />My Walmart purchases post as groceries</label>}
-        <label><input type="checkbox" checked={points} onChange={e=>setPoints(e.target.checked)} />Include PC Optimum points</label>
+        <label><input type="checkbox" checked={points} onChange={e=>setPoints(e.target.checked)} />Include points cards</label>
         <label><input type="checkbox" checked={paid} onChange={e=>setPaid(e.target.checked)} />Include cards with annual fees</label>
       </div>
       <button type="button" className={s.sample} onClick={()=>reset(false)}>Restore sample budget</button>
@@ -67,14 +68,15 @@ export default function Finder({ cards }: { cards: CardRules[] }) {
           <div className={s.amount}>{money(top.net)}</div>
           <h2>{winners.length > 1 ? winners.length + " cards tie for first" : top.name}</h2>
           {top.fee > 0 && free && <p><strong>{money(top.net - free.net)} more per year</strong> than the top no-fee option, {free.name}.</p>}
-          <p>{money(total)} a month in stores, compared across Mastercard, Visa and Amex cards. A card is only counted at stores that accept it.</p>
+          <p>{money(total)} a month in stores, compared across Mastercard, Visa and Amex cards. Only accepted purchases earn rewards. Rogers rates assume no linked service.</p>
           <div className={p.ranks}>
-            {results.map(card => <div key={card.id}>
+            {(expanded ? results : results.slice(0,5)).map(card => <div key={card.id}>
               <Link href={"/credit-cards/"+card.id} onClick={()=>trackGa("grocery_review","grocery")}>{card.name} →</Link>
               <strong>{money(card.net)}</strong>
               <small>{card.reward === "points" ? "Points value" : "Cash back"} · {card.fee ? money(card.fee) + " fee deducted" : "No annual fee"}{card.refused.length > 0 && <> · Not accepted at {card.refused.join(", ")}</>}</small>
             </div>)}
           </div>
+          {results.length > 5 && <button type="button" aria-expanded={expanded} className={s.cta} onClick={()=>setExpanded(!expanded)}>{expanded ? "Show top 5" : "See all "+results.length+" cards"}</button>}
         </> : <p>{ok ? "Select a store and enter your monthly spending to compare cards." : "Check the highlighted amounts."}</p>}
       </div>
       {ok && total > 0 && <details className={p.info}><summary>How each card earns</summary>

@@ -1,0 +1,47 @@
+{
+  "id": "scotia-momentum",
+  "name": "Scotia Momentum Visa",
+  "issuer": "Scotiabank",
+  "network": "visa",
+  "reward": "cash",
+  "fee": {
+    "annual": 49
+  },
+  "earn": [
+    {
+      "percent": 2,
+      "categories": [
+        "grocery",
+        "gas",
+        "transit",
+        "recurring",
+        "drugstore"
+      ],
+      "cap": {
+        "spend": 25000,
+        "per": "year"
+      }
+    },
+    {
+      "percent": 1,
+      "categories": [
+        "all"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.scotiabank.com/ca/en/personal/credit-cards/visa/momentum-cash-back-card.html",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.scotiabank.com/ca/en/personal/credit-cards/visa/momentum-cash-back-card/welcome-kit/terms-conditions-momentum-cash-back.html",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.scotiabank.com/content/dam/scotiabank/canada/en/documents/creditcards/noc/Scotia-Momentum-NOC-and-CB-TC_s-EN-WEB.pdf#page=1",
+      "checked": "2026-12-17"
+    }
+  ],
+  "notes": "2% on a shared $25,000 per year across groceries, gas, transit, drugstores and recurring bills. Eligible food delivery also uses this limit. Other spending and overflow earn 1%."
+}

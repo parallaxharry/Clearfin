@@ -1,0 +1,47 @@
+{
+  "id": "rbc-cashback",
+  "name": "RBC Cash Back Mastercard",
+  "issuer": "RBC",
+  "network": "mastercard",
+  "reward": "cash",
+  "fee": {
+    "annual": 0
+  },
+  "earn": [
+    {
+      "percent": 2,
+      "categories": [
+        "grocery"
+      ],
+      "excludeStores": [
+        "walmart",
+        "costco",
+        "costco-online"
+      ]
+    },
+    {
+      "percent": 1,
+      "categories": [
+        "gas",
+        "transit"
+      ]
+    },
+    {
+      "percent": 0.5,
+      "categories": [
+        "all"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.rbcroyalbank.com/credit-cards/cardholders/cash-back-updates.html",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.rbcroyalbank.com/credit-cards/cash-back/rbc-cashback-mastercard.html",
+      "checked": "2026-12-17"
+    }
+  ],
+  "notes": "2% on qualifying groceries, 1% on gas and transit, 0.5% otherwise. Walmart and Costco warehouse purchases earn the base rate."
+}
