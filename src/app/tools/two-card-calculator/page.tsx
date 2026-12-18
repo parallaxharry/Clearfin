@@ -1,8 +1,9 @@
+import { getRewardCards } from "@/lib/rewards/catalog";
+import RewardCoverage from "../RewardCoverage";
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import SiteFooter from "@/components/SiteFooter";
 import Pair from "./Pair";
-import { loadRewardCards } from "@/lib/rewards/files";
 import s from "../tools.module.css";
 
 const title = "Best Two-Card Combination Calculator Canada | ClearFin";
@@ -10,7 +11,10 @@ const description = "Compare Canadian cash back card pairs against one card usin
 const url = "https://www.clearfin.ca/tools/two-card-calculator";
 export const metadata = { title, description, alternates: { canonical: url }, openGraph: { title, description, url } };
 
-export default function PairPage() {
+export const revalidate = 300;
+
+export default async function PairPage() {
+  const cards = await getRewardCards();
   return <><Nav /><main className={s.wrap}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
       "@context": "https://schema.org", "@type": "WebApplication", name: title, description, url,
@@ -20,7 +24,7 @@ export default function PairPage() {
     <Link href="/tools" className={s.label}>← All tools</Link>
     <h1>Two-card rewards calculator</h1>
     <p>Is a second card worth carrying? We test every pair of the cards whose terms we have checked, using your monthly budget.</p>
-    <Pair cards={loadRewardCards()} />
+    <Pair cards={cards} />
     <div className={s.notes} style={{marginTop:20}}>
       <h2>How we choose the best combination</h2>
       <p>We assign each dollar once, starting with the highest available rate, and subtract each card’s regular fee. We compare the winning pair with the best single card. If you choose a card to keep, we compare adding a second card with using your selected card alone.</p>
@@ -38,6 +42,7 @@ export default function PairPage() {
         <p>These estimates use 12 equal statement cycles in CAD, full payment each month, unused limits at the start of the year and eligible Canadian merchants that accept the chosen cards. Enter only purchases earning base rates under Other. Keep drugstore spending outside this estimate. Uneven spending, merchant coding, transaction sizes and rounding can change rewards.</p>
         <p>We exclude welcome offers, fee waivers and insurance. The shortlist does not check your eligibility or cover the entire market. Verify terms with the issuer before applying.</p></details>
       <p>For a wider selection, try the <Link href="/credit-card-calculator-canada">rewards calculator</Link>. Shopping at a warehouse? Use the <Link href="/tools/costco-rewards-calculator">Costco calculator</Link>.</p>
+      <RewardCoverage cards={cards} />
     </div>
   </main><SiteFooter /></>;
 }

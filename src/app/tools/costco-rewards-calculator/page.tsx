@@ -1,8 +1,9 @@
+import { getRewardCards } from "@/lib/rewards/catalog";
+import RewardCoverage from "../RewardCoverage";
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import SiteFooter from "@/components/SiteFooter";
 import Costco from "./Costco";
-import { loadRewardCards } from "@/lib/rewards/files";
 import s from "../tools.module.css";
 
 const title = "Costco Rewards Calculator Canada | CIBC Costco Mastercard";
@@ -10,7 +11,10 @@ const description = "Estimate CIBC Costco Mastercard cash back on warehouse, Cos
 const url = "https://www.clearfin.ca/tools/costco-rewards-calculator";
 export const metadata = { title, description, alternates: { canonical: url }, openGraph: { title, description, url } };
 
-export default function CostcoPage() {
+export const revalidate = 300;
+
+export default async function CostcoPage() {
+  const cards = await getRewardCards();
   return <><Nav /><main className={s.wrap}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
       "@context": "https://schema.org", "@type": "WebApplication", name: title, description, url,
@@ -20,7 +24,7 @@ export default function CostcoPage() {
     <Link href="/tools" className={s.label}>← All tools</Link>
     <h1>Costco rewards calculator</h1>
     <p>Estimate your CIBC Costco Mastercard cash back in Canada and compare it with the card you already have, or with a flat-rate card.</p>
-    <Costco cards={loadRewardCards()} />
+    {cards.some(c => c.id === "cibc-costco") ? <Costco cards={cards} /> : <p>The Costco card comparison is currently unavailable.</p>}
     <div className={s.notes}>
       <h2>How much does $500 a month at Costco earn?</h2>
       <p>At a Canadian warehouse, $500 a month earns $60 a year at 1%. The same spending at Costco.ca earns $120 at 2%. A flat 1.5% card would earn $90 in either example if accepted and eligible.</p>
@@ -28,8 +32,9 @@ export default function CostcoPage() {
         <p>Warehouse purchases earn 1%. Costco.ca purchases earn 2% on the first $8,000 per calendar year and 1% after that. Canadian Costco Gas earns 3% within a shared $5,000 annual limit, then 1%.</p>
         <p>Eligible non-Costco gas and EV charging also use that $5,000 limit. Enter only the amount that takes up the limit before your Costco fuel purchases. If transactions alternate, the order can change your actual rewards. We exclude rewards on non-Costco purchases from both totals.</p></details>
       <details><summary>Does this include the Executive membership reward?</summary>
-        <p>No. This compares card rewards only. It excludes membership rewards and fees, promotional offers, interest and other purchases. Use eligible spending after returns. Estimates assume 12 months at your monthly average and a flat comparison rate with no cap. The full comparison card fee is deducted once.</p></details>
+        <p>No. This compares card rewards only. It excludes membership rewards and fees, promotional offers, interest and other purchases. Use eligible spending after returns. Estimates assume 12 months at your monthly average with the selected card’s earning rules. The custom flat rate has no cap. The full comparison card fee is deducted once.</p></details>
       <p>Check <a href="https://www.cibc.com/en/personal-banking/credit-cards/rewards-and-points/calculator.html">CIBC’s rewards terms</a> or read our <Link href="/blog/best-credit-card-for-costco-canada">Canadian Costco shopping guide</Link>. Figures are estimates in Canadian dollars.</p>
+      <RewardCoverage cards={cards} />
     </div>
   </main><SiteFooter /></>;
 }

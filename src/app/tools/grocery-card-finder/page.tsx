@@ -1,8 +1,9 @@
+import { getRewardCards } from "@/lib/rewards/catalog";
+import RewardCoverage from "../RewardCoverage";
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import SiteFooter from "@/components/SiteFooter";
 import Finder from "./Finder";
-import { loadRewardCards } from "@/lib/rewards/files";
 import s from "../tools.module.css";
 
 const title = "Grocery Store Credit Card Finder Canada | ClearFin";
@@ -10,8 +11,10 @@ const description = "Compare grocery rewards at Costco, Walmart, Superstore, Sob
 const url = "https://www.clearfin.ca/tools/grocery-card-finder";
 export const metadata = { title, description, alternates: { canonical: url }, openGraph: { title, description, url } };
 
-export default function GroceryPage() {
-  const cards = loadRewardCards();
+export const revalidate = 300;
+
+export default async function GroceryPage() {
+  const cards = await getRewardCards();
   return <><Nav /><main className={s.wrap}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
       "@context": "https://schema.org", "@type": "WebApplication", name: title, description, url,
@@ -36,6 +39,7 @@ export default function GroceryPage() {
         <p>Rankings compare the cards whose terms we have checked so far. We assume eligible purchases and payment in full. World Elite cards may have income requirements. Verify merchant acceptance, eligibility and rates with the issuer.</p>
         <p><a href="https://www.bmo.com/popups/main/personal/credit-cards/terms-and-conditions-en/">BMO CashBack terms</a> · <a href="https://www.bmo.com/en-ca/main/personal/credit-cards/bmo-cashback-world-elite-mastercard/">BMO World Elite</a> · <a href="https://www.tangerine.ca/en/personal/spend/credit-cards/money-back-credit-card">Tangerine</a> · <a href="https://www.simplii.com/en/credit-cards/cash-back-visa.html">Simplii</a> · <a href="https://www.americanexpress.com/en-ca/credit-cards/simply-cash/">Amex SimplyCash</a> · <a href="https://www.americanexpress.com/en-ca/credit-cards/simply-cash-preferred/">SimplyCash Preferred</a> · <a href="https://www.pcfinancial.ca/en/credit-cards/world-elite/">PC Financial</a> · <a href="https://www.cibc.com/en/personal-banking/credit-cards/all-credit-cards/costco-mastercard.html">CIBC Costco</a></p></details>
       <p>See our <Link href="/best-grocery-credit-cards-canada#grocery-study">grocery spending study</Link> or <Link href="/tools/two-card-calculator">compare two cards together</Link>.</p>
+      <RewardCoverage cards={cards} />
     </div>
   </main><SiteFooter /></>;
 }

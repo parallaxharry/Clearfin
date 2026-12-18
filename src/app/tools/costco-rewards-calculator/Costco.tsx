@@ -25,7 +25,7 @@ export default function Costco({ cards }: { cards: CardRules[] }) {
   }
   const max = (key: Key) => key === "rate" ? 100 : key === "used" ? 5000 : 1000000;
   const valid = (key: Key) => /^(?:\d+\.?\d{0,2}|\.\d{1,2})$/.test(data[key]) && Number(data[key]) <= max(key);
-  const ok = (Object.keys(data) as Key[]).every(valid);
+  const ok = (Object.keys(data) as Key[]).every(key => (rival !== "flat" && (key === "rate" || key === "fee")) || valid(key));
   const choices = comparisonCards(cards);
   function field(key: Key, title: string) {
     return <label>{title} ({key === "rate" ? "%" : "$"})
@@ -52,7 +52,7 @@ export default function Costco({ cards }: { cards: CardRules[] }) {
 
   return <div className={s.grid}>
     <div className={s.panel}>
-      <div className={s.line}><h2>Monthly spending</h2><button type="button" onClick={() => setData(initial)}>Reset</button></div>
+      <div className={s.line}><h2>Monthly spending</h2><button type="button" onClick={() => { setData(initial); setRival("flat"); }}>Reset</button></div>
       <div className={s.fields}>
         {field("warehouse", "Warehouse")}
         {field("online", "Costco.ca")}
@@ -65,11 +65,12 @@ export default function Costco({ cards }: { cards: CardRules[] }) {
       </details>
       <h2 className={s.other}>Comparison card</h2>
       <label>Compare with
-        <select value={rival} onChange={e => setRival(e.target.value)}>
+        <select value={rival} onChange={e => { update(data); setRival(e.target.value); }}>
           <option value="flat">A flat-rate card (enter the rate)</option>
           {choices.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
         </select>
       </label>
+      {rival === "flat" && <p>1.5% is an example for a separate card. Enter your own rate and fee, or select a card above.</p>}
       {rival === "flat" && <div className={s.fields}>
         {field("rate", "Flat cash back")}
         {field("fee", "Annual fee")}

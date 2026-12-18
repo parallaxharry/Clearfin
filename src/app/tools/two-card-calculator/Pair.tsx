@@ -27,7 +27,7 @@ export default function Pair({ cards }: { cards: CardRules[] }) {
   const pair = pairs[0];
   const gain = pair ? Math.round((pair.net - single.net) * 100) / 100 : 0;
   const best = pair && gain > 0 ? pair : single;
-  const ready = values.every(valid) && monthly.some(Boolean);
+  const ready = !!single && values.every(valid) && monthly.some(Boolean);
   function reset() {
     setValues(sample); setKeep(""); setAmex(true); setPaid(true); setQc(false); setCostco(false);
   }
@@ -69,7 +69,7 @@ export default function Pair({ cards }: { cards: CardRules[] }) {
               <div className={s.line} key={name}><dt>{name}</dt><dd>{money(value)}</dd></div>)}</dl>
             <p>{!fixed ? "Best single card" : "Your selected card"} · {names(single.ids)} earns {money(single.net)} after fees.</p>
             <p>{pairs.length} {pairs.length === 1 ? "pair" : "pairs"} compared across {allowed.length} cards whose terms we have checked. Points are valued at their in-store or statement value. Assumes eligible purchases and card acceptance.</p>
-          </> : <p>{values.every(valid) ? "Enter some monthly spending to see your result." : "Check the highlighted amounts."}</p>}
+          </> : <p>{!single ? "No cards match. Try changing your filters." : values.every(valid) ? "Enter some monthly spending to see your result." : "Check the highlighted amounts."}</p>}
         </div>
         {ready && <a href="#spending-plan" className={s.cta}>See which card to use ↓</a>}
       </div>
