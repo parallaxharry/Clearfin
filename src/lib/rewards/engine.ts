@@ -6,7 +6,7 @@ import type { Allocation, CardRules, Category, EarnRule, SetResult, SpendLine } 
  * month to month, so a monthly cap becomes 12 x the cap per year. Each dollar
  * goes to the best rate available in the set, highest rates first; when a
  * capped rate covers several lines, the lines with the worst fallback get it
- * first. Money is kept in hundredths of a cent and rounded once per set.
+ * first. Round the combined dollar value once per set.
  */
 
 export interface Options {
@@ -16,7 +16,8 @@ export interface Options {
 /** Cash value of a rule, in basis points (100 = 1%). */
 export function rateBps(card: CardRules, rule: EarnRule): number {
   if (typeof rule.percent === "number") return Math.round(rule.percent * 100);
-  return Math.round((rule.points ?? 0) * (card.pointValueCents ?? 0) * 100);
+  // Keep fractional basis points for cards earning one point per $1.50.
+  return (rule.points ?? 0) * (card.pointValueCents ?? 0) * 100;
 }
 
 function feeOf(card: CardRules, opts: Options): number {
@@ -68,7 +69,7 @@ function allocate(cards: CardRules[], spend: SpendLine[], choices: Record<string
   offers.sort((a, b) => b.bps - a.bps);
 
   const allocations: Allocation[] = [];
-  let earnedHundredths = 0; // cents x bps / 100 = hundredths of a cent
+
   offers.forEach((offer, index) => {
     const later = offers.slice(index + 1);
     const fallback = (line: number) => Math.max(0, ...later.filter((o) => o.lines.includes(line)).map((o) => o.bps));
@@ -78,12 +79,33 @@ function allocate(cards: CardRules[], spend: SpendLine[], choices: Record<string
       if (cents <= 0) continue;
       remaining[line] -= cents;
       offer.cap.cents -= cents;
-      earnedHundredths += (cents * offer.bps) / 100;
       allocations.push({ line, card: offer.card, spend: cents / 100, bps: offer.bps, reward: (cents * offer.bps) / 1000000 });
     }
   });
 
-  const gross = Math.round(earnedHundredths / 100) / 100;
+  // Account-wide limits include base-rate purchases. Assume a steady mix on
+  // each card and split each bonus line at the same fraction of the year.
+  for (const card of cards) {
+    if (!card.accountCap) continue;
+    const lines = allocations.filter(line => line.card === card.id);
+    const total = lines.reduce((sum, line) => sum + line.spend, 0);
+    if (total <= card.accountCap) continue;
+    const base = rateBps(card, card.earn[1]);
+    const bonus = rateBps(card, card.earn[0]);
+    const byLine = new Map<number, number>();
+    for (const line of lines) byLine.set(line.line, (byLine.get(line.line) ?? 0) + line.spend);
+    // Rebuild from original amounts including any overflow already at base.
+    for (let i = allocations.length - 1; i >= 0; --i)
+      if (allocations[i].card === card.id) allocations.splice(i, 1);
+    for (const [line, amount] of byLine) {
+      const eligible = matches(card.earn[0], spend[line], undefined);
+      const first = eligible ? Math.round(amount * 100 * card.accountCap / total) / 100 : 0;
+      const rest = Math.round((amount - first) * 100) / 100;
+      if (first > 0) allocations.push({ line, card: card.id, spend: first, bps: bonus, reward: first * bonus / 10000 });
+      if (rest > 0) allocations.push({ line, card: card.id, spend: rest, bps: base, reward: rest * base / 10000 });
+    }
+  }
+  const gross = Math.round(allocations.reduce((sum, line) => sum + line.reward, 0) * 100 + 1e-8) / 100;
   const fee = Math.round(cards.reduce((sum, c) => sum + feeOf(c, opts), 0) * 100) / 100;
   const unpaid = spend
     .map((l, i) => i)

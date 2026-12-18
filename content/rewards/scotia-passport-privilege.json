@@ -1,0 +1,52 @@
+{
+  "id": "scotia-passport-privilege",
+  "name": "Scotiabank Passport Visa Infinite Privilege",
+  "issuer": "Scotiabank",
+  "network": "visa",
+  "reward": "points",
+  "pointValueCents": 1,
+  "valuation": "Scene+ · $10 per 1,000 points at eligible grocery partners.",
+  "fee": {
+    "annual": 599
+  },
+  "earn": [
+    {
+      "points": 3,
+      "categories": [
+        "travel"
+      ]
+    },
+    {
+      "points": 2,
+      "categories": [
+        "dining",
+        "entertainment"
+      ]
+    },
+    {
+      "points": 1,
+      "categories": [
+        "all"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.scotiabank.com/ca/en/personal/credit-cards/visa/passport-infinite-privilege-card/welcome-kit.html",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.scotiabank.com/ca/en/personal/programs-services/sceneplus-rewards/cards.html",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.scotiabank.com/ca/en/personal/credit-cards/visa/passport-infinite-privilege-card/welcome-kit/scene-program.html",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.scotiabank.com/ca/en/personal/advice-plus/features/posts.make-the-most-of-the-scene-plus-program.html",
+      "checked": "2026-12-17"
+    }
+  ],
+  "notes": "3 points per dollar on eligible travel, 2 on dining and entertainment, 1 otherwise. Excludes travel credits and portal bonuses."
+}

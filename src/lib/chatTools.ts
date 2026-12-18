@@ -145,6 +145,8 @@ async function runRankCards(args: Record<string, unknown>) {
       issuer: card.issuer,
       annual_fee: card.annualFee,
       net_annual_value: Number(card.netValue.toFixed(2)),
+      point_valuation: card.rewardRules?.valuation,
+      upcoming_fee: card.rewardRules?.nextFee,
       method: card.rewardRules ? "reviewed rules" : "category estimate",
       by_category: getBreakdown(card, spend).rows.map((r) => ({
         category: CAT_LABELS[r.key],

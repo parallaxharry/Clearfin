@@ -1,0 +1,79 @@
+{
+  "id": "td-rewards-visa",
+  "name": "TD Rewards Visa",
+  "issuer": "TD",
+  "network": "visa",
+  "reward": "points",
+  "pointValueCents": 0.5,
+  "valuation": "TD Rewards · $1 per 200 points for eligible Expedia For TD bookings. Other redemption options can be worth less.",
+  "fee": {
+    "annual": 0
+  },
+  "earn": [
+    {
+      "points": 3,
+      "categories": [
+        "grocery"
+      ],
+      "cap": {
+        "spend": 5000,
+        "per": "year"
+      }
+    },
+    {
+      "points": 3,
+      "categories": [
+        "dining"
+      ],
+      "cap": {
+        "spend": 5000,
+        "per": "year"
+      }
+    },
+    {
+      "points": 3,
+      "categories": [
+        "transit"
+      ],
+      "cap": {
+        "spend": 5000,
+        "per": "year"
+      }
+    },
+    {
+      "points": 2,
+      "categories": [
+        "recurring"
+      ],
+      "cap": {
+        "spend": 5000,
+        "per": "year"
+      }
+    },
+    {
+      "points": 1,
+      "categories": [
+        "all"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.td.com/ca/en/personal-banking/products/credit-cards/travel-rewards/rewards-visa-card",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.td.com/ca/en/personal-banking/products/credit-cards/td-rewards/earn-td-rewards-points",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.td.com/ca/en/personal-banking/products/credit-cards/travel-rewards",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.td.com/ca/en/personal-banking/products/credit-cards/td-rewards/redeem-td-rewards-points",
+      "checked": "2026-12-17"
+    }
+  ],
+  "notes": "3 points per dollar on groceries, dining and public transit. 2 on recurring bills. Each category has a separate $5,000 annual limit, then 1 per dollar. Eligible digital purchases share the recurring limit. Excludes booking and birthday bonuses."
+}

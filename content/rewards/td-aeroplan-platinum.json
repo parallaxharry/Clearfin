@@ -1,0 +1,46 @@
+{
+  "id": "td-aeroplan-platinum",
+  "name": "TD Aeroplan Visa Platinum",
+  "issuer": "TD",
+  "network": "visa",
+  "reward": "points",
+  "pointValueCents": 1,
+  "valuation": "Aeroplan · illustrative 1 cent per point. Flight prices and redemption values vary.",
+  "fee": {
+    "annual": 89
+  },
+  "earn": [
+    {
+      "points": 1,
+      "categories": [
+        "gas",
+        "grocery"
+      ],
+      "cap": {
+        "spend": 80000,
+        "per": "year"
+      }
+    },
+    {
+      "points": 0.6666666666666666,
+      "categories": [
+        "all"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.td.com/ca/en/personal-banking/products/credit-cards/aeroplan/aeroplan-visa-platinum-card/welcome-guide",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.td.com/ca/en/personal-banking/products/credit-cards/browse-all",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.aircanada.com/us/en/aco/home/aeroplan/redeem/air-canada.html",
+      "checked": "2026-12-17"
+    }
+  ],
+  "notes": "1 point per dollar on eligible gas and groceries. Bonus categories share a $80,000 annual limit. Base rate is 1 point per $1.50. Direct airline bonuses excluded."
+}

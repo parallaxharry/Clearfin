@@ -1,0 +1,77 @@
+{
+  "id": "scotia-gold",
+  "name": "Scotiabank Gold American Express Card",
+  "issuer": "Scotiabank",
+  "network": "amex",
+  "reward": "points",
+  "pointValueCents": 1,
+  "valuation": "Scene+ · $10 per 1,000 points at eligible grocery partners.",
+  "fee": {
+    "annual": 120
+  },
+  "earn": [
+    {
+      "points": 6,
+      "stores": [
+        "sobeys",
+        "safeway",
+        "freshco"
+      ],
+      "cap": {
+        "spend": 50000,
+        "per": "year"
+      },
+      "pool": "accelerated"
+    },
+    {
+      "points": 5,
+      "categories": [
+        "grocery",
+        "dining",
+        "entertainment"
+      ],
+      "cap": {
+        "spend": 50000,
+        "per": "year"
+      },
+      "pool": "accelerated"
+    },
+    {
+      "points": 3,
+      "categories": [
+        "gas",
+        "transit"
+      ],
+      "cap": {
+        "spend": 50000,
+        "per": "year"
+      },
+      "pool": "accelerated"
+    },
+    {
+      "points": 1,
+      "categories": [
+        "all"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.scotiabank.com/ca/en/personal/credit-cards/american-express/gold-card.html",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.scotiabank.com/content/dam/scotiabank/canada/common/documents/pdf/SCOTIABANK-GOLD-Amex-Eng-Ekit.pdf#page=7",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.scotiabank.com/content/dam/scotiabank/canada/common/documents/ScenePlus_TermsandConditions_EN.pdf#page=26",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.scotiabank.com/ca/en/personal/advice-plus/features/posts.make-the-most-of-the-scene-plus-program.html",
+      "checked": "2026-12-17"
+    }
+  ],
+  "notes": "6 points per dollar at participating Sobeys, Safeway and FreshCo stores, 5 at other eligible groceries and restaurants. Bonus categories share a $50,000 annual limit, then 1 point per dollar. Assumes Canadian purchases. Excludes partner offers and annual bonuses."
+}

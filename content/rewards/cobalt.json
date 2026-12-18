@@ -1,0 +1,62 @@
+{
+  "id": "cobalt",
+  "name": "American Express Cobalt Card",
+  "issuer": "American Express",
+  "network": "amex",
+  "reward": "points",
+  "pointValueCents": 1,
+  "valuation": "Membership Rewards · $10 per 1,000 points toward eligible statement purchases.",
+  "fee": {
+    "annual": 191.88
+  },
+  "earn": [
+    {
+      "points": 5,
+      "categories": [
+        "grocery",
+        "dining"
+      ],
+      "cap": {
+        "spend": 2500,
+        "per": "month"
+      },
+      "excludeStores": [
+        "walmart",
+        "costco",
+        "costco-online"
+      ]
+    },
+    {
+      "points": 2,
+      "categories": [
+        "gas",
+        "transit"
+      ]
+    },
+    {
+      "points": 1,
+      "categories": [
+        "all"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.americanexpress.com/ca/en/benefits/cobalt-card/",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.americanexpress.com/en-ca/credit-cards/cobalt-card/",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.americanexpress.com/en-ca/rewards/membership-rewards/getwebimage.mtw?languageid=en_ca&languageid=en_ca&webimagename=ca_en_tcs_jul19.pdf&websitedesignid=41#page=4",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.americanexpress.com/ca/en/benefits/membership-benefits/pay-with-points.html",
+      "checked": "2026-12-17"
+    }
+  ],
+  "notes": "Canadian dining and eligible groceries share a $2,500 monthly limit at 5 points per dollar. Gas and transit earn 2. Superstores earn 1. Streaming bonuses excluded."
+}

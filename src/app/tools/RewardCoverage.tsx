@@ -31,7 +31,7 @@ export default async function RewardCoverage({ cards }: { cards: CardRules[] }) 
                     ? "selected categories"
                     : (rule.stores?.map(id => STORES[id]?.name ?? id).join(", ") ??
                       rule.categories?.map((c) => (c === "all" ? "other eligible purchases" : c)).join(", "));
-                  const rate = rule.points != null ? rule.points + " points/$1" : rule.percent + "%";
+                  const rate = rule.points != null ? (rule.points === 2/3 ? "1 point/$1.50" : rule.points + (rule.points === 1 ? " point/$1" : " points/$1")) : rule.percent + "%";
                   return (
                     <span key={i}>
                       <strong>{rate}</strong> · {target}
@@ -43,6 +43,8 @@ export default async function RewardCoverage({ cards }: { cards: CardRules[] }) 
                 })}
               </p>
               <p>
+                {card.valuation && <><strong>{card.valuation}</strong><br/></>}
+                {card.nextFee && <>Standard annual fee changes to ${card.nextFee.annual} on {card.nextFee.effective}.<br/></>}
                 {card.notes || card.earn.map(rule => rule.note).filter(Boolean).join(" ")}
                 {card.fee.quebec != null && " Quebec annual fee $" + card.fee.quebec + "."}
                 <br />

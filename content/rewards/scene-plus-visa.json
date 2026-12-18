@@ -1,0 +1,43 @@
+{
+  "id": "scene-plus-visa",
+  "name": "Scotiabank Scene+ Visa",
+  "issuer": "Scotiabank",
+  "network": "visa",
+  "reward": "points",
+  "pointValueCents": 1,
+  "valuation": "Scene+ · $10 per 1,000 points at eligible grocery partners.",
+  "fee": {
+    "annual": 0
+  },
+  "earn": [
+    {
+      "points": 2,
+      "stores": [
+        "sobeys",
+        "safeway",
+        "freshco"
+      ]
+    },
+    {
+      "points": 1,
+      "categories": [
+        "all"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.scotiabank.com/ca/en/personal/credit-cards/visa/scene-card/welcome-kit/earning-sceneplus-points.html",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.scotiabank.com/ca/en/personal/credit-cards/no-annual-fee.html",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.scotiabank.com/ca/en/personal/advice-plus/features/posts.make-the-most-of-the-scene-plus-program.html",
+      "checked": "2026-12-17"
+    }
+  ],
+  "notes": "2 points per dollar at participating Sobeys, Safeway and FreshCo stores. Assumes 1 elsewhere. Excludes entertainment and partner offers."
+}

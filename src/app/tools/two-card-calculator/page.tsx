@@ -30,11 +30,11 @@ export default async function PairPage() {
       <p>We assign each dollar once, starting with the highest available rate, and subtract each card’s regular fee. We compare the winning pair with the best single card. If you choose a card to keep, we compare adding a second card with using your selected card alone.</p>
       <details><summary>How do we handle card families and rewards?</summary>
         <p>We compare one tier per Rogers Red, PC Financial or Tangerine card family in each pair. We use standard Canadian rates without a linked Rogers service and two selected Tangerine categories. We exclude Simplii in Quebec and require a Costco membership for CIBC Costco.</p>
-        <p>PC cards earn their base rate here. Try the <Link href="/tools/grocery-card-finder">grocery store finder</Link> for partner stores. We value 10,000 PC Optimum points at $10 in store and 1,000 Amex Green points at $10 toward eligible purchases.</p>
+        <p>PC cards earn their base rate here. Travel is general spending without airline or booking portal bonuses. Try the <Link href="/tools/grocery-card-finder">grocery store finder</Link> for partner stores. We value 10,000 PC Optimum points at $10 in store and 1,000 Amex Green points at $10 toward eligible purchases.</p>
       </details>
       <details><summary>When might my actual rewards differ?</summary>
         <p>These estimates use 12 equal statement cycles in CAD, full payment each month, unused limits at the start of the year and eligible Canadian merchants that accept the chosen cards. Enter only purchases earning base rates under Other. Keep drugstore spending outside this estimate. Uneven spending, merchant coding, transaction sizes and rounding can change rewards.</p>
-        <p>We exclude welcome offers, fee waivers and insurance. The shortlist does not check your eligibility or cover the entire market. Verify terms with the issuer before applying.</p></details>
+        <p>We exclude birthday bonuses, travel credits, welcome offers, fee waivers and insurance. The shortlist does not check your eligibility or cover the entire market. Verify terms with the issuer before applying.</p></details>
       <p>For a wider selection, try the <Link href="/credit-card-calculator-canada">rewards calculator</Link>. Shopping at a warehouse? Use the <Link href="/tools/costco-rewards-calculator">Costco calculator</Link>.</p>
       <RewardCoverage cards={cards} />
     </div>

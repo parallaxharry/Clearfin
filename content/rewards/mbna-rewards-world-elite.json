@@ -1,0 +1,51 @@
+{
+  "id": "mbna-rewards-world-elite",
+  "name": "MBNA Rewards World Elite Mastercard",
+  "issuer": "MBNA",
+  "network": "mastercard",
+  "reward": "points",
+  "pointValueCents": 1,
+  "valuation": "MBNA Rewards · $1 per 100 points for travel. Cash redemption gives less.",
+  "fee": {
+    "annual": 120
+  },
+  "earn": [
+    {
+      "points": 5,
+      "categories": [
+        "dining"
+      ],
+      "cap": {
+        "spend": 50000,
+        "per": "year"
+      }
+    },
+    {
+      "points": 5,
+      "categories": [
+        "grocery"
+      ],
+      "cap": {
+        "spend": 50000,
+        "per": "year"
+      }
+    },
+    {
+      "points": 1,
+      "categories": [
+        "all"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.mbna.ca/en/credit-cards/rewards/mbna-rewards-world-elite-mastercard",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.mbna.ca/en",
+      "checked": "2026-12-17"
+    }
+  ],
+  "notes": "5 points per dollar on eligible groceries and restaurants up to $50,000 a year per category, then 1. Assumes base earnings for general bills. Excludes birthday, digital, membership and utility bonuses."
+}

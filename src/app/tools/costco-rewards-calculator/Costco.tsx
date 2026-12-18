@@ -27,6 +27,7 @@ export default function Costco({ cards }: { cards: CardRules[] }) {
   const valid = (key: Key) => /^(?:\d+\.?\d{0,2}|\.\d{1,2})$/.test(data[key]) && Number(data[key]) <= max(key);
   const ok = (Object.keys(data) as Key[]).every(key => (rival !== "flat" && (key === "rate" || key === "fee")) || valid(key));
   const choices = comparisonCards(cards);
+  const comparison = choices.find(c=>c.id===rival);
   function field(key: Key, title: string) {
     return <label>{title} ({key === "rate" ? "%" : "$"})
       <input inputMode="decimal" aria-invalid={!valid(key)} value={data[key]}
@@ -71,7 +72,7 @@ export default function Costco({ cards }: { cards: CardRules[] }) {
         </select>
       </label>
       {rival.startsWith("rogers-") && <p>Uses the standard Canadian rate without a linked Rogers service or redemption bonus.</p>}
-      {choices.find(c=>c.id===rival)?.reward === "points" && <p>Estimated rewards value · {rival==="amex-green" ? "$10 per 1,000 points toward eligible purchases" : "$10 per 10,000 PC Optimum points in store"}.</p>}
+      {comparison?.reward === "points" && <p>Estimated rewards value · {comparison.valuation ?? (rival==="amex-green" ? "$10 per 1,000 points toward eligible purchases." : "$10 per 10,000 PC Optimum points in store.")}</p>}
       {rival === "flat" && <p>1.5% is an example for a separate card. Enter your own rate and fee, or select a card above.</p>}
       {rival === "flat" && <div className={s.fields}>
         {field("rate", "Flat cash back")}

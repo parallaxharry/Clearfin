@@ -1,0 +1,41 @@
+{
+  "id": "rbc-avion",
+  "name": "RBC Avion Visa Infinite",
+  "issuer": "RBC",
+  "network": "visa",
+  "reward": "points",
+  "pointValueCents": 1,
+  "valuation": "Avion · $1 per 100 points toward eligible travel. Flight charts may give a different value.",
+  "fee": {
+    "annual": 120
+  },
+  "earn": [
+    {
+      "points": 1.25,
+      "categories": [
+        "travel"
+      ]
+    },
+    {
+      "points": 1,
+      "categories": [
+        "all"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.rbcroyalbank.com/credit-cards/travel.html",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.rbcroyalbank.com/credit-cards/annual-fee-comparison/index.html",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.rbcroyalbank.com/credit-cards/travel/rbc-visa-infinite-avion/rbc-visa-infinite-avion-benefits-guide.pdf#page=3",
+      "checked": "2026-12-17"
+    }
+  ],
+  "notes": "1 point per dollar on eligible purchases. Eligible travel earns 25% more. Excludes retailer promotions."
+}

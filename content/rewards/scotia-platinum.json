@@ -1,0 +1,35 @@
+{
+  "id": "scotia-platinum",
+  "name": "Scotiabank Platinum American Express Card",
+  "issuer": "Scotiabank",
+  "network": "amex",
+  "reward": "points",
+  "pointValueCents": 1,
+  "valuation": "Scene+ · $10 per 1,000 points at eligible grocery partners.",
+  "fee": {
+    "annual": 399
+  },
+  "earn": [
+    {
+      "points": 2,
+      "categories": [
+        "all"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.scotiabank.com/ca/en/personal/credit-cards/american-express/platinum-card.html",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.scotiabank.com/ca/en/personal/credit-cards/american-express.html",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.scotiabank.com/ca/en/personal/advice-plus/features/posts.make-the-most-of-the-scene-plus-program.html",
+      "checked": "2026-12-17"
+    }
+  ],
+  "notes": "2 points per dollar on eligible purchases. Excludes Scene+ Travel booking bonuses."
+}

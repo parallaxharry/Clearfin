@@ -34,6 +34,7 @@ export default function Finder({ cards }: { cards: CardRules[] }) {
   const ok = values.every(v => v === null || valid(v));
   const monthly = values.map(v => v && valid(v) ? Number(v) : 0);
   const total = monthly.reduce((sum, n) => sum + n, 0);
+  const valuesById = new Map(cards.map(card=>[card.id,card.valuation]));
   const results = rankFinder(cards, monthly, { walmart, points, paid });
   const top = results[0];
   const free = results.find(card => !card.fee);
@@ -73,14 +74,14 @@ export default function Finder({ cards }: { cards: CardRules[] }) {
             {(expanded ? results : results.slice(0,5)).map(card => <div key={card.id}>
               <Link href={"/credit-cards/"+card.id} onClick={()=>trackGa("grocery_review","grocery")}>{card.name} →</Link>
               <strong>{money(card.net)}</strong>
-              <small>{card.reward === "points" ? "Points value" : "Cash back"} · {card.fee ? money(card.fee) + " fee deducted" : "No annual fee"}{card.refused.length > 0 && <> · Not accepted at {card.refused.join(", ")}</>}</small>
+              <small>{card.reward === "points" ? valuesById.get(card.id) ?? "Points value" : "Cash back"} · {card.fee ? money(card.fee) + " fee deducted" : "No annual fee"}{card.refused.length > 0 && <> · Not accepted at {card.refused.join(", ")}</>}</small>
             </div>)}
           </div>
           {results.length > 5 && <button type="button" aria-expanded={expanded} className={s.cta} onClick={()=>setExpanded(!expanded)}>{expanded ? "Show top 5" : "See all "+results.length+" cards"}</button>}
         </> : <p>{ok ? "Select a store and enter your monthly spending to compare cards." : "Check the highlighted amounts."}</p>}
       </div>
       {ok && total > 0 && <details className={p.info}><summary>How each card earns</summary>
-        {results.map(card => <p key={card.id}><strong>{card.name}</strong> · {card.notes.join(" ")}</p>)}</details>}
+        {results.map(card => <p key={card.id}><strong>{card.name}</strong> · {valuesById.get(card.id)} {card.notes.join(" ")}</p>)}</details>}
     </div>
   </div>;
 }

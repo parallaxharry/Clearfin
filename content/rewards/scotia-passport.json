@@ -1,0 +1,76 @@
+{
+  "id": "scotia-passport",
+  "name": "Scotiabank Passport Visa Infinite +",
+  "issuer": "Scotiabank",
+  "network": "visa",
+  "reward": "points",
+  "pointValueCents": 1,
+  "valuation": "Scene+ · $10 per 1,000 points at eligible grocery partners.",
+  "fee": {
+    "annual": 150
+  },
+  "earn": [
+    {
+      "points": 3,
+      "stores": [
+        "sobeys",
+        "safeway",
+        "freshco"
+      ],
+      "cap": {
+        "spend": 50000,
+        "per": "year"
+      },
+      "pool": "accelerated"
+    },
+    {
+      "points": 2,
+      "categories": [
+        "grocery",
+        "dining",
+        "entertainment"
+      ],
+      "cap": {
+        "spend": 50000,
+        "per": "year"
+      },
+      "pool": "accelerated"
+    },
+    {
+      "points": 2,
+      "categories": [
+        "transit"
+      ],
+      "cap": {
+        "spend": 50000,
+        "per": "year"
+      },
+      "pool": "accelerated"
+    },
+    {
+      "points": 1,
+      "categories": [
+        "all"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.scotiabank.com/ca/en/personal/credit-cards/visa/passport-infinite-card.html",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.scotiabank.com/ca/en/personal/loans-lines/help-me-choose-payments/Passport-Visa-Infinite.html",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.scotiabank.com/ca/en/personal/notices/changes-visa-credit-cards.html",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.scotiabank.com/ca/en/personal/advice-plus/features/posts.make-the-most-of-the-scene-plus-program.html",
+      "checked": "2026-12-17"
+    }
+  ],
+  "notes": "3 points per dollar at participating Sobeys, Safeway and FreshCo stores, 2 at other eligible groceries and restaurants. Bonus categories share a $50,000 annual limit, then 1 point per dollar. Assumes Canadian purchases. Excludes partner offers and annual bonuses."
+}

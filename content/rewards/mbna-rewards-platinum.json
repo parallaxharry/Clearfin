@@ -1,0 +1,51 @@
+{
+  "id": "mbna-rewards-platinum",
+  "name": "MBNA Rewards Platinum Plus Mastercard",
+  "issuer": "MBNA",
+  "network": "mastercard",
+  "reward": "points",
+  "pointValueCents": 1,
+  "valuation": "MBNA Rewards · $1 per 100 points for travel. Cash redemption gives less.",
+  "fee": {
+    "annual": 0
+  },
+  "earn": [
+    {
+      "points": 2,
+      "categories": [
+        "dining"
+      ],
+      "cap": {
+        "spend": 10000,
+        "per": "year"
+      }
+    },
+    {
+      "points": 2,
+      "categories": [
+        "grocery"
+      ],
+      "cap": {
+        "spend": 10000,
+        "per": "year"
+      }
+    },
+    {
+      "points": 1,
+      "categories": [
+        "all"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.mbna.ca/en/credit-cards/rewards/mbna-rewards-mastercard",
+      "checked": "2026-12-17"
+    },
+    {
+      "url": "https://www.mbna.ca/en/credit-cards/rewards/mbna-rewards-mastercard/quebec",
+      "checked": "2026-12-17"
+    }
+  ],
+  "notes": "2 points per dollar on eligible groceries and restaurants up to $10,000 a year per category, then 1. Assumes base earnings for general bills. Excludes birthday, digital, membership and utility bonuses."
+}
