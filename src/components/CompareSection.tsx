@@ -1,11 +1,12 @@
 "use client";
 
+import RewardMethod from "./RewardMethod";
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import {
   CardDef, SpendKey,
-  fmt, fmtRate, getBreakdown, scoreCard,
+  fmt, fmtReward, fmtRate, getBreakdown, scoreCard,
 } from "@/lib/cards";
 import { useSpend } from "@/context/SpendContext";
 import { useCatalog } from "@/context/CatalogContext";
@@ -58,8 +59,8 @@ function CardColumn({
       </div>
 
       <div className="cmp-panel-value">
-        <div><span>Estimated net value</span><strong>{fmt(card.netValue)}</strong><small>per year after fees</small></div>
-        <p>Gross {fmt(gross)} <i>−</i> fee {card.annualFee === 0 ? "$0" : fmt(card.annualFee)}</p>
+        <div><span>Estimated net value</span><strong>{fmtReward(card.netValue)}</strong><small>per year after fees</small></div>
+        <p>Gross {fmtReward(gross)} <i>−</i> fee {card.annualFee === 0 ? "$0" : fmtReward(card.annualFee)}</p>
       </div>
 
       <div className="modal-breakdown">
@@ -72,15 +73,16 @@ function CardColumn({
             <div key={row.key} className="modal-bd-row">
               <span className="modal-bd-cat">{row.label}</span>
               <span className="modal-bd-monthly" data-label="Monthly">{fmt(spend[row.key])}</span>
-              <span className="modal-bd-rate" data-label="Rate">{fmtRate(row.rate)}</span>
-              <span className="modal-bd-earn" data-label="Yearly">{fmt(row.annual)}</span>
+              <span className="modal-bd-rate" data-label="Rate">{spend[row.key] ? fmtRate(row.rate) : "—"}</span>
+              <span className="modal-bd-earn" data-label="Yearly">{fmtReward(row.annual)}</span>
             </div>
           ))}
           <div className="modal-bd-row bd-net">
             <span className="modal-bd-cat">Net annual value</span><span /><span />
-            <span className="modal-bd-earn">{fmt(card.netValue)}</span>
+            <span className="modal-bd-earn">{fmtReward(card.netValue)}</span>
           </div>
         </div>
+        <RewardMethod card={card} rows={rows} />
       </div>
 
       <div className="cmp-panel-actions">
@@ -233,7 +235,7 @@ function CardSlot({
                   <div className="cmp-di-name">{catalog[c.id]?.name ?? c.name}</div>
                   <div className="cmp-di-issuer">{catalog[c.id]?.issuer ?? c.issuer}</div>
                 </div>
-                <div className="cmp-di-val">{fmt(scoreCard(c, spend))}/yr</div>
+                <div className="cmp-di-val">{fmtReward(scoreCard(c, spend))}/yr</div>
               </div>
             ))}
           </div>
@@ -248,13 +250,20 @@ export default function CompareSection() {
 
   const catalog = useCatalog();
   const cards = getModelCards(catalog);
-  const defaultIds = rankCards(effectiveSpend, catalog).slice(0, 2).map((c) => c.id) as [string, string];
-  const [selectedIds, setSelectedIds] = useState<[string | null, string | null]>(defaultIds);
+  type Selection = [string | null, string | null];
+  const defaultIds = useMemo<Selection>(() => {
+    const top = rankCards(effectiveSpend, catalog);
+    return [top[0]?.id ?? null, top[1]?.id ?? null];
+  }, [effectiveSpend, catalog]);
+  // Follow restored budgets until the visitor explicitly picks or clears a card.
+  const [selection, setSelection] = useState<Selection | null>(null);
+  const selectedIds = selection ?? defaultIds;
   const [queries, setQueries] = useState<[string, string]>(["", ""]);
   const [openSlot, setOpenSlot] = useState<0 | 1 | null>(null);
 
   // Only count deliberate selections, never the default pair or a page reload.
   const comparisonRequested = useRef(false);
+  const appliedUrl = useRef<string | null>(null);
   const previousPair = useRef(selectedIds);
   useEffect(() => {
     const [left, right] = selectedIds;
@@ -273,26 +282,29 @@ export default function CompareSection() {
     const apply = (ids: string[], requested = false) => {
       const valid = ids.filter((id) => getModelCards(catalog).some((c) => c.id === id)).slice(0, 2);
       comparisonRequested.current = requested && valid.length > 0;
-      if (valid.length === 2) setSelectedIds([valid[0], valid[1]]);
-      else if (valid.length === 1) setSelectedIds((prev) => [valid[0], prev[1]]);
+      if (valid.length === 2) setSelection([valid[0], valid[1]]);
+      else if (valid.length === 1) setSelection((prev) => [valid[0], (prev ?? defaultIds).find(id => id !== valid[0]) ?? null]);
     };
     const fromUrl = new URLSearchParams(window.location.search).get("compare");
-    if (fromUrl) apply(fromUrl.split(","));
+    if (fromUrl && appliedUrl.current !== fromUrl) {
+      appliedUrl.current = fromUrl;
+      apply(fromUrl.split(","));
+    }
     const onCompare = (e: Event) => {
       const ids = (e as CustomEvent<{ ids?: string[] }>).detail?.ids;
       if (ids) apply(ids, true);
     };
     window.addEventListener("clearfin:compare", onCompare);
     return () => window.removeEventListener("clearfin:compare", onCompare);
-  }, [catalog]);
+  }, [catalog, defaultIds]);
 
   const selectCard = (slot: 0 | 1, id: string) => {
     comparisonRequested.current = true;
     if (selectedIds[slot] !== id && selectedIds[slot === 0 ? 1 : 0]) {
       trackMetaAction("CardComparison");
     }
-    setSelectedIds((prev) => {
-      const next: [string | null, string | null] = [...prev] as [string | null, string | null];
+    setSelection((prev) => {
+      const next: [string | null, string | null] = [...(prev ?? defaultIds)] as [string | null, string | null];
       next[slot] = id;
       return next;
     });
@@ -304,8 +316,8 @@ export default function CompareSection() {
   };
 
   const clearSlot = (slot: 0 | 1) => {
-    setSelectedIds((prev) => {
-      const next: [string | null, string | null] = [...prev] as [string | null, string | null];
+    setSelection((prev) => {
+      const next: [string | null, string | null] = [...(prev ?? defaultIds)] as [string | null, string | null];
       next[slot] = null;
       return next;
     });
@@ -332,7 +344,7 @@ export default function CompareSection() {
           </h2>
           <p className="cmp-sub">
             Choose two cards and ClearFin will calculate the stronger fit for your spending.
-            We include annual fees and show exactly where each card earns more.
+            We use your calculator spending or a sample budget. Compare includes all income levels.
           </p>
         </div>
 
@@ -395,7 +407,7 @@ export default function CompareSection() {
 
         <p className="cmp-disclaimer-foot">
           Points and miles are shown as estimated cash value using publicly available reward rates.
-          Estimates exclude welcome offers, fee waivers and reward caps. Actual rewards may vary · ClearFin is independent of card issuers ·{" "}
+          Reviewed rates include applicable spending limits. Category estimates omit limits. Both exclude welcome offers and fee waivers. Actual rewards may vary · ClearFin is independent of card issuers ·{" "}
           <a href="/credit-card-rewards-canada-guide">View our methodology</a>
         </p>
       </div>

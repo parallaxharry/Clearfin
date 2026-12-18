@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { useCatalog } from "@/context/CatalogContext";
 import { rankCards } from "@/lib/rewardModel";
-import { fmt, type SpendKey } from "@/lib/cards";
+import { fmtReward as fmt, type SpendKey } from "@/lib/cards";
 import styles from "./CalculatorPreview.module.css";
 
 // Illustrative profiles only: only the explicit use button copies amounts into the calculator.
@@ -68,7 +68,7 @@ export default function CalculatorPreview({ onUseBudget }: { onUseBudget?: (budg
           <span>2 income questions left. Use Back to edit spending.</span>
         </div>
       )}
-      <p className={styles.note}>Illustrative profile, not a personalized recommendation. Eligibility not checked. Estimates exclude welcome offers, fee waivers and reward caps.</p>
+      <p className={styles.note}>Illustrative profile, not a personalized recommendation. Eligibility not checked. {card.rewardRules ? "Reviewed rates include applicable spending limits." : "Category estimate excludes spending limits."} Welcome offers and fee waivers excluded.</p>
     </div>
   );
 }

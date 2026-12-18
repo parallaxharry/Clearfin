@@ -1,7 +1,7 @@
 import { CARDS, scoreCard, type CardDef, type SpendKey } from "./cards";
 import type { CatalogDisplay } from "./cardDetail";
 
-export const REWARD_MODEL_VERSION = "reviewed-rates-v2";
+export const REWARD_MODEL_VERSION = "reviewed-rules-v3";
 type CatalogMap = Record<string, CatalogDisplay>;
 const KEYS: SpendKey[] = ["dining", "grocery", "gas", "travel", "other"];
 const valid = (value: unknown): value is number =>
@@ -42,11 +42,12 @@ export function withCatalog<T extends CardDef>(card: T, map: CatalogMap): T {
   return {
     ...fallback,
     rates,
-    annualFee: reviewed && valid(model?.annualFee) ? model.annualFee : fallback.annualFee,
+    rewardRules: info.rewardRules,
+    annualFee: info.rewardRules?.fee.annual ?? (reviewed && valid(model?.annualFee) ? model.annualFee : fallback.annualFee),
     name: info.name ?? fallback.name,
     issuer: info.issuer ?? fallback.issuer,
     img: info.img ?? fallback.img,
-    badge: info.badge ?? fallback.badge,
+    badge: info.rewardRules ? (info.rewardRules.reward === "cash" ? "Cash back" : "Points value") : info.badge ?? fallback.badge,
     bankUrl: info.bankUrl ?? fallback.bankUrl,
     perks: info.rewards.length > 0 ? info.rewards : fallback.perks,
   };
@@ -71,5 +72,5 @@ export function qualifiesByIncome(info: CatalogDisplay | undefined, personal: nu
 export function rankCards(spend: Record<SpendKey, number>, map: CatalogMap) {
   return getModelCards(map)
     .map((card) => ({ ...card, netValue: scoreCard(card, spend) }))
-    .sort((a, b) => b.netValue - a.netValue);
+    .sort((a, b) => b.netValue - a.netValue || a.annualFee - b.annualFee);
 }

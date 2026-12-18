@@ -12,12 +12,12 @@ function loader(globals = {}, overrides = {}) {
     if (!fs.existsSync(full) && full.endsWith(".ts")) full += "x";
     if (cache.has(full)) return cache.get(full);
     const source = ts.transpileModule(fs.readFileSync(full, "utf8"), {
-      compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, jsx: ts.JsxEmit.ReactJSX },
+      compilerOptions: { esModuleInterop: true, module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, jsx: ts.JsxEmit.ReactJSX },
     }).outputText;
     const module = { exports: {} };
     cache.set(full, module.exports);
     vm.runInNewContext(source, {
-      module, exports: module.exports, console, ...globals,
+      module, exports: module.exports, console, process: { cwd: process.cwd }, ...globals,
       require(name) {
         if (Object.hasOwn(overrides, name)) return overrides[name];
         if (name.startsWith(".")) return load(path.relative(path.resolve(__dirname, ".."), path.resolve(path.dirname(full), name + ".ts")));
@@ -151,4 +151,33 @@ test("Compare renders the corrected fee, rates and net value from shared inputs"
   assert.match(rbcColumn, /fee \$120/);
   assert.match(rbcColumn, /<strong>\$120<\/strong>/);
   assert.match(rbcColumn, /2%/);
+});
+
+test("main tools match every reviewed card on equal monthly budgets", async () => {
+  const original = { "bmo-cashback": info({ calculation: calculation({ annualFee: 777 }) }) };
+  const live = loader({}, { "@/lib/cardDetail": { getCatalogDisplayMap: async () => original } });
+  const map = await live("src/lib/scoringCatalog.ts").getScoringCatalog();
+  assert.equal(original["bmo-cashback"].rewardRules, undefined);
+  const engine = live("src/lib/rewards/engine.ts");
+  const checked = Object.values(map).map(c => c.rewardRules).filter(Boolean);
+  assert.ok(checked.length >= 25);
+  for (const spend of [zero, {...zero, grocery:1000}, {dining:689, grocery:3000, gas:550, travel:211, other:1500}]) {
+    const ranked = model.rankCards(spend, map);
+    for (const rule of checked) {
+      const card = ranked.find(c => c.id === rule.id);
+      assert.ok(card, rule.id);
+      const expected = engine.valueCards([rule], cards.STEPS.map(({key})=>({category:key,annual:12*spend[key]})));
+      const breakdown = cards.getBreakdown(card,spend);
+      assert.equal(card.netValue,expected.net,rule.id);
+      assert.equal(card.annualFee,expected.fee,rule.id);
+      assert.equal(breakdown.gross, expected.gross,rule.id);
+      assert.ok(Math.abs(breakdown.rows.reduce((s,row)=>s+row.annual,0)-expected.gross) <= 0.00501);
+    }
+  }
+  const budget = {...zero, grocery:1000};
+  const bmo = model.withCatalog(base("bmo-cashback"),map);
+  assert.equal(cards.scoreCard(bmo,budget),210);
+  const grocery = cards.getBreakdown(bmo,budget).rows.find(r=>r.key==="grocery");
+  assert.equal(grocery.rate,0.0175);
+  assert.equal(grocery.tiers.length,2);
 });

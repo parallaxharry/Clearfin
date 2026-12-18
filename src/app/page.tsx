@@ -7,7 +7,8 @@ import TopPicks from "@/components/TopPicks";
 import WaitlistForm from "@/components/WaitlistForm";
 import { SpendProvider } from "@/context/SpendContext";
 import { CatalogProvider } from "@/context/CatalogContext";
-import { getCatalogDisplayMap, getCatalogOrderedCards } from "@/lib/cardDetail";
+import { getScoringCatalog } from "@/lib/scoringCatalog";
+import { getCatalogOrderedCards } from "@/lib/cardDetail";
 import HeroCardCarousel from "@/components/HeroCardCarousel";
 import HeroChatBar from "@/components/HeroChatBar";
 import ClearFinWordmark from "@/components/ClearFinWordmark";
@@ -102,7 +103,7 @@ function buildHowToSchema(cardCount: number) {
 
 export default async function HomePage() {
   const [catalog, cards] = await Promise.all([
-    getCatalogDisplayMap(),
+    getScoringCatalog(),
     getCatalogOrderedCards(),
   ]);
   const cardCount = cards.length;
