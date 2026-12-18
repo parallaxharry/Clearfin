@@ -5,7 +5,7 @@ import Nav from "@/components/Nav";
 import CompareSection from "@/components/CompareSection";
 import { SpendProvider } from "@/context/SpendContext";
 import { CatalogProvider } from "@/context/CatalogContext";
-import { getCatalogDisplayMap } from "@/lib/cardDetail";
+import { getScoringCatalog } from "@/lib/scoringCatalog";
 import styles from "../ToolSeoSupport.module.css";
 
 // ISR: card display refreshes from Supabase card_catalog every ~5 min.
@@ -50,7 +50,7 @@ const webPageJsonLd = {
 };
 
 export default async function CompareCreditCardsPage() {
-  const catalog = await getCatalogDisplayMap();
+  const catalog = await getScoringCatalog();
   return (
     <>
       <script

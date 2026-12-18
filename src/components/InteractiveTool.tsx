@@ -1,11 +1,12 @@
 "use client";
 
+import RewardMethod from "./RewardMethod";
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import {
   CardDef, SpendKey, DEFAULT_SPEND, STEPS,
-  fmt, fmtRate, getBreakdown,
+  fmt, fmtReward, fmtRate, getBreakdown,
 } from "@/lib/cards";
 import { useSpend } from "@/context/SpendContext";
 import { useCatalog } from "@/context/CatalogContext";
@@ -184,7 +185,8 @@ export default function InteractiveTool({ standalone = false }: { standalone?: b
   const annualSpend = totalMonthly * 12;
   const catalog = useCatalog();
 
-  const eligibleCards = rankCards(spend, catalog)
+  const ranked = useMemo(() => rankCards(spend, catalog), [spend, catalog]);
+  const eligibleCards = ranked
     .filter((card) => qualifiesByIncome(catalog[card.id], income, householdIncome));
   const topCards = eligibleCards.slice(0, 3);
   const bestNetValue = topCards[0]?.netValue ?? 0;
@@ -374,7 +376,7 @@ export default function InteractiveTool({ standalone = false }: { standalone?: b
                 <div className="result-eyebrow">Your personalised analysis</div>
                 <h2 className="result-title">
                   <span className="ital">{topCards[0]?.name}</span> could earn you an
-                  estimated <span className="result-leak">{fmt(bestNetValue)}</span> a year.
+                  estimated <span className="result-leak">{fmtReward(bestNetValue)}</span> a year.
                 </h2>
               </div>
 
@@ -385,7 +387,7 @@ export default function InteractiveTool({ standalone = false }: { standalone?: b
                   <div className="result-stat-label">Annual spend</div>
                 </div>
                 <div className="result-stat">
-                  <div className="result-stat-num">{fmt(bestNetValue)}</div>
+                  <div className="result-stat-num">{fmtReward(bestNetValue)}</div>
                   <div className="result-stat-label">Est. rewards / year</div>
                 </div>
               </div>
@@ -397,11 +399,7 @@ export default function InteractiveTool({ standalone = false }: { standalone?: b
               </div>
               <div className="result-cards">
                 {topCards.map((card, i) => {
-                  const earnBreakdown = Object.entries(spend).map(([k, v]) => ({
-                    cat: k,
-                    earn: v * 12 * card.rates[k as SpendKey],
-                  }));
-                  const topCat = earnBreakdown.sort((a, b) => b.earn - a.earn)[0];
+                  const topCat = getBreakdown(card, spend).rows.sort((a,b) => b.annual - a.annual)[0];
                   const catLabel: Record<string, string> = {
                     dining: "Dining", grocery: "Groceries", gas: "Gas",
                     travel: "Travel", other: "Shopping",
@@ -418,13 +416,13 @@ export default function InteractiveTool({ standalone = false }: { standalone?: b
                         <div className="result-card-badge">{card.badge}</div>
                         <div className="result-card-name">{card.name}</div>
                         <div className="result-card-issuer">{card.issuer}</div>
-                        <div className="result-card-desc">{card.description}</div>
+                        <div className="result-card-desc">{card.rewardRules ? "Reviewed rates · spending limits included" : "Category estimate · limits excluded"}</div>
                         <div className="result-card-best-for">
-                          Best category: {catLabel[topCat.cat]} (+{fmt(topCat.earn)}/yr)
+                          Best category: {catLabel[topCat.key]} (+{fmtReward(topCat.annual)}/yr)
                         </div>
                       </div>
                       <div className="result-card-right">
-                        <div className="result-card-net">{fmt(card.netValue)}</div>
+                        <div className="result-card-net">{fmtReward(card.netValue)}</div>
                         <div className="result-card-net-label">net/year</div>
                         <div className="result-card-fee">
                           {card.annualFee === 0 ? "No annual fee" : `$${card.annualFee}/yr fee`}
@@ -451,7 +449,7 @@ export default function InteractiveTool({ standalone = false }: { standalone?: b
               <p className="result-disclaimer">
                 Estimates based on publicly available reward rates and issuer-published income
                 requirements. Credit-score ranges shown elsewhere on ClearFin are estimates and do
-                not determine approval. Estimates exclude welcome offers, fee waivers and reward caps. Actual rewards and approval depend on issuer terms.
+                not determine approval. Reviewed rates include applicable spending limits. Category estimates omit limits. Both exclude welcome offers and fee waivers. Actual rewards and approval depend on issuer terms.
               </p>
             </div>
           )}
@@ -477,17 +475,17 @@ export default function InteractiveTool({ standalone = false }: { standalone?: b
             <h3 className="card-modal-name">{modalCard.name}</h3>
             <div className="card-modal-issuer">{modalCard.issuer}</div>
             <div className="card-modal-net-row">
-              <span className="card-modal-net">{fmt(modalCard.netValue)}</span>
+              <span className="card-modal-net">{fmtReward(modalCard.netValue)}</span>
               <span className="card-modal-net-label">net / year for your spend</span>
             </div>
-            <div className="card-modal-perks">
+            {!modalCard.rewardRules && <div className="card-modal-perks">
               {modalCard.perks.map((p, i) => (
                 <div className="card-modal-perk" key={i}>
                   <span className="card-modal-perk-dot" aria-hidden="true">✦</span>
                   {p}
                 </div>
               ))}
-            </div>
+            </div>}
 
             {/* Calculation breakdown */}
             {(() => {
@@ -506,15 +504,15 @@ export default function InteractiveTool({ standalone = false }: { standalone?: b
                       <div key={r.key} className="modal-bd-row">
                         <span className="modal-bd-cat">{r.label}</span>
                         <span className="modal-bd-monthly">{fmt(spend[r.key])}</span>
-                        <span className="modal-bd-rate">{fmtRate(r.rate)}</span>
-                        <span className="modal-bd-earn">{fmt(r.annual)}</span>
+                        <span className="modal-bd-rate">{spend[r.key] ? fmtRate(r.rate) : "—"}</span>
+                        <span className="modal-bd-earn">{fmtReward(r.annual)}</span>
                       </div>
                     ))}
                     <div className="modal-bd-row bd-gross">
                       <span className="modal-bd-cat">Gross rewards</span>
                       <span />
                       <span />
-                      <span className="modal-bd-earn">{fmt(gross)}</span>
+                      <span className="modal-bd-earn">{fmtReward(gross)}</span>
                     </div>
                     <div className="modal-bd-row bd-fee">
                       <span className="modal-bd-cat">Annual fee</span>
@@ -528,9 +526,10 @@ export default function InteractiveTool({ standalone = false }: { standalone?: b
                       <span className="modal-bd-cat">Net value</span>
                       <span />
                       <span />
-                      <span className="modal-bd-earn">{fmt(gross - modalCard.annualFee)}</span>
+                      <span className="modal-bd-earn">{fmtReward(modalCard.netValue)}</span>
                     </div>
                   </div>
+                  <RewardMethod card={modalCard} rows={rows} />
                 </div>
               );
             })()}

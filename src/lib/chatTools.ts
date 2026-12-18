@@ -1,5 +1,6 @@
 import type { ChatCompletionTool } from "openai/resources/chat/completions";
-import { getCard, getCatalogDisplayMap } from "@/lib/cardDetail";
+import { getScoringCatalog } from "@/lib/scoringCatalog";
+import { getCard } from "@/lib/cardDetail";
 import { getBreakdown, CAT_LABELS, type SpendKey } from "@/lib/cards";
 import { rankCards } from "./rewardModel";
 import { getSlimCatalogue } from "@/lib/chatContext";
@@ -40,7 +41,7 @@ export const CHAT_TOOLS: ChatCompletionTool[] = [
     function: {
       name: "rank_cards",
       description:
-        "Rank cards by estimated net annual value for a given monthly spending pattern, using the same reward calculation as the ClearFin calculator. Income eligibility is not filtered here. Welcome offers, fee waivers and reward caps are excluded. Call this whenever the user describes what they spend. Do not do this arithmetic yourself.",
+        "Rank cards by estimated net annual value for a given monthly spending pattern, using the same reward calculation as the ClearFin calculator. Income eligibility is not filtered here. Reviewed rules apply spending limits. Category estimates omit limits. Welcome offers and fee waivers are excluded. Call this whenever the user describes what they spend. Do not do this arithmetic yourself.",
       parameters: {
         type: "object",
         properties: {
@@ -132,21 +133,22 @@ async function runRankCards(args: Record<string, unknown>) {
   const requested = typeof args.limit === "number" ? Math.round(args.limit) : 3;
   const limit = Math.min(Math.max(requested, 1), MAX_RANK_RESULTS);
 
-  const top = rankCards(spend, await getCatalogDisplayMap()).slice(0, limit);
+  const top = rankCards(spend, await getScoringCatalog()).slice(0, limit);
 
   return {
     spend_used: spend,
-    note: "Net annual value is estimated yearly rewards minus the annual fee, using the same reward calculation as the ClearFin calculator. Income eligibility is not filtered here. Welcome offers, fee waivers and reward caps are excluded.",
+    note: "Net annual value is estimated yearly rewards minus the annual fee, using the same reward calculation as the ClearFin calculator. Income eligibility is not filtered here. Reviewed rules apply spending limits. Category estimates omit limits. Welcome offers and fee waivers are excluded.",
     results: top.map((card, i) => ({
       rank: i + 1,
       id: card.id,
       name: card.name,
       issuer: card.issuer,
       annual_fee: card.annualFee,
-      net_annual_value: Math.round(card.netValue),
+      net_annual_value: Number(card.netValue.toFixed(2)),
+      method: card.rewardRules ? "reviewed rules" : "category estimate",
       by_category: getBreakdown(card, spend).rows.map((r) => ({
         category: CAT_LABELS[r.key],
-        yearly: Math.round(r.annual),
+        yearly: Number(r.annual.toFixed(2)),
       })),
       url: `/credit-cards/${card.id}`,
     })),

@@ -1,6 +1,10 @@
+import { valueCards } from "./rewards/engine";
+import type { CardRules } from "./rewards/types";
+
 export type SpendKey = "dining" | "grocery" | "gas" | "travel" | "other";
 
 export interface CardDef {
+  rewardRules?: CardRules;
   id: string;
   name: string;
   issuer: string;
@@ -364,8 +368,35 @@ export function fmtRate(r: number): string {
   return parseFloat((r * 100).toFixed(2)) + "%";
 }
 
+/** Display exact cents where whole-dollar rounding would hide a close result. */
+export function fmtReward(value: number) {
+  const amount = Math.round(value * 100) / 100;
+  return (amount < 0 ? "−" : "") + "$" + Math.abs(amount).toLocaleString("en-CA", {
+    minimumFractionDigits: Number.isInteger(amount) ? 0 : 2, maximumFractionDigits: 2,
+  });
+}
+
+// The main questionnaire has five broad categories, with no merchant or province.
+// Score all five together so pooled limits and selected categories apply only once.
+function reviewedResult(rules: CardRules, spend: Record<SpendKey, number>) {
+  return valueCards([rules], STEPS.map(({ key }) => ({
+    category: key, annual: Math.round(spend[key] * 1200) / 100,
+  })));
+}
+
 export function getBreakdown(card: CardDef, spend: Record<SpendKey, number>) {
+  if (card.rewardRules) {
+    const result = reviewedResult(card.rewardRules, spend);
+    const rows = STEPS.map(({key}, index) => {
+      const tiers = result.lines.filter(line => line.line === index);
+      const annual = tiers.reduce((sum, line) => sum + line.reward, 0);
+      const total = tiers.reduce((sum, line) => sum + line.spend, 0);
+      return { key, label: CAT_LABELS[key], rate: total ? annual / total : 0, annual, tiers };
+    });
+    return {rows, gross: result.gross};
+  }
   const rows = STEPS.map((s) => ({
+    tiers: [],
     key: s.key,
     label: CAT_LABELS[s.key],
     rate: card.rates[s.key],
@@ -376,6 +407,7 @@ export function getBreakdown(card: CardDef, spend: Record<SpendKey, number>) {
 }
 
 export function scoreCard(card: CardDef, spend: Record<SpendKey, number>): number {
+  if (card.rewardRules) return reviewedResult(card.rewardRules, spend).net;
   const annualEarn = Object.entries(spend).reduce(
     (sum, [k, v]) => sum + v * 12 * card.rates[k as SpendKey],
     0

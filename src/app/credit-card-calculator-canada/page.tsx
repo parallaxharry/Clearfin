@@ -5,7 +5,7 @@ import Nav from "@/components/Nav";
 import InteractiveTool from "@/components/InteractiveTool";
 import { SpendProvider } from "@/context/SpendContext";
 import { CatalogProvider } from "@/context/CatalogContext";
-import { getCatalogDisplayMap } from "@/lib/cardDetail";
+import { getScoringCatalog } from "@/lib/scoringCatalog";
 import styles from "../ToolSeoSupport.module.css";
 
 // ISR: card display refreshes from Supabase card_catalog every ~5 min.
@@ -89,7 +89,7 @@ const howToSchema = {
 };
 
 export default async function CalculatorPage() {
-  const catalog = await getCatalogDisplayMap();
+  const catalog = await getScoringCatalog();
   return (
     <>
       <script
@@ -126,7 +126,7 @@ export default async function CalculatorPage() {
                   You can try a sample budget without signing up or entering a card number.
                 </p>
                 <p>
-                  Enter monthly amounts for dining, groceries, gas, travel and other purchases, or choose a sample budget. We use personal and household income to check published income thresholds.
+                  Enter monthly amounts for dining, groceries, gas, travel and other purchases, or choose a sample budget. We use personal and household income to check published income thresholds. Reviewed cards include applicable spending limits over 12 equal months. Category estimates use flat rates within each category. For store-specific rewards, try the <Link href="/tools/grocery-card-finder">grocery store finder</Link>.
                 </p>
                 <p>
                   <strong>Example using $750 a month.</strong> At a flat 2% cash back, $750 × 12 × 0.02 earns $180.

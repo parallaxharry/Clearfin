@@ -508,6 +508,7 @@ export const getCard = cache(async (id: string): Promise<CardDetail | null> => {
 
 /** Catalogue display, eligibility and reviewed scoring inputs, keyed by card id. */
 export interface CatalogDisplay {
+  rewardRules?: import("./rewards/types").CardRules;
   name: string | null;
   issuer: string | null;
   img: string | null;
