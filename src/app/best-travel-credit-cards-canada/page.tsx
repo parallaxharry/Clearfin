@@ -94,7 +94,7 @@ export default function BestTravelCreditCardsCanada() {
       url: "https://www.clearfin.ca",
     },
     datePublished: "2026-05-01",
-    dateModified: "2026-12-16",
+    dateModified: "2026-12-18",
   };
 
   return (
@@ -111,12 +111,12 @@ export default function BestTravelCreditCardsCanada() {
           { label: "Credit Cards", href: "/credit-cards" },
           { label: "Best Travel Cards", href: pageUrl },
         ]}
-        lastUpdated="December 16, 2026"
+        lastUpdated="December 18, 2026"
       >
         <AffiliateDisclosure rebates />
         <h2>Which travel credit card is best for the way you fly?</h2>
         <p>
-          If you regularly pay to check a bag on eligible Air Canada flights, start with <Link href="/credit-cards/td-aeroplan">TD Aeroplan Visa Infinite</Link>.
+          If you regularly pay to check a bag on eligible Air Canada flights, start with <Link href="/credit-cards/td-aeroplan">TD Aeroplan Visa Infinite</Link>. For lounge access, <Link href="/credit-cards/td-aeroplan-privilege">compare TD Aeroplan Infinite and Infinite Privilege</Link> before paying a higher annual fee.
           If you usually choose the lowest fare across airlines, compare <Link href="/credit-cards/rbc-avion">RBC Avion Visa Infinite</Link>.
           For spending abroad, <Link href="/credit-cards/scotia-passport">Scotiabank Passport Visa Infinite</Link> waives the foreign transaction fee. The exchange rate still applies.
         </p>
