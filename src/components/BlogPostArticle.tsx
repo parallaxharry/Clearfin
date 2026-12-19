@@ -113,6 +113,9 @@ export default function BlogPostArticle({
         {post.slug === "best-credit-card-for-costco-canada" && !post.bodyMd?.includes("/tools/costco-rewards-calculator") && (
           <p>How much of your Costco budget goes to the warehouse, Costco.ca and gas? Enter those three amounts in the <a href="/tools/costco-rewards-calculator">Costco rewards calculator</a> to compare a full year of rewards after fees.</p>
         )}
+        {post.slug === "credit-card-interest-rates-canada" && !post.bodyMd?.includes("/credit-cards/td-emerald") && (
+          <p>Already have a TD Emerald Flex Rate Visa? See <a href="/credit-cards/td-emerald">how to check your TD Emerald interest rate</a> and what a change in TD Prime could cost you over 30 days.</p>
+        )}
         <ReactMarkdown
           remarkPlugins={[remarkGfm]}
           components={{
