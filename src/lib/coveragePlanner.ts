@@ -1,4 +1,4 @@
-import { getCard } from "@/lib/cardDetail";
+import { getCoverageCardLookup } from "@/lib/cardDetail";
 import { getAllCoverage } from "@/lib/coverageFiles";
 import { formatCheckedDate, freshness, TRAVEL_SITUATIONS, type LabelValue, type TripBlock, type TravelSituation } from "@/lib/coverageModel";
 
@@ -24,9 +24,10 @@ export interface PlannerCard {
 
 export async function getPlannerCards(now: Date = new Date()): Promise<PlannerCard[]> {
   const out: PlannerCard[] = [];
+  const lookup = await getCoverageCardLookup();
   for (const file of getAllCoverage()) {
     if (!file.trip) continue;
-    const card = await getCard(file.cardId);
+    const card = lookup(file.cardId);
     if (!card) continue;
     const phones: PlannerCard["phones"] = {};
     for (const slug of ["emergency-medical", ...TRAVEL_SITUATIONS] as const) {

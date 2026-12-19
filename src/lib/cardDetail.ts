@@ -363,8 +363,9 @@ function estimateCreditScore(
   };
 }
 
-/** Merge a card_catalog row with the static cards.ts fallback into a CardDetail. */
-function merge(row: CardCatalogRow | null, fallback: CardDef | undefined): CardDetail | null {
+type SummaryRow = Pick<CardCatalogRow, "id" | "name" | "issuer" | "img" | "bank_url" | "annual_fee">;
+
+function cardSummary(row: SummaryRow | null, fallback: CardDef | undefined) {
   if (!row && !fallback) return null;
   const id = row?.id ?? fallback!.id;
   const review = CARD_REVIEW_ENRICHMENT[fallback?.id ?? id];
@@ -372,6 +373,21 @@ function merge(row: CardCatalogRow | null, fallback: CardDef | undefined): CardD
   const resolvedFee = review?.authoritative
     ? num(review.annualFee, row?.annual_fee, fallback?.annualFee)
     : num(row?.annual_fee, review?.annualFee, fallback?.annualFee);
+  return {
+    id,
+    name: resolvedName,
+    issuer: row?.issuer ?? fallback?.issuer ?? "",
+    annualFee: resolvedFee,
+    img: row?.img ?? fallback?.img ?? "",
+    bankUrl: currentApplicationUrl(row?.bank_url) ?? fallback?.bankUrl ?? "",
+  };
+}
+
+/** Merge a card_catalog row with the static cards.ts fallback into a CardDetail. */
+function merge(row: CardCatalogRow | null, fallback: CardDef | undefined): CardDetail | null {
+  const summary = cardSummary(row, fallback);
+  if (!summary) return null;
+  const review = CARD_REVIEW_ENRICHMENT[fallback?.id ?? summary.id];
   const resolvedIncome = row?.min_income_personal ?? review?.minIncomePersonal ?? null;
   const resolvedPerks = row?.perks?.length ? row.perks : fallback?.perks ?? [];
   const resolvedRewardProgram = row?.reward_program ?? null;
@@ -386,16 +402,11 @@ function merge(row: CardCatalogRow | null, fallback: CardDef | undefined): CardD
   };
 
   return {
-    id,
-    name: resolvedName,
-    issuer: row?.issuer ?? fallback?.issuer ?? "",
+    ...summary,
     description: row?.description ?? fallback?.description ?? "",
-    annualFee: resolvedFee,
     rates,
     badge: row?.badge ?? fallback?.badge ?? "",
     color: row?.color ?? fallback?.color ?? "var(--accent)",
-    img: row?.img ?? fallback?.img ?? "",
-    bankUrl: currentApplicationUrl(row?.bank_url) ?? fallback?.bankUrl ?? "",
     network: row?.network ?? null,
     rewardProgram: resolvedRewardProgram,
     firstYearFree: row?.first_year_free ?? null,
@@ -419,7 +430,7 @@ function merge(row: CardCatalogRow | null, fallback: CardDef | undefined): CardD
       ? review.welcomeBonus ?? row?.welcome_bonus ?? null
       : row?.welcome_bonus ?? review?.welcomeBonus ?? null,
     earnCaps: row?.earn_caps ?? null,
-    creditScore: row?.credit_score ?? estimateCreditScore(resolvedName, resolvedFee, resolvedIncome),
+    creditScore: row?.credit_score ?? estimateCreditScore(summary.name, summary.annualFee, resolvedIncome),
     benefits: review?.authoritative && review.benefits?.length
       ? review.benefits
       : row?.benefits?.length
@@ -596,6 +607,27 @@ export const getCatalogDisplayMap = cache(async (): Promise<Record<string, Catal
 
   return map;
 });
+
+/**
+ * Coverage needs only the fields already read for layout search. Resolve all
+ * candidates synchronously from that render's map without a cross-request cache.
+ */
+export async function getCoverageCardLookup() {
+  const map = await getCatalogDisplayMap();
+  return (id: string) => {
+    const key = catalogId(id);
+    const row = map[key];
+    // Match the active-only detail query, including its static fallback.
+    return cardSummary(row && row.isActive !== false ? {
+      id: key,
+      name: row.name,
+      issuer: row.issuer,
+      img: row.img,
+      bank_url: row.bankUrl,
+      annual_fee: row.calculation?.annualFee ?? null,
+    } : null, CARDS_BY_ID.get(id));
+  };
+}
 
 /** Lightweight card list for site search: cards.ts cards overlaid with catalog
  *  name/issuer/img (alias-aware). Links use cards.ts ids, which the detail route

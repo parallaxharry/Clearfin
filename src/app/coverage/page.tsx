@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import SeoLayout from "@/components/SeoLayout";
 import CoverageStart from "@/components/coverage/CoverageStart";
-import { getCard } from "@/lib/cardDetail";
+import { getCoverageCardLookup } from "@/lib/cardDetail";
 import { getAllCoverage } from "@/lib/coverageFiles";
 import { SITUATIONS } from "@/lib/coverageModel";
 
@@ -15,7 +15,8 @@ export const metadata: Metadata = {
 
 export default async function CoverageIndex() {
   const files = getAllCoverage();
-  const cards = (await Promise.all(files.map(async (file) => ({ file, card: await getCard(file.cardId) }))))
+  const lookup = await getCoverageCardLookup();
+  const cards = files.map((file) => ({ file, card: lookup(file.cardId) }))
     .filter((x) => x.card)
     .sort((a, b) => a.card!.name.localeCompare(b.card!.name));
   const situations = SITUATIONS.filter((s) => files.some((f) => f.coverages[s.slug]?.status === "included"));

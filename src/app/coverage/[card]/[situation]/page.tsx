@@ -5,7 +5,7 @@ import SeoLayout from "@/components/SeoLayout";
 import CoverageQuestions from "@/components/coverage/CoverageQuestions";
 import CoverageAlternatives from "@/components/coverage/CoverageAlternatives";
 import styles from "@/components/coverage/coverage.module.css";
-import { getAllCardIds, getCard } from "@/lib/cardDetail";
+import { getAllCardIds, getCoverageCardLookup } from "@/lib/cardDetail";
 import { assertCardIdsExist, getAllCoverage, getCoverageBySlug } from "@/lib/coverageFiles";
 import { COPY, formatCheckedDate, freshness, situationBySlug, SITUATIONS } from "@/lib/coverageModel";
 
@@ -30,7 +30,8 @@ async function load(params: Promise<Params>) {
   const situation = situationBySlug(situationSlug);
   const entry = situation ? file?.coverages[situation.slug] : undefined;
   if (!file || !situation || !entry) notFound();
-  const card = await getCard(file.cardId);
+  const lookup = await getCoverageCardLookup();
+  const card = lookup(file.cardId);
   if (!card) notFound();
   return { file, situation, entry, card };
 }

@@ -4,7 +4,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import SeoLayout from "@/components/SeoLayout";
 import TripPlanner from "@/components/coverage/TripPlanner";
 import styles from "@/components/coverage/coverage.module.css";
-import { getCard } from "@/lib/cardDetail";
+import { getCoverageCardLookup } from "@/lib/cardDetail";
 import { getAllCoverage, getCoverageBySlug } from "@/lib/coverageFiles";
 import { formatCheckedDate, SITUATIONS } from "@/lib/coverageModel";
 import { getPlannerCards } from "@/lib/coveragePlanner";
@@ -22,7 +22,8 @@ async function load(params: Promise<Params>) {
   if (slug !== slug.toLowerCase()) permanentRedirect(`/coverage/${slug.toLowerCase()}`);
   const file = getCoverageBySlug(slug);
   if (!file) notFound();
-  const card = await getCard(file.cardId);
+  const lookup = await getCoverageCardLookup();
+  const card = lookup(file.cardId);
   if (!card) notFound();
   return { file, card };
 }

@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import AffiliateDisclosure from "@/components/AffiliateDisclosure";
 import TrackedApplyLink from "@/components/TrackedApplyLink";
-import { getCard } from "@/lib/cardDetail";
+import { getCoverageCardLookup } from "@/lib/cardDetail";
 import { getAllCoverage } from "@/lib/coverageFiles";
 import { rankAlternatives, type SituationSlug } from "@/lib/coverageModel";
 import styles from "./coverage.module.css";
@@ -22,10 +22,11 @@ export interface CoverageAlternative {
 /** Cards whose file includes this situation, merit-ordered (fee, then limit, then name). Never payout. */
 export async function getAlternatives(situation: SituationSlug, excludeSlug: string, max?: number): Promise<CoverageAlternative[]> {
   const candidates: CoverageAlternative[] = [];
+  const lookup = await getCoverageCardLookup();
   for (const file of getAllCoverage()) {
     const entry = file.coverages[situation];
     if (file.slug === excludeSlug || entry?.status !== "included") continue;
-    const card = await getCard(file.cardId);
+    const card = lookup(file.cardId);
     if (!card) continue;
     candidates.push({
       slug: file.slug, cardId: card.id, name: card.name, issuer: card.issuer, img: card.img, bankUrl: card.bankUrl,
