@@ -106,8 +106,8 @@ export const reviewAnswers: Partial<Record<string, ReviewAnswer>> = {
     },
   },
   "pc-world-elite": {
-    title: "PC World Elite Mastercard Review | PC Insiders Compared",
-    description: "Compare PC World Elite and PC Insiders grocery rewards, eligibility and annual fees. See when the extra points and PC Express Pass cover $120.",
+    title: "PC World Elite Mastercard | Income, Fees & Grocery Points",
+    description: "Check the PC World Elite Mastercard income requirements, see where you earn PC Optimum points and compare grocery rewards after fees with PC Insiders.",
     lead: "The PC Financial World Elite Mastercard has no annual fee and earns 3% back in PC Optimum points on eligible purchases at participating grocery stores. The minimum annual income is $80,000 personal or $150,000 household. PC Financial decides which tier you qualify for.",
     question: "When does PC Insiders World Elite pay for itself?",
     answer: "For in-store groceries alone, the two cards tie at $1,000 a month. PC Insiders earns 4% instead of 3%, so an extra 1% on $12,000 covers its regular $120 annual fee. If the included PC Express Pass saves you $60 a year in fees you would actually pay, the threshold falls to $500 a month. This assumes you redeem points for groceries and excludes pickup bonuses, promotions and other spending.",
