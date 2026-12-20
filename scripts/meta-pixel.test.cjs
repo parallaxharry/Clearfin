@@ -83,7 +83,7 @@ test("consent loads the supplied Pixel once; each route gets one PageView", () =
   f.pixel.syncMetaPixel();
   f.pixel.syncMetaPixel();
   assert.equal(f.events().length, 1);
-  assert.deepEqual(Array.from(f.events()[0]), ["trackSingle", "1620418306380365", "PageView"]);
+  assert.deepEqual(Array.from(f.events()[0]), ["trackSingle", "1620630706243450", "PageView"]);
   assert(f.calls.some(c => c[0] === "set" && c[1] === "autoConfig" && c[2] === false));
   assert.equal(f.calls.filter(c => c[0] === "init").length, 1);
   f.window.location.pathname = "/credit-cards/cobalt";
