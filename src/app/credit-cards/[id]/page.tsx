@@ -25,6 +25,13 @@ import { insuranceItemsFromCoverage } from "@/lib/coverageModel";
 import { getBenefitShowcase, getCoverageShowcase } from "@/lib/benefitShowcase";
 import { autoBenefitShowcase, autoCoverageShowcase } from "@/lib/autoShowcase";
 
+const reviewPairs: Partial<Record<string, { other: string; label: string }>> = {
+  triangle: { other: "triangle-world-elite", label: "Compare with Triangle World Elite" },
+  "triangle-world-elite": { other: "triangle", label: "Compare with the standard Triangle Mastercard" },
+  "pc-world-elite": { other: "pc-insiders", label: "Compare with PC Insiders World Elite" },
+  "pc-insiders": { other: "pc-world-elite", label: "Compare with PC World Elite" },
+};
+
 // FinlyWealth agreement §17(a): never show an exact interest rate — say low or high.
 const LOW_INTEREST_MAX = 15;
 function interestBand(apr: number | null): string {
@@ -248,6 +255,7 @@ export default async function CardPage({
   const avionOffer = isAvion && offerExpiryStatus("2027-02-24") === "current";
   const isPrivilege = card.id === "td-aeroplan-privilege";
   const isCostco = card.id === "cibc-costco";
+  const pair = reviewPairs[card.id];
   const calculatorLink = isCostco
     ? { href: "/tools/costco-rewards-calculator", label: "Calculate Costco rewards" }
     : ["pc-world-elite", "pc-insiders", "pc-mastercard"].includes(card.id)
@@ -512,6 +520,17 @@ export default async function CardPage({
                 </Link>
               )}
             </div>
+            {pair && (
+              <p>
+                <Link
+                  href={`/compare-credit-cards-canada?compare=${card.id},${pair.other}`}
+                  prefetch={false}
+                  style={{ textDecoration: "underline", textUnderlineOffset: "0.2em" }}
+                >
+                  {pair.label} <span aria-hidden="true">→</span>
+                </Link>
+              </p>
+            )}
             <div className="cardpg-trustline">
               <span>Independent comparison</span>
               <span>Fees included</span>
