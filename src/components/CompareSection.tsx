@@ -11,7 +11,7 @@ import {
 import { useSpend } from "@/context/SpendContext";
 import { useCatalog } from "@/context/CatalogContext";
 import { getModelCards, rankCards } from "@/lib/rewardModel";
-import { trackGa } from "@/lib/gaEvents";
+import { trackGa, trackIssuerClick } from "@/lib/gaEvents";
 import { trackMetaAction } from "@/lib/metaPixel";
 import AffiliateDisclosure from "@/components/AffiliateDisclosure";
 import { getFinlyRebate } from "@/lib/finlyRebates";
@@ -89,9 +89,7 @@ function CardColumn({
         <AffiliateDisclosure compact rebates={getFinlyRebate(card.id, card.bankUrl) !== null} />
         <a href={card.bankUrl} target="_blank" rel={applyRel(card.bankUrl)} className="card-modal-cta cmp-apply"
           onClick={() => {
-            trackGa("issuer_click", "comparison");
-            trackMetaAction("ApplyClick");
-            fetch("/api/track-click", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({cardId:card.id}) }).catch(() => {});
+            trackIssuerClick(card.id, "comparison");
           }}>
           {applyLabel(card.issuer, card.bankUrl)} →
         </a>

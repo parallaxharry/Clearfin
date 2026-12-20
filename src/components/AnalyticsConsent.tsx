@@ -1,9 +1,10 @@
 "use client";
 
+import { syncGoogleAnalytics } from "@/lib/googleAnalytics";
 import { useEffect, useState } from "react";
 import {
   ANALYTICS_CONSENT_KEY, MARKETING_CONSENT_KEY, OPEN_CONSENT_EVENT,
-  readConsent, saveConsent,
+  readConsent, saveConsent, subscribeToConsent,
 } from "@/lib/trackingConsent";
 
 declare global {
@@ -17,6 +18,11 @@ export default function AnalyticsConsent() {
   const [showBanner, setShowBanner] = useState(false);
   const [analytics, setAnalytics] = useState(false);
   const [marketing, setMarketing] = useState(false);
+
+  useEffect(() => {
+    syncGoogleAnalytics();
+    return subscribeToConsent(syncGoogleAnalytics);
+  }, []);
 
   useEffect(() => {
     const loadChoices = (forceOpen = false) => {
@@ -51,14 +57,14 @@ export default function AnalyticsConsent() {
       <div>
         <strong>Help us improve ClearFin?</strong>
         <p>
-          Choose whether to allow Google Analytics for website usage and Meta
-          Pixel for advertising measurement. The calculator and comparisons work
+          Analytics measures site usage and clicks to card issuers. Meta Pixel
+          measures advertising. Choose either, both or neither. The calculator and comparisons work
           with optional cookies turned off.{" "}
           <a href="/privacy">Read our privacy statement.</a>
         </p>
         <div className="consent-options">
           <label><input type="checkbox" checked={analytics}
-            onChange={(event) => setAnalytics(event.target.checked)} /> Analytics (Google)</label>
+            onChange={(event) => setAnalytics(event.target.checked)} /> Analytics (Google and ClearFin)</label>
           <label><input type="checkbox" checked={marketing}
             onChange={(event) => setMarketing(event.target.checked)} /> Advertising (Meta)</label>
         </div>
