@@ -1,7 +1,6 @@
 "use client";
 
-import { trackGa } from "@/lib/gaEvents";
-import { trackMetaAction } from "@/lib/metaPixel";
+import { trackIssuerClick } from "@/lib/gaEvents";
 import { applyLabel, applyRel } from "@/lib/applyLink";
 
 interface TrackedApplyLinkProps {
@@ -9,15 +8,6 @@ interface TrackedApplyLinkProps {
   href: string;
   issuer: string;
   className?: string;
-}
-
-function trackClick(cardId: string) {
-  trackMetaAction("ApplyClick");
-  fetch("/api/track-click", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ cardId }),
-  }).catch(() => {});
 }
 
 /**
@@ -38,8 +28,7 @@ export default function TrackedApplyLink({
       rel={applyRel(href)}
       className={className}
       onClick={() => {
-        trackGa("issuer_click", className === "seo-card-apply" ? "guide" : "card_review");
-        trackClick(cardId);
+        trackIssuerClick(cardId, className === "seo-card-apply" ? "guide" : "card_review");
       }}
     >
       <span>{applyLabel(issuer, href)}</span>

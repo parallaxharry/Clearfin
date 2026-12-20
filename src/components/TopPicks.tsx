@@ -9,8 +9,7 @@ import FinlyRebateBadge from "@/components/FinlyRebateBadge";
 import AffiliateDisclosure from "@/components/AffiliateDisclosure";
 import { getFinlyRebate } from "@/lib/finlyRebates";
 import { applyLabel, applyRel } from "@/lib/applyLink";
-import { trackGa } from "@/lib/gaEvents";
-import { trackMetaAction } from "@/lib/metaPixel";
+import { trackIssuerClick } from "@/lib/gaEvents";
 
 interface PickCard {
   id: string;
@@ -52,20 +51,6 @@ const PICKS: PickCard[] = CURATION.flatMap((pick) => {
     perks: card.perks,
   }];
 });
-
-async function trackClick(cardId: string) {
-  trackGa("issuer_click", "top_picks");
-  trackMetaAction("ApplyClick");
-  try {
-    await fetch("/api/track-click", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ cardId }),
-    });
-  } catch {
-    // Silent because analytics should not block the user.
-  }
-}
 
 export default function TopPicks() {
   const [selectedCard, setSelectedCard] = useState<PickCard | null>(null);
@@ -206,7 +191,7 @@ export default function TopPicks() {
                 target="_blank"
                 rel={applyRel(selectedCard.bankUrl)}
                 className="card-modal-cta"
-                onClick={() => trackClick(selectedCard.id)}
+                onClick={() => trackIssuerClick(selectedCard.id, "top_picks")}
               >
                 {applyLabel(selectedCard.issuer, selectedCard.bankUrl)} -&gt;
               </a>

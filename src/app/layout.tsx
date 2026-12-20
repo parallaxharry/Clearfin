@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import dynamic from "next/dynamic";
 import AnalyticsConsent from "@/components/AnalyticsConsent";
 import MetaPixel from "@/components/MetaPixel";
@@ -12,9 +11,6 @@ import "./globals.css";
 
 /** Client-only and below the fold — keep it out of the initial bundle. */
 const ChatWidget = dynamic(() => import("@/components/ChatWidget"));
-
-const GOOGLE_ANALYTICS_ID = "G-7E7SRWHXL4";
-const SECONDARY_GOOGLE_ANALYTICS_ID = "G-5TSNQK9G8P";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.clearfin.ca"),
@@ -102,32 +98,6 @@ export default async function RootLayout({
       data-scroll-behavior="smooth"
     >
       <body>
-        <Script id="clearfin-consent-default" strategy="beforeInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            window.gtag = gtag;
-            var clearfinConsent = null;
-            try { clearfinConsent = window.localStorage.getItem("clearfin-analytics-consent"); } catch (e) {}
-            gtag("consent", "default", {
-              analytics_storage: clearfinConsent === "granted" ? "granted" : "denied",
-              wait_for_update: 500
-            });
-          `}
-        </Script>
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ANALYTICS_ID}`}
-          strategy="afterInteractive"
-        />
-        <Script id="clearfin-google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            window.gtag = window.gtag || function(){dataLayer.push(arguments);}
-            window.gtag("js", new Date());
-            window.gtag("config", "${GOOGLE_ANALYTICS_ID}");
-            window.gtag("config", "${SECONDARY_GOOGLE_ANALYTICS_ID}");
-          `}
-        </Script>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}

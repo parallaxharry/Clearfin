@@ -28,7 +28,7 @@ const privacySections = [
       "Card comparison inputs you provide, such as spending categories, estimated monthly spend, preferred issuers, and reward preferences.",
       "If you accept analytics cookies, Google Analytics may collect website usage information such as pages visited, approximate location, browser type, device information, and interactions with the site.",
       "If you accept advertising cookies, Meta Pixel shares website visits and selected actions with Meta, such as viewing a card, completing the calculator, comparing cards, clicking Apply, or successfully joining the waitlist. Meta also receives browser and device information, IP address, page/referrer URLs, and cookie identifiers.",
-      "Card application click activity, such as which card or issuer link was selected, so we can measure whether our comparisons are useful and administer affiliate relationships.",
+      "If you accept analytics, ClearFin records which card you select when you follow an application link. This helps us measure whether our comparisons are useful.",
     ],
   },
   {
@@ -64,7 +64,7 @@ const privacySections = [
       "You can ask to access, correct, or delete personal information we hold about you, subject to legal and operational requirements.",
       "You can unsubscribe from non-essential emails using the link in those messages or by contacting us directly.",
       "You can choose not to provide optional calculator inputs, but some comparison features may be less useful without them.",
-      "You can choose analytics and advertising separately in the cookie notice. Open Cookie preferences in the footer or below to change your choices at any time. Withdrawing advertising consent stops new Meta events and removes Meta's first-party advertising cookies from ClearFin; it does not retract information already sent.",
+      "You can choose analytics and advertising separately in the cookie notice. Open Cookie preferences in the footer or below to change your choices at any time. Withdrawing analytics consent stops new Google Analytics events and ClearFin application click logging. Withdrawing advertising consent stops new Meta events and removes Meta's first-party advertising cookies from ClearFin; it does not retract information already sent.",
     ],
   },
   {
