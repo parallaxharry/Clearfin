@@ -11,8 +11,7 @@ import { siteCardId } from "@/lib/cardDetail";
  * get_card_details tool.
  */
 
-/** Single place to change the model. See docs/superpowers/specs/2026-08-15-clearfin-chatbot-design.md. */
-export const CHAT_MODEL = "gpt-5-mini";
+/** The model is chosen in src/lib/chatModel.ts (gpt-5-mini was shut down 2026-12-11). */
 
 /** Matches the ISR window used elsewhere on the site. */
 const CACHE_MS = 5 * 60 * 1000;

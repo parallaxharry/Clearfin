@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import OpenAI from "openai";
 import type { ChatCompletionMessageParam } from "openai/resources/chat/completions";
-import { CHAT_MODEL, getSlimCatalogue, buildSystemPrompt } from "@/lib/chatContext";
+import { getSlimCatalogue, buildSystemPrompt } from "@/lib/chatContext";
+import { createWithFallback, modelParams } from "@/lib/chatModel";
 import { CHAT_TOOLS, runChatTool } from "@/lib/chatTools";
 import {
   getSession,
@@ -157,15 +158,15 @@ export async function POST(req: NextRequest) {
 
       try {
         // Pass 1 — the model either answers directly or asks for tools.
-        const first = await client.chat.completions.create(
+        // Retired or not-enabled models are skipped; the answering model is reused for pass 2.
+        const { result: first, model } = await createWithFallback(
+          (params) => client.chat.completions.create(params, { signal: timeout }),
           {
-            model: CHAT_MODEL,
             messages,
             tools: CHAT_TOOLS,
-            stream: true,
+            stream: true as const,
             stream_options: { include_usage: true },
-          },
-          { signal: timeout }
+          }
         );
 
         const toolCalls: { id: string; name: string; args: string }[] = [];
@@ -214,7 +215,8 @@ export async function POST(req: NextRequest) {
           // Pass 2 — write the answer using the tool results.
           const second = await client.chat.completions.create(
             {
-              model: CHAT_MODEL,
+              model,
+              ...modelParams(model),
               messages,
               stream: true,
               stream_options: { include_usage: true },
