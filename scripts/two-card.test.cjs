@@ -8,15 +8,21 @@ const cards = loadTs("src/lib/rewards/files.ts").loadRewardDir(path.join(__dirna
 const plain = (v) => JSON.parse(JSON.stringify(v));
 const all = { amex: true, paid: true, quebec: false, costco: true };
 
-test("five spending categories map to engine categories", () => {
-  assert.deepEqual(plain(m.categories.map((c) => c.key)), ["grocery", "dining", "gas", "recurring", "other"]);
+test("spending categories map to engine categories", () => {
+  assert.deepEqual(plain(m.categories.map((c) => c.key)), ["grocery", "dining", "gas", "recurring", "other", "travel"]);
 });
 
 test("compares every pair of allowed cards", () => {
   const r = m.comparePairs(cards, [600, 300, 150, 200, 500], all);
   const n = r.allowed.length;
   assert.equal(n, cards.length);
-  assert.equal(r.pairs.length, (n * (n - 1)) / 2);
+  // Two tiers of the same card family are never paired.
+  const family = (id) => ["tangerine-", "pc-", "rogers-"].find((p) => id.startsWith(p));
+  const ids = r.allowed.map((c) => c.id);
+  let expected = 0;
+  ids.forEach((a, i) => ids.slice(i + 1).forEach((b) => { if (!family(a) || family(a) !== family(b)) expected++; }));
+  assert.equal(r.pairs.length, expected);
+  assert.ok(r.pairs.every((p) => !family(p.ids[0]) || family(p.ids[0]) !== family(p.ids[1])));
   for (let i = 1; i < r.pairs.length; i++) assert.ok(r.pairs[i - 1].net >= r.pairs[i].net);
   assert.ok(r.single.ids.length === 1);
 });
