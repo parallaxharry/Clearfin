@@ -1,6 +1,6 @@
 import { MARKETING_CONSENT_KEY, readConsent } from "./trackingConsent";
 
-export const META_PIXEL_ID = "1620418306380365";
+export const META_PIXEL_ID = "1620630706243450";
 
 type PixelFunction = {
   (...args: unknown[]): void;
