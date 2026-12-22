@@ -39,7 +39,8 @@ export function syncFintelScript() {
     // eslint-disable-next-line prefer-rest-params
     (fn.q = fn.q || []).push(arguments);
   };
-  window.fcstat(FINTEL_PUBLISHER_ID);
+  // pageView: fire a page view event even on pages without Fintel links (Fintel KB syntax).
+  window.fcstat(FINTEL_PUBLISHER_ID, { pageView: true });
 
   const script = document.createElement("script");
   script.id = "clearfin-fintel";

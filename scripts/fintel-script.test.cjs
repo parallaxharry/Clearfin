@@ -58,7 +58,7 @@ test("first-time, declined and analytics-only visitors never load Fintel", () =>
   }
 });
 
-test("advertising consent loads Fintel's script once with publisher 28948", () => {
+test("advertising consent loads Fintel's script once with publisher 28948 and page views on", () => {
   const f = fixture();
   f.consent.saveConsent("denied", "granted");
   f.fintel.syncFintelScript();
@@ -66,7 +66,7 @@ test("advertising consent loads Fintel's script once with publisher 28948", () =
   assert.equal(f.inserted.length, 1);
   assert.equal(f.inserted[0].src, "https://script.cdn.fintelconnect.com/pts.js");
   assert.equal(f.inserted[0].defer, true);
-  assert.deepEqual(JSON.parse(JSON.stringify(f.window.fcstat.q)), [{ 0: 28948 }]);
+  assert.deepEqual(JSON.parse(JSON.stringify(f.window.fcstat.q)), [{ 0: 28948, 1: { pageView: true } }]);
 });
 
 test("returning visitor with advertising consent loads it on first sync", () => {
