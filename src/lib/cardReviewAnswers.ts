@@ -158,9 +158,9 @@ export const reviewAnswers: Partial<Record<string, ReviewAnswer>> = {
     linkText: "Review the standard Canadian Tire Triangle Mastercard",
   },
   "cibc-costco": {
-    title: "CIBC Costco Mastercard Canada | Warehouse vs. Online Rewards",
-    description: "Compare 1% in Canadian warehouses, 2% at Costco.ca and 3% at Costco Gas. Check annual limits and calculate rewards from your own Costco spending.",
-    lead: "The CIBC Costco Mastercard earns 1% in Canadian Costco warehouses, 2% on the first $8,000 spent at Costco.ca each year and 3% at Costco Gas in Canada within a shared $5,000 annual fuel and charging limit.",
+    title: "CIBC Costco Mastercard Review | Cash Back, Gas & Fees",
+    description: "No annual card fee; paid Costco membership required. Compare 1% in warehouses, 2% at Costco.ca and 3% at Costco Gas, caps and annual certificate.",
+    lead: "The CIBC Costco Mastercard has no annual card fee, but requires a paid Costco membership. It earns 1% in Canadian Costco warehouses, 2% on the first $8,000 spent at Costco.ca each year and 3% at Costco Gas in Canada within a shared $5,000 annual fuel and charging limit.",
     question: "Is the CIBC Costco Mastercard worth it for warehouse shopping?",
     answer: "If you mostly shop in the warehouse, a Mastercard earning more than 1% there can pay more. A $500 warehouse purchase earns $5 with CIBC versus $7.50 at 1.5%. A $500 Costco.ca order earns $10 within the online limit. Check the delivered price before ordering online for the extra $5.",
     details: {
