@@ -71,6 +71,8 @@ The difference in reward rate is 2 percentage points, so:
 
 You need about $6,000 of grocery spending per year — or $500 per month — before the extra 2% recovers the fee.
 
+Spending $500 every month or alternating between $200 and $800 adds up to $6,000 a year either way. Open the [annual fee calculator](/tools/annual-fee-calculator) and try the uneven spending example to see why a monthly cap can change which card wins.
+
 A few more examples:
 
 | Annual fee | Extra reward rate | Approx. break-even spend |
