@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import AnalyticsConsent from "@/components/AnalyticsConsent";
 import MetaPixel from "@/components/MetaPixel";
+import FintelScript from "@/components/FintelScript";
 import { SearchProvider } from "@/context/SearchContext";
 import { getSearchCards } from "@/lib/cardDetail";
 // Self-hosted copies of the same files next/font/google used to download at
@@ -109,6 +110,7 @@ export default async function RootLayout({
         <SearchProvider cards={searchCards}>{children}</SearchProvider>
         <AnalyticsConsent />
         <MetaPixel />
+        <FintelScript />
         <ChatWidget />
       </body>
     </html>

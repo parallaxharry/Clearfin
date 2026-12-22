@@ -57,8 +57,8 @@ export default function AnalyticsConsent() {
       <div>
         <strong>Help us improve ClearFin?</strong>
         <p>
-          Analytics measures site usage and clicks to card issuers. Meta Pixel
-          measures advertising. Choose either, both or neither. The calculator and comparisons work
+          Analytics measures site usage and clicks to card issuers. Advertising lets Meta
+          measure our ads and Fintel Connect, an affiliate network, count views of our offers. Choose either, both or neither. The calculator and comparisons work
           with optional cookies turned off.{" "}
           <a href="/privacy">Read our privacy statement.</a>
         </p>
@@ -66,7 +66,7 @@ export default function AnalyticsConsent() {
           <label><input type="checkbox" checked={analytics}
             onChange={(event) => setAnalytics(event.target.checked)} /> Analytics (Google and ClearFin)</label>
           <label><input type="checkbox" checked={marketing}
-            onChange={(event) => setMarketing(event.target.checked)} /> Advertising (Meta)</label>
+            onChange={(event) => setMarketing(event.target.checked)} /> Advertising (Meta, Fintel Connect)</label>
         </div>
       </div>
       <div className="analytics-consent-actions">

@@ -28,6 +28,7 @@ const privacySections = [
       "Card comparison inputs you provide, such as spending categories, estimated monthly spend, preferred issuers, and reward preferences.",
       "If you accept analytics cookies, Google Analytics may collect website usage information such as pages visited, approximate location, browser type, device information, and interactions with the site.",
       "If you accept advertising cookies, Meta Pixel shares website visits and selected actions with Meta, such as viewing a card, completing the calculator, comparing cards, clicking Apply, or successfully joining the waitlist. Meta also receives browser and device information, IP address, page/referrer URLs, and cookie identifiers.",
+      "If you accept advertising cookies, Fintel Connect, an affiliate network that pays ClearFin for some card referrals, receives page views and the address of the page you are on, and adds that page address to Fintel Connect links when you click them.",
       "If you accept analytics, ClearFin records which card you select when you follow an application link. This helps us measure whether our comparisons are useful.",
     ],
   },
@@ -46,7 +47,7 @@ const privacySections = [
     body: [
       "Waitlist emails and card click activity may be stored in ClearFin's Supabase-hosted database.",
       "Google processes analytics information on our behalf when you accept analytics cookies. Google's handling of that information is governed by its own privacy terms.",
-      "Meta processes advertising event information under its own privacy terms and may associate it with your Meta account. Information processed by our providers may be stored outside Canada.",
+      "Meta and Fintel Connect process advertising information under their own privacy terms; Meta may associate it with your Meta account. Information processed by our providers may be stored outside Canada.",
       "Access to ClearFin's stored records is limited to authorized systems and people who need it to operate the service.",
     ],
   },
@@ -64,7 +65,7 @@ const privacySections = [
       "You can ask to access, correct, or delete personal information we hold about you, subject to legal and operational requirements.",
       "You can unsubscribe from non-essential emails using the link in those messages or by contacting us directly.",
       "You can choose not to provide optional calculator inputs, but some comparison features may be less useful without them.",
-      "You can choose analytics and advertising separately in the cookie notice. Open Cookie preferences in the footer or below to change your choices at any time. Withdrawing analytics consent stops new Google Analytics events and ClearFin application click logging. Withdrawing advertising consent stops new Meta events and removes Meta's first-party advertising cookies from ClearFin; it does not retract information already sent.",
+      "You can choose analytics and advertising separately in the cookie notice. Open Cookie preferences in the footer or below to change your choices at any time. Withdrawing analytics consent stops new Google Analytics events and ClearFin application click logging. Withdrawing advertising consent stops new Meta and Fintel Connect events and removes Meta's first-party advertising cookies from ClearFin; it does not retract information already sent.",
     ],
   },
   {
@@ -155,7 +156,7 @@ export default function PrivacyPage() {
         </section>
 
         <section className="info-section">
-          <h2>Meta Pixel and advertising choices</h2>
+          <h2>Meta Pixel, Fintel Connect and advertising choices</h2>
           <p>
             Meta Pixel loads only after you accept advertising cookies. Previous
             Google Analytics acceptance does not enable Meta Pixel. We disable
@@ -167,6 +168,13 @@ export default function PrivacyPage() {
           <p>
             Learn more in <a href="https://www.facebook.com/privacy/policy/"
               target="_blank" rel="noopener noreferrer">Meta&apos;s privacy policy</a>.
+          </p>
+          <p>
+            Fintel Connect&apos;s tracking script also loads only after you accept
+            advertising cookies. It counts page views and adds the page address to
+            Fintel Connect links, so the network can see which ClearFin page led to
+            a click. Clicks on those links are tracked by Fintel Connect whether or
+            not you accept, because the link itself goes through their servers.
           </p>
           <CookiePreferencesButton />
         </section>

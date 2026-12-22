@@ -1,0 +1,49 @@
+import { MARKETING_CONSENT_KEY, readConsent } from "./trackingConsent";
+
+// Fintel Connect affiliate tracking script (Account Details → Tracking Script).
+// It records impressions and appends the current page URL to Fintel links.
+export const FINTEL_PUBLISHER_ID = 28948;
+export const FINTEL_SCRIPT_SRC = "https://script.cdn.fintelconnect.com/pts.js";
+
+type Fcstat = { (...args: unknown[]): void; q?: unknown[] };
+
+declare global {
+  interface Window {
+    fcstat?: Fcstat;
+  }
+}
+
+let loaded = false;
+
+function mayTrack() {
+  return typeof window !== "undefined"
+    && ["clearfin.ca", "www.clearfin.ca"].includes(window.location.hostname)
+    && readConsent(MARKETING_CONSENT_KEY) === "granted";
+}
+
+export function syncFintelScript() {
+  if (typeof window === "undefined") return;
+  if (!mayTrack()) {
+    // Fintel offers no opt-out call and has already rewritten links on the
+    // page, so a reload is the only way to stop it for this visit.
+    if (loaded) window.location.reload();
+    return;
+  }
+  if (loaded) return;
+  loaded = true;
+
+  // Fintel's supplied inline snippet: queue the publisher ID for pts.js.
+  // pts.js expects arguments objects in the queue, exactly as Fintel's snippet pushes them.
+  window.fcstat = window.fcstat || function () {
+    const fn = window.fcstat as Fcstat;
+    // eslint-disable-next-line prefer-rest-params
+    (fn.q = fn.q || []).push(arguments);
+  };
+  window.fcstat(FINTEL_PUBLISHER_ID);
+
+  const script = document.createElement("script");
+  script.id = "clearfin-fintel";
+  script.defer = true;
+  script.src = FINTEL_SCRIPT_SRC;
+  document.head.appendChild(script);
+}
