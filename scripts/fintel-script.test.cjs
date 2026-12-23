@@ -96,3 +96,24 @@ test("withdrawing before it ever loaded does not reload", () => {
   f.consent.saveConsent("denied", "denied");
   assert.equal(f.reloads(), 0);
 });
+
+test("a page change re-runs Fintel's loaded script with page views on", () => {
+  const f = fixture({ marketing: "granted" });
+  f.fintel.syncFintelScript();
+  const calls = [];
+  f.window.fcstat = (...args) => calls.push(JSON.parse(JSON.stringify(args))); // pts.js replaces the queue on load
+  f.fintel.trackFintelPage("/credit-cards/cobalt");
+  f.fintel.trackFintelPage("/credit-cards/cobalt"); // same page again: no duplicate
+  f.fintel.trackFintelPage("/compare");
+  assert.deepEqual(calls, [[28948, { pageView: true }], [28948, { pageView: true }]]);
+});
+
+test("page changes do nothing before Fintel's script has loaded or without consent", () => {
+  const f = fixture({ marketing: "granted" });
+  f.fintel.syncFintelScript();
+  f.fintel.trackFintelPage("/compare"); // still the queue stub: initial call already queued
+  assert.equal(f.window.fcstat.q.length, 1);
+  const g = fixture({ marketing: "denied" });
+  g.fintel.trackFintelPage("/compare");
+  assert.equal(g.window.fcstat, undefined);
+});

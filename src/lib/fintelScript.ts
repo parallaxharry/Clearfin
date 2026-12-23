@@ -14,6 +14,8 @@ declare global {
 }
 
 let loaded = false;
+let lastPage: string | null = null;
+const OPTIONS = { pageView: true };
 
 function mayTrack() {
   return typeof window !== "undefined"
@@ -31,6 +33,7 @@ export function syncFintelScript() {
   }
   if (loaded) return;
   loaded = true;
+  lastPage = window.location.pathname;
 
   // Fintel's supplied inline snippet: queue the publisher ID for pts.js.
   // pts.js expects arguments objects in the queue, exactly as Fintel's snippet pushes them.
@@ -40,11 +43,22 @@ export function syncFintelScript() {
     (fn.q = fn.q || []).push(arguments);
   };
   // pageView: fire a page view event even on pages without Fintel links (Fintel KB syntax).
-  window.fcstat(FINTEL_PUBLISHER_ID, { pageView: true });
+  window.fcstat(FINTEL_PUBLISHER_ID, OPTIONS);
 
   const script = document.createElement("script");
   script.id = "clearfin-fintel";
   script.defer = true;
   script.src = FINTEL_SCRIPT_SRC;
   document.head.appendChild(script);
+}
+
+// pts.js runs once when it loads, but ClearFin changes pages without reloading.
+// Once loaded it replaces the queue with its real function, and calling that
+// again records a page view and tags the Fintel links on the new page.
+export function trackFintelPage(pathname: string) {
+  if (!loaded || !mayTrack() || pathname === lastPage) return;
+  lastPage = pathname;
+  const fcstat = window.fcstat;
+  if (!fcstat || fcstat.q) return; // not loaded yet: the queued call covers the page it loads on
+  fcstat(FINTEL_PUBLISHER_ID, { ...OPTIONS });
 }
