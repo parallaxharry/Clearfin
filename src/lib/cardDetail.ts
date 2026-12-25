@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import { cache } from "react";
 import { createClient } from "@supabase/supabase-js";
 import { CARDS, type CardDef, type SpendKey } from "@/lib/cards";
@@ -540,20 +541,30 @@ export interface CatalogDisplay {
   };
 }
 
-/**
- * Includes inactive rows so all scoring consumers can exclude them.
- * Returns {} when Supabase is unconfigured so the
- * site falls back to cards.ts. Cached per-request.
- */
-export const getCatalogDisplayMap = cache(async (): Promise<Record<string, CatalogDisplay>> => {
+// Only the anonymous public rows are shared. Keep transformations and fallbacks
+// outside the persistent cache so a failed refresh cannot replace good data.
+const readCatalogRows = unstable_cache(async () => {
   const supabase = readClient();
-  if (!supabase) return {};
-
+  if (!supabase) throw new Error("Catalogue client unavailable");
   const { data, error } = await supabase
     .from("card_catalog")
     .select("id,name,issuer,img,badge,bank_url,rewards,min_income_personal,min_income_household,credit_score,is_active,annual_fee,dining_rate,grocery_rate,gas_rate,travel_rate,other_rate,reviewed_at,research_level");
-  if (error || !data) {
-    if (error) console.error("getCatalogDisplayMap error:", error.message);
+  if (error) throw new Error(error.message);
+  if (!Array.isArray(data) || !data.length) throw new Error("Empty catalogue");
+  return data;
+}, ["catalog-display-v1", process.env.NEXT_PUBLIC_SUPABASE_URL ?? "unconfigured"], {
+  revalidate: 3600,
+  tags: ["card-catalog"],
+});
+
+/** Include inactive rows so scoring consumers can exclude them. */
+export const getCatalogDisplayMap = cache(async (): Promise<Record<string, CatalogDisplay>> => {
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) return {};
+  let data: Awaited<ReturnType<typeof readCatalogRows>>;
+  try {
+    data = await readCatalogRows();
+  } catch (error) {
+    console.error("getCatalogDisplayMap error:", error instanceof Error ? error.message : "read failed");
     return {};
   }
 
@@ -610,7 +621,7 @@ export const getCatalogDisplayMap = cache(async (): Promise<Record<string, Catal
 
 /**
  * Coverage needs only the fields already read for layout search. Resolve all
- * candidates synchronously from that render's map without a cross-request cache.
+ * candidates synchronously from that render's map.
  */
 export async function getCoverageCardLookup() {
   const map = await getCatalogDisplayMap();
