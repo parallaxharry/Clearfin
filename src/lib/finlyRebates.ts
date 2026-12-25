@@ -44,6 +44,16 @@ const BLACK_FRIDAY_2026 = {
   checkedAt: "November 27, 2026",
 };
 
+/**
+ * FinlyWealth partner email "Boxing Day and December rebate promotions" (received 2026-12-25):
+ * $200 on the Scotiabank Gold Amex, ending December 31, 2026 (end of day Eastern =
+ * 2027-01-01 05:00 UTC). Every other card in the email matches the export below unchanged.
+ */
+const BOXING_DAY_2026 = {
+  boost: { amount: 200, endsAt: "2027-01-01T05:00:00.000Z", source: "FinlyWealth partner email 2026-12-25" },
+  checkedAt: "December 25, 2026",
+};
+
 const FINLY_REBATES: Record<string, FinlyRebateDefinition> = {
   // GENERATED from the FinlyWealth offers export ("Customer rebate", "Regular rebate",
   // "Rebate boost ends", "Rebate ends"). Regenerate from a fresh export; don't hand-edit.
@@ -66,7 +76,7 @@ const FINLY_REBATES: Record<string, FinlyRebateDefinition> = {
   "neo-world-elite-mc": { baseAmount: 100, sourceSlug: "neo-world-elite-everywhere" },
   "rbc-westjet-world-elite": { baseAmount: 50, promotionalAmount: 140, promotionalEndsAt: "2027-01-01T05:00:00.000Z", sourceSlug: "rbc-westjet-world-elite-mastercard" },
   "scene-plus-visa": { baseAmount: 50, sourceSlug: "scotia-scene-plus-visa" },
-  "scotia-gold": { baseAmount: 150, sourceSlug: "scotia-amex-gold", ...BLACK_FRIDAY_2026 },
+  "scotia-gold": { baseAmount: 150, sourceSlug: "scotia-amex-gold", ...BOXING_DAY_2026 },
   "scotia-momentum": { baseAmount: 60, sourceSlug: "scotia-momentum-visa" },
   "scotia-momentum-infinite": { baseAmount: 100, promotionalAmount: 150, promotionalEndsAt: "2027-01-01T05:00:00.000Z", sourceSlug: "scotia-momentum-visa-infinite", ...BLACK_FRIDAY_2026 },
   "scotia-passport": { baseAmount: 100, promotionalAmount: 150, promotionalEndsAt: "2027-01-01T05:00:00.000Z", sourceSlug: "scotia-passport-visa-infinite", ...BLACK_FRIDAY_2026 },
