@@ -30,6 +30,18 @@ test("coverage uses one projected read and preserves detail display fields", asy
     const data = id ? rows.filter((r) => r.id === id && r.is_active !== false) : rows;
     return Response.json(data);
   });
+  // Node's test runner has no Next.js incremental cache. Model a successful
+  // cache fill and explicit invalidation without sharing mutable fixture rows.
+  let cached;
+  t.mock.method(require("next/cache"), "unstable_cache", (read, keys, options) => {
+    assert.ok(keys.includes(env[urlKey]));
+    assert.equal(options.revalidate, 3600);
+    assert.ok(options.tags.includes("card-catalog"));
+    return async () => {
+      if (!cached) cached = await read();
+      return structuredClone(cached);
+    };
+  });
   const { getCoverageCardLookup, getCard } = loadTs("src/lib/cardDetail.ts");
   const find = await getCoverageCardLookup();
   const ids = ["cobalt", "pc-world-elite", "db-only", "retired", "missing", "td-aeroplan"];
@@ -50,6 +62,10 @@ test("coverage uses one projected read and preserves detail display fields", asy
     }
   }
   rows[2].annual_fee = 42;
+  const before = reads.length;
+  assert.equal((await getCoverageCardLookup())("db-only").annualFee, 0);
+  assert.equal(reads.length, before);
+  cached = undefined; // Simulate expiration or catalogue invalidation.
   assert.equal((await getCoverageCardLookup())("db-only").annualFee, 42);
   delete env[urlKey];
   const offline = await getCoverageCardLookup();
